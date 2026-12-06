@@ -260,6 +260,7 @@ def _training_metrics(summaries: list[tuple[TrainingRun, list[Row]]]) -> dict[st
         for path in training.paths:
             shares = [row.of_ceiling_median for row in rows if row.implementation == path]
             metrics[f"TrainMin{model}{_command(path)}"] = f"{100 * min(shares):.0f}"
+            metrics[f"TrainFloor{model}{_command(path)}"] = str(math.floor(100 * min(shares)))
             metrics[f"TrainMax{model}{_command(path)}"] = f"{100 * max(shares):.0f}"
     return metrics
 

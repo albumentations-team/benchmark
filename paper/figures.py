@@ -123,7 +123,8 @@ def ax_pairs(data: _PaperData, paths: Sequence[str] | None = None) -> str:
             counts[path]["shared"] += 1
             counts[path][result.verdict] += 1
     labels = [LABELS[path] for path in order]
-    ratio_max = ceil(2 * max(ratio for group in (clear, tied) for points in group.values() for ratio, _ in points)) / 2
+    largest = max(ratio for group in (clear, tied) for points in group.values() for ratio, _ in points)
+    ratio_max = max(2.0, ceil(2 * largest) / 2)
     styles = (
         (clear, "mark=*, mark size=1.5pt, draw={0}!75!black, fill={0}"),
         (tied, "mark=o, mark size=1.7pt, thick, draw={0}, fill=white"),

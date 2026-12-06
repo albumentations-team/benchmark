@@ -6,14 +6,16 @@
       "batch_size": 256,
       "run_id": "8b5152c09b0eb23f4a6b0fb87d01650da8575cef8e37818049ac54974b866822",
       "warmup_batches": 10,
-      "measured_batches": 150
+      "measured_batches": 150,
+      "ceiling_median": 1706.82048327866
     },
     {
       "model": "resnet50",
       "batch_size": 128,
       "run_id": "eb35667fb31dfd0f2a47b5b3c50f61b646291a289d99a7c5f2e32b2aece05c61",
       "warmup_batches": 10,
-      "measured_batches": 150
+      "measured_batches": 150,
+      "ceiling_median": 528.6835235759869
     }
   ],
   "results": [

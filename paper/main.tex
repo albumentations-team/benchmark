@@ -292,8 +292,8 @@ Figure~\ref{fig:training} shows two regimes. ResNet-50 at batch 128 consumes abo
 keeps up: the step runs at \TrainReadyFloorResNetFifty\% or more of the ceiling on every recipe. ResNet-18 consumes about \TrainCeilingResNetEighteen{} images/s,
 and there the slower CPU paths show: once ColorJitter is in the recipe, TorchVision CPU falls to
 \TrainMinResNetEighteenTorchVisionCPU\% and Kornia CPU to \TrainMinResNetEighteenKorniaCPU\%, while AX stays at
-\TrainMinResNetEighteenAlbumentationsX\% or more and Pillow-AllSIMD at
-\TrainMinResNetEighteenAllSIMD\% or more.
+\TrainFloorResNetEighteenAlbumentationsX\% or more and Pillow-AllSIMD at
+\TrainFloorResNetEighteenAllSIMD\% or more.
 
 Kornia GPU and TorchVision GPU behave differently. They apply the recipe on the GPU inside the
 training loop, after it receives the batch, so that work takes GPU time from the step itself. With ResNet-50 they reach \TrainMinResNetFiftyKorniaGPU\% and
