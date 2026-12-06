@@ -382,7 +382,7 @@ def _key_results(
     ]
     for item in training["runs"]:
         rows = [row for row in training["results"] if row["model"] == item["model"]]
-        ceiling = median(row["ceiling_median"] for row in rows)
+        ceiling = item["ceiling_median"]
         floors = {
             path: min(row["of_ceiling_median"] for row in rows if row["implementation"] == path)
             for path in dict.fromkeys(row["implementation"] for row in rows)
@@ -431,7 +431,7 @@ def _training_lines(training: Mapping[str, Any]) -> list[str]:
     ]
     for model, run in runs.items():
         model_rows = [row for row in rows if row["model"] == model]
-        ceiling = median(row["ceiling_median"] for row in model_rows)
+        ceiling = run["ceiling_median"]
         lines += [
             "",
             (

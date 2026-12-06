@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import textwrap
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
@@ -97,6 +98,11 @@ def load_training_run(manifest: Path, cells: Path, catalog: Path) -> TrainingRun
 
 def _speeds(records: list[ResultRecord]) -> list[float]:
     return [record.throughput.value for record in records]
+
+
+def _ceilings(training: TrainingRun) -> list[float]:
+    """Model-only rate of every cell in the run."""
+    return [_training(record).ceiling_images_per_second for records in training.groups.values() for record in records]
 
 
 def _of_ceiling(records: list[ResultRecord]) -> list[float]:
@@ -190,9 +196,7 @@ def markdown(summaries: list[tuple[TrainingRun, list[Row]]]) -> str:
     )
     lines = ["# ImageNet training-step results", "", *textwrap.wrap(intro, width=115)]
     for training, rows in summaries:
-        ceilings = [
-            _training(record).ceiling_images_per_second for records in training.groups.values() for record in records
-        ]
+        ceilings = _ceilings(training)
         lines += [
             "",
             f"## {_MODEL_NAMES[training.model]}, batch {training.batch_size}",
@@ -246,15 +250,13 @@ def _training_metrics(summaries: list[tuple[TrainingRun, list[Row]]]) -> dict[st
     }
     for training, rows in summaries:
         model = _MODEL_COMMANDS[training.model]
-        ceilings = [
-            _training(record).ceiling_images_per_second for group in training.groups.values() for record in group
-        ]
+        ceilings = _ceilings(training)
         metrics[f"TrainCeiling{model}"] = f"{median(ceilings):,.0f}"
         metrics[f"TrainBatch{model}"] = str(training.batch_size)
         metrics[f"TrainRunID{model}"] = training.run.run_id
         metrics[f"TrainSource{model}"] = training.run.inputs.git_commit
         before_transfer = [row.of_ceiling_median for row in rows if row.implementation not in _AUGMENT_AFTER_TRANSFER]
-        metrics[f"TrainReadyFloor{model}"] = f"{100 * min(before_transfer):.0f}"
+        metrics[f"TrainReadyFloor{model}"] = str(math.floor(100 * min(before_transfer)))
         for path in training.paths:
             shares = [row.of_ceiling_median for row in rows if row.implementation == path]
             metrics[f"TrainMin{model}{_command(path)}"] = f"{100 * min(shares):.0f}"
@@ -299,6 +301,7 @@ def write_outputs(runs: list[TrainingRun], output: Path, paper_output: Path) -> 
                 "run_id": training.run.run_id,
                 "warmup_batches": training.run.family_config["execution"]["warmup_batches"],
                 "measured_batches": training.run.family_config["execution"]["measured_batches"],
+                "ceiling_median": median(_ceilings(training)),
             }
             for training in runs
         ],

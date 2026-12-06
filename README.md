@@ -13,8 +13,8 @@ The data loader prepares the next batch while the GPU trains on the current one.
 ## Results
 
 - **Input pipeline alone.** DALI delivers the most images per second: 5,857, the median over the 31 recipes all paths share, while holding 912 MiB of GPU memory. The CPU paths deliver 1,317 to 3,124 images/s and hold 300 to 440 MiB. DALI decodes only the crop window when a recipe starts with a crop: 5,906 images/s on 21 recipes, against 4,825 on the 10 that need the whole image.
-- **ResNet-18 training step (1,706 images/s without input).** AlbumentationsX and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 23% (TorchVision GPU), 36% (Kornia CPU), 55% (TorchVision CPU), 80% (Pillow) and 92% (DALI).
-- **ResNet-50 training step (528 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 49% (TorchVision GPU).
+- **ResNet-18 training step (1,707 images/s without input).** AlbumentationsX and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 23% (TorchVision GPU), 36% (Kornia CPU), 55% (TorchVision CPU), 80% (Pillow) and 92% (DALI).
+- **ResNet-50 training step (529 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 49% (TorchVision GPU).
 
 2,105 input-pipeline measurements cover 421 path–recipe pairs with 5 seeds each. Every measurement records throughput and peak process GPU memory in the same pass. [Per-seed results](docs/generated/results.json) · [training-step results](docs/generated/training-summary.md)
 
@@ -59,7 +59,7 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 
 ![Training-step throughput as a share of the model-only ceiling, per path and recipe](docs/generated/training.png)
 
-**ResNet-18, batch 256.** Ceiling 1,706 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
+**ResNet-18, batch 256.** Ceiling 1,707 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
 
 | Path | Crop + flip | + ColorJitter | + ColorJitter + Erasing | + RandAugment |
 | --- | ---: | ---: | ---: | ---: |
@@ -72,7 +72,7 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 | TorchVision GPU | 61% (1,048) | 26% (439) | 23% (378) | 34% (580) |
 | Kornia GPU | 85% (1,469) | 17% (287) | 17% (283) | 15% (253) |
 
-**ResNet-50, batch 128.** Ceiling 528 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
+**ResNet-50, batch 128.** Ceiling 529 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
 
 | Path | Crop + flip | + ColorJitter | + ColorJitter + Erasing | + RandAugment |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,7 +109,7 @@ NVML samples the process's GPU memory every 50 ms from before pipeline construct
 | --- | --- | --- | --- |
 | AlbumentationsX | SimpleJPEG | Augment `uint8`, `ToTensorV2`, copy `uint8` | Normalize |
 | Pillow, Pillow-AllSIMD | Pillow (the AllSIMD build for the second) | Augment, copy `uint8` | Normalize |
-| TorchVision CPU | TorchVision I/O | Augment `uint8`, copy | Normalize |
+| TorchVision CPU | TorchVision I/O (`decode_image`, deprecated in 0.29; TorchCodec CPU not measured) | Augment `uint8`, copy | Normalize |
 | TorchVision GPU | TorchCodec, hardware nvJPEG | Read JPEG bytes | Decode, augment each image, normalize |
 | Kornia CPU | Kornia Rust reader | Augment `float32`, copy `float16` | Normalize |
 | Kornia GPU | Kornia Rust reader | Decode, crop | Augment, normalize |
