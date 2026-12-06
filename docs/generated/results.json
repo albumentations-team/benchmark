@@ -28336,13 +28336,13 @@
     },
     "pairwise-kornia": {
       "caption": "Kornia against AX on 61 shared recipes, per recipe",
-      "sha256": "0dd7b23f402771c90013fdc4bb3158bfc7c0a7eb4938ba27e26a3b00dc30774b",
+      "sha256": "2b2b1df69900d5e8e61f7bb6870bff3a0ee7ea7f9e2030048ea50a8b383fb57d",
       "width": 1045,
       "height": 245
     },
     "pairwise-torchvision": {
       "caption": "TorchVision against AX on 42 shared recipes, per recipe",
-      "sha256": "30ac7bd403d60a2668857ac86ef1b60ad306e44d16aed441c367711493f62078",
+      "sha256": "df3d6c1cfb10a5135e51b144d71b6a78d37e235c770d8b157c655c7ee5d5955e",
       "width": 1099,
       "height": 245
     },

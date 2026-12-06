@@ -44,12 +44,14 @@ When we test multiple valid options for a path, we keep the one that delivers th
 | --- | --- |
 | AlbumentationsX CPU | SimpleJPEG in the benchmark loader. It supplies RGB `uint8` NumPy arrays to AX. |
 | Pillow and Pillow-AllSIMD | Each wheel's own JPEG decoder through the Pillow image API. |
-| TorchVision CPU | `torchvision.io.decode_image` on the CPU. |
+| TorchVision CPU | `torchvision.io.decode_image` on the CPU. TorchVision 0.29 marks this function deprecated in favor of TorchCodec; see the note below the table. |
 | TorchVision GPU | TorchCodec batch decoding through nvJPEG on the L4. |
 | Kornia CPU and GPU | `kornia.io.load_image` with `kornia-rs` on the CPU. |
 | DALI GPU | DALI's file reader and mixed JPEG decoder, with decode-and-crop where the recipe allows it. |
 
-The comparisons below use warm-cache ImageNet JPEGs on a Standard GCP `g2-standard-16` with one NVIDIA L4. Each configuration uses 256 images per batch and reports the median across the run's seeds. The frozen run identifies the exact decoder, code, and settings for each measurement. [Fixed RGB workload](benchmark_execution_contract.md#fixed-rgb-workload) · [Published result manifests](generated/results.json)
+TorchVision CPU uses `decode_image` because the frozen run was measured with it. TorchVision 0.29 deprecates that function and recommends TorchCodec, so the published TorchVision CPU decode cost may differ from what the recommended decoder would give. We have not measured a TorchCodec CPU path. Doing so needs a new run, because a decoder change alters the frozen recipe. The TorchVision GPU path already uses TorchCodec. [Issue 105](https://github.com/albumentations-team/benchmark/issues/105)
+
+The comparisons below use warm-cache ImageNet JPEGs on a Standard GCP `g2-standard-16` with one NVIDIA L4. Each configuration uses 256 images per batch and reports the median across the run's seeds. The frozen run identifies the exact decoder, code, and settings for each measurement. The decoder A/B figures in the sections below come from earlier targeted runs with a shorter measurement window and, for TorchVision GPU, a larger recipe catalog. Each link names its own run. Compare them only within one comparison, not with the published tables: for example, the frozen run gives AlbumentationsX Resize at 3,193 images/s, against 4,805 in the A/B below. [Fixed RGB workload](benchmark_execution_contract.md#fixed-rgb-workload) · [Published result manifests](generated/results.json)
 
 ### Why keep SimpleJPEG for AlbumentationsX?
 

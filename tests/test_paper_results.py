@@ -141,7 +141,14 @@ def test_csv_retains_seed_observations_and_intervals(
 
 _TRAINING = {
     "runs": [
-        {"model": "resnet18", "batch_size": 256, "run_id": "f" * 64, "warmup_batches": 10, "measured_batches": 150}
+        {
+            "model": "resnet18",
+            "batch_size": 256,
+            "run_id": "f" * 64,
+            "warmup_batches": 10,
+            "measured_batches": 150,
+            "ceiling_median": 1700.0,
+        }
     ],
     "results": [
         {

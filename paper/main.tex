@@ -143,7 +143,7 @@ libraries' defaults.
 AlbumentationsX & SimpleJPEG & Augment \texttt{uint8}; \texttt{ToTensorV2}; copy \texttt{uint8} & AX \texttt{InputNormalizer} \\
 Pillow & Pillow & Augment; copy \texttt{uint8} & Normalize \\
 Pillow-AllSIMD & Pillow-AllSIMD & Same adapter, AVX2 fast mode & Normalize \\
-TorchVision CPU & TorchVision I/O & Augment \texttt{uint8}; copy & Normalize \\
+TorchVision CPU & TorchVision I/O (\texttt{decode\_image}) & Augment \texttt{uint8}; copy & Normalize \\
 TorchVision GPU & TorchCodec, hardware nvJPEG & Read JPEG bytes & Decode; augment each image; normalize \\
 Kornia CPU & Kornia Rust reader & Augment \texttt{float32}; copy \texttt{float16} & Normalize \\
 Kornia GPU & Kornia Rust reader & Decode; crop & Augment; normalize \\
@@ -292,8 +292,8 @@ Figure~\ref{fig:training} shows two regimes. ResNet-50 at batch 128 consumes abo
 keeps up: the step runs at \TrainReadyFloorResNetFifty\% or more of the ceiling on every recipe. ResNet-18 consumes about \TrainCeilingResNetEighteen{} images/s,
 and there the slower CPU paths show: once ColorJitter is in the recipe, TorchVision CPU falls to
 \TrainMinResNetEighteenTorchVisionCPU\% and Kornia CPU to \TrainMinResNetEighteenKorniaCPU\%, while AX stays at
-\TrainMinResNetEighteenAlbumentationsX\% or more and Pillow-AllSIMD at
-\TrainMinResNetEighteenAllSIMD\% or more.
+\TrainFloorResNetEighteenAlbumentationsX\% or more and Pillow-AllSIMD at
+\TrainFloorResNetEighteenAllSIMD\% or more.
 
 Kornia GPU and TorchVision GPU behave differently. They apply the recipe on the GPU inside the
 training loop, after it receives the batch, so that work takes GPU time from the step itself. With ResNet-50 they reach \TrainMinResNetFiftyKorniaGPU\% and
@@ -315,6 +315,10 @@ it more. The recipes request the same effects, but the paths do not produce iden
 the benchmark does not measure the quality of the augmented images or the accuracy of a trained
 model. Tied results mean the seeds cannot separate the paths at this sample size; they do not
 prove the paths equal.
+
+TorchVision CPU decodes with \texttt{torchvision.io.decode\_image}, which TorchVision 0.29 marks deprecated in
+favor of TorchCodec. We did not measure a TorchCodec CPU path, so the TorchVision CPU decode cost may differ
+from what the recommended decoder would give.
 
 To use the results for a training job, start from the model: measure its step rate on data in GPU
 memory, then compare it with the delivery rates in Section~\ref{sec:loader} for the job's recipe.
@@ -418,8 +422,7 @@ Pillow have no Elastic recipe.
 DALI's hue adjustment approximates the HSV rotation in RGB space. CLAHE (R29) uses an
 \(8\times8\) grid: AX equalizes Lab lightness, Kornia each RGB channel, and DALI luma. JPEG
 compression (R24) draws a quality from 30 to 90 for each image; Kornia and DALI simulate the
-artifacts, while the other paths encode and decode. Pillow's GaussianBlur approximates a Gaussian
-with box filters \cite{pillowfilters}. Dithering (R65) accumulates error in floating point in AX
+artifacts, while the other paths encode and decode. The Pillow path applies a sampled-$\sigma$ Gaussian as a 5$\times$5 kernel with reflection padding. Dithering (R64) accumulates error in floating point in AX
 and in integers in Pillow, so their pixels can differ. ModeFilter, Mosaic, reference-image
 histogram matching, and box-aware crops are outside this workload.
 

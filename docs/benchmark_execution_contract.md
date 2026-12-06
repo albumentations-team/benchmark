@@ -105,7 +105,7 @@ Each completed run retains the implementation in its frozen code archive.
 | AlbumentationsX CPU | SimpleJPEG, `uint8` recipe, `ToTensorV2`, pinned H2D transfer in `uint8` | `albumentations.batch.InputNormalizer` with FP32 arithmetic and FP16 output |
 | Pillow CPU | Pillow decode, `uint8` recipe, pinned H2D transfer in `uint8` | Convert to `float16` and normalize |
 | Pillow-AllSIMD CPU (fast) | Same code with the Pillow-AllSIMD wheel in a separate process | Convert to `float16` and normalize |
-| TorchVision CPU | `torchvision.io`, `uint8` recipe, pinned H2D transfer in `uint8` | Convert the batch to `float16` and apply `torchvision.transforms.v2.Normalize` |
+| TorchVision CPU | `torchvision.io.decode_image` (deprecated in 0.29; TorchCodec CPU not measured), `uint8` recipe, pinned H2D transfer in `uint8` | Convert the batch to `float16` and apply `torchvision.transforms.v2.Normalize` |
 | Kornia CPU | `kornia.io.load_image` with `kornia-rs`, CPU recipe in `float32`, cast the host batch to `float16`, pinned H2D transfer | Apply `kornia.enhance.Normalize` to the `float16` batch |
 | TorchVision GPU | DataLoader workers read the prepared JPEG bytes | TorchCodec decodes the batch with nvJPEG, TorchVision applies transforms per image, then normalizes the FP16 batch |
 | Kornia GPU | DataLoader workers decode with `kornia.io.load_image` and `kornia-rs` and apply the shape-forming stages in FP32. The assembled FP16 batch uses pinned H2D transfer. | Apply remaining transforms and `kornia.enhance.Normalize` to the FP16 batch |
