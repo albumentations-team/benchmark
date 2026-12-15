@@ -5,7 +5,7 @@ kornia
 kornia-rs
 numkong
 numpy
-nvidia-dali-cuda120
+nvidia-dali-cuda130
 nvidia-ml-py
 opencv-python-headless
 pillow

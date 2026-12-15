@@ -1,11 +1,14 @@
 import subprocess
 from dataclasses import dataclass, field
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from augbench.gcp_controller import GcpControllerDependencies, GcpStartRequest, start_or_resume
 from augbench.guest_request import GuestRequest
 from augbench.run_config import GcpRunConfig
 from augbench.run_records import CellKey, RunInputs, build_run_record
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @dataclass

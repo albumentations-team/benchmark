@@ -100,7 +100,7 @@ def test_metrics_count_seed_verdicts_against_ax_and_report_neutral_medians(
     assert r"\newcommand{\CommonSpeedAlbumentationsX}{200}" in metrics
     assert r"\newcommand{\SeedCount}{3}" in metrics
     assert r"\newcommand{\WarmupBatches}{30}" in metrics
-    assert r"\newcommand{\MeasuredBatches}{100}" in metrics
+    assert r"\newcommand{\MeasuredBatches}{165}" in metrics
     assert r"\newcommand{\DatasetFiles}{49,999}" in metrics
 
 

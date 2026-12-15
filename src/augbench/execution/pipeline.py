@@ -105,6 +105,8 @@ class TorchDataLoaderSource:
                 "persistent_workers": self._persistent_workers,
                 "prefetch_factor": self._prefetch_factor or 2,
                 "worker_init_fn": _seed_worker,
+                # Adapters build local transform functions, which forkserver (the Linux default) cannot pickle.
+                "multiprocessing_context": "fork",
             }
         loader = DataLoader(
             self._dataset,

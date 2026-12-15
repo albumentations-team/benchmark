@@ -1,8 +1,11 @@
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from augbench.reporting import build_report
 from augbench.result_store import ImmutableResultStore
 from augbench.run_records import CellKey, GpuMemory, OutputObservation, ResultRecord, Throughput
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _result(*, run_id: str, seed: int, duration: float) -> ResultRecord:

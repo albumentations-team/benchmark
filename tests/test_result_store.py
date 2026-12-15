@@ -1,9 +1,12 @@
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from augbench.result_store import ImmutableResultStore, ResultConflictError, decode_result, encode_result
 from augbench.run_records import CellKey, GpuMemory, OutputObservation, ResultRecord, Throughput
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _result() -> ResultRecord:

@@ -2,9 +2,8 @@
 
 import random
 from math import sqrt
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import torch
 import torchvision.transforms.v2 as tv_transforms
 
 from augbench.implementations.geometry import (
@@ -15,6 +14,9 @@ from augbench.implementations.geometry import (
     sample_perspective_source,
 )
 from augbench.implementations.specs import TransformSpec, parameter_range
+
+if TYPE_CHECKING:
+    import torch
 
 LIBRARY = "torchvision"
 

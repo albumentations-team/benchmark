@@ -1,6 +1,9 @@
-from collections.abc import Iterator
+from typing import TYPE_CHECKING
 
 from augbench.measurement_window import MeasurementWindow, measure_window
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 def test_only_the_post_warmup_batches_contribute_to_throughput() -> None:

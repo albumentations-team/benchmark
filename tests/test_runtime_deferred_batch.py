@@ -55,7 +55,7 @@ class _GpuStage:
     def __init__(self) -> None:
         self.device: str | None = None
 
-    def to(self, device: str) -> "_GpuStage":
+    def to(self, device: str) -> _GpuStage:
         self.device = device
         return self
 

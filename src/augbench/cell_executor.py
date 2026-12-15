@@ -399,7 +399,7 @@ def _runtime_metadata(adapter: AugmentationAdapter) -> dict[str, str]:
     package = adapter.implementation_id.rsplit("_", 1)[0]
     package_names = {
         "albumentationsx": "albumentationsx",
-        "dali": "nvidia-dali-cuda120",
+        "dali": "nvidia-dali-cuda130",
         "kornia": "kornia",
         "pillow": "pillow",
         "pillow_allsimd": "pillow-allsimd",
@@ -413,7 +413,7 @@ def _runtime_metadata(adapter: AugmentationAdapter) -> dict[str, str]:
         import torch
 
         device = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "unknown"
-    except (ImportError, RuntimeError):
+    except ImportError, RuntimeError:
         device = "unknown"
     metadata = {
         "library_version": version,

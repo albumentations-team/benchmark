@@ -20,10 +20,10 @@ def test_frozen_run_resolves_config_locks_and_matrix() -> None:
     assert frozen.run.hardware == {
         "machine_type": "g2-standard-16",
         "accelerator": "nvidia-l4",
-        "image": "projects/deeplearning-platform-release/global/images/common-cu129-ubuntu-2204-nvidia-580-v20260730",
+        "image": "projects/deeplearning-platform-release/global/images/common-cu129-ubuntu-2404-nvidia-580-v20261215",
         "provisioning_model": "STANDARD",
         "boot_disk_type": "pd-balanced",
         "boot_disk_size_gib": "350",
-        "python_version": "3.13.14",
+        "python_version": "3.14.10",
     }
     assert len(frozen.cells) == 2105

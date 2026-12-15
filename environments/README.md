@@ -3,8 +3,8 @@
 `environments/rgb/requirements.in` declares the base production environment for every image family,
 including grayscale Colorize and the ImageNet training step.
 `environments/rgb/lock.txt` pins Linux x86-64 packages with hashes, including the
-PyPI build of PyTorch 2.15.0 with CUDA 13.2, Triton 3.9.0, AlbumentationsX 2.6.9,
-and Albucore 0.3.13.
+PyPI build of PyTorch 2.15.0 with CUDA 13.2, Triton 3.9.0, DALI 2.5.0, TorchCodec 1.0.0, AlbumentationsX 2.7.5,
+and Albucore 0.3.16.
 
 Pillow-AllSIMD uses the same base packages. Bootstrap verifies
 `environments/rgb/pillow-allsimd.lock.txt` and installs its wheel into a
