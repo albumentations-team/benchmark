@@ -1,2 +1,3 @@
+# The cp314 manylinux x86_64 wheel, for --python-version 3.14.10 --python-platform x86_64-manylinux_2_28
 pillow-allsimd==13.0.0.post4 \
-    --hash=sha256:07636e3c6e3210c8b0cca63a0d4a528d22b3a4188f08566de5f0385b59b3bafa
+    --hash=sha256:7bd03df0321390383a17fddda42186feee70ed7917f3d3438ad1d7081dd876dd

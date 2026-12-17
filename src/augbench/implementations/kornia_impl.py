@@ -1,10 +1,9 @@
 """Kornia transform factories for the active RGB recipe catalog."""
 
 import random
-from collections.abc import Callable
 from functools import partial
 from math import sqrt
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import kornia
 import kornia.augmentation as kornia_augmentation
@@ -16,6 +15,9 @@ from augbench.implementations.geometry import (
     perspective_edges_squared,
 )
 from augbench.implementations.specs import TransformSpec, odd_kernel_sizes, parameter_range
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 LIBRARY = "kornia"
 

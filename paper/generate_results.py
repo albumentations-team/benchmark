@@ -31,7 +31,8 @@ if TYPE_CHECKING:
     from augbench.recipes.models import RecipeCatalog, RecipeSpec
     from augbench.run_records import ResultRecord
 
-RUN_ID = "d84d75894f2a0b5ad879c5df1c06ca1ec82690486652c62ed50295a241e19a1a"
+RUN_ID = "7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363"
+AX_RUN_ID = "f6d2996e6bfae6c0ae5602a40fb63bbe3c53e49f77960fe26f087286d1bab92d"
 INVALID_DALI_FLIP_RUN = "75bc062fe770cfec3d857f401e16366deb01f6582c8645e952930e3cd3d788fb"
 AX = "albumentationsx_cpu"
 TORCHVISION_GPU = "torchvision_gpu"
@@ -112,6 +113,13 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
         metavar=("MANIFEST", "CELLS", "RECIPES", "PRIMARY_LOCK", "DECODER_LOCK"),
         help="replace all TorchVision GPU cells with a TorchCodec run and verify both RGB locks",
     )
+    parser.add_argument(
+        "--ax-run",
+        nargs=5,
+        type=Path,
+        metavar=("MANIFEST", "CELLS", "RECIPES", "PRIMARY_LOCK", "AX_LOCK"),
+        help="replace all AlbumentationsX cells with an AX-only run and verify both RGB locks",
+    )
 
 
 def _run_catalog(run: RunRecord, path: Path) -> RecipeCatalog:
@@ -147,6 +155,11 @@ def load_report(args: argparse.Namespace, root: Path) -> tuple[_PaperData, RunRe
         records = [record for record in records if record.cell.implementation != TORCHVISION_GPU] + decoder_records
         _validate_combined_matrix(records, run, recipes)
         supplemental_runs.append(decoder_run)
+    if ax_inputs := getattr(args, "ax_run", None):
+        ax_run, ax_records = _load_ax_run(ax_inputs, run, recipes)
+        records = [record for record in records if record.cell.implementation != AX] + ax_records
+        _validate_combined_matrix(records, run, recipes)
+        supplemental_runs.append(ax_run)
     data = _prepare(records, recipes.recipes, tuple(supplemental_runs))
     if not data.common:
         raise ValueError("the selected results have no recipes shared by all paths")
@@ -206,6 +219,53 @@ def _torchcodec_lock_version(primary: RunRecord, replacement: RunRecord, primary
     if updated[: match.start()] + updated[match.end() :] != original:
         raise ValueError("TorchCodec must be the sole change to the RGB lock")
     return match[1].decode()
+
+
+def _load_ax_run(
+    inputs: Sequence[Path], primary: RunRecord, primary_catalog: RecipeCatalog
+) -> tuple[RunRecord, list[ResultRecord]]:
+    manifest, cells, catalog, primary_lock, ax_lock = inputs
+    replacement = RunRecord.model_validate_json(manifest.read_bytes())
+    _require_compatible_workload(replacement, primary)
+    expected = {recipe.recipe_id: [AX] for recipe in primary_catalog.recipes if AX in recipe.supported_implementations}
+    if replacement.family_config.get("measurements") != expected:
+        raise ValueError("replacement must select exactly all AlbumentationsX recipes")
+
+    version = _ax_lock_version(primary, replacement, primary_lock, ax_lock)
+    records = load_run_results(cells, replacement, _run_catalog(replacement, catalog))
+    if any(record.runtime.get("library_version") != version for record in records):
+        raise ValueError("AlbumentationsX cells must record the locked AlbumentationsX version")
+    return replacement, records
+
+
+def _ax_lock_version(primary: RunRecord, replacement: RunRecord, primary_lock: Path, ax_lock: Path) -> str:
+    base_hashes = primary.inputs.environment_lock_sha256
+    ax_hashes = replacement.inputs.environment_lock_sha256
+    original = primary_lock.read_bytes()
+    updated = ax_lock.read_bytes()
+    if (
+        hashlib.sha256(original).hexdigest() != base_hashes.get("rgb")
+        or hashlib.sha256(updated).hexdigest() != ax_hashes.get("rgb")
+        or {key: value for key, value in base_hashes.items() if key != "rgb"}
+        != {key: value for key, value in ax_hashes.items() if key != "rgb"}
+    ):
+        raise ValueError("supplied RGB locks must match the manifests and other package locks must agree")
+
+    if _without_ax_entries(original) != _without_ax_entries(updated):
+        raise ValueError("AlbumentationsX and Albucore must be the sole changes to the RGB lock")
+    match = re.search(rb"(?m)^albumentationsx==([^\s]+)", updated)
+    if match is None:
+        raise ValueError("replacement RGB lock has no AlbumentationsX entry")
+    return match[1].decode()
+
+
+def _without_ax_entries(lock: bytes) -> bytes:
+    """Return a lock without the two pins an AX release moves: AlbumentationsX and the Albucore it requires."""
+    for package in (b"albumentationsx", b"albucore"):
+        lock, removed = re.subn(rb"(?m)^" + package + rb"==[^\n]*\n(?:[ \t]+[^\n]*\n)*", b"", lock)
+        if removed != 1:
+            raise ValueError(f"RGB lock must have exactly one {package.decode()} entry")
+    return lock
 
 
 def _validate_combined_matrix(records: Sequence[ResultRecord], run: RunRecord, recipes: RecipeCatalog) -> None:

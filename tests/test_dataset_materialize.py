@@ -2,13 +2,16 @@ import hashlib
 import io
 import json
 import tarfile
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from PIL import Image
 
 from augbench.dataset_materialize import materialize_rgb_dataset
 from augbench.run_config import DatasetConfig
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_materialize_selects_sorted_jpegs_and_reuses_a_complete_cache(tmp_path: Path) -> None:

@@ -1,9 +1,12 @@
 import subprocess
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from augbench.source_archive import create_clean_code_archive
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_refuses_to_archive_a_dirty_worktree(tmp_path: Path) -> None:

@@ -10,7 +10,7 @@ from augbench.cell_executor import _runtime_metadata
     ("implementation_id", "distribution"),
     [
         ("albumentationsx_cpu", "albumentationsx"),
-        ("dali_gpu", "nvidia-dali-cuda120"),
+        ("dali_gpu", "nvidia-dali-cuda130"),
         ("kornia_cpu", "kornia"),
         ("kornia_gpu", "kornia"),
         ("pillow_cpu", "pillow"),

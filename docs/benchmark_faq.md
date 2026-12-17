@@ -148,7 +148,7 @@ Random access to a cold disk adds seek latency and random I/O throughput to the 
 
 ## Why hold the machine, batch size, workers, and prefetch settings fixed?
 
-All paths use the same file order for a given seed, a batch size of 256, and the same L4 machine type. The timer starts after 30 warm-up batches and measures the next 100 batches to keep pipeline setup out of the throughput number. We also fix the worker and prefetch settings for the DataLoader paths. DALI uses its native pipeline, so a prefetch depth of two there and a prefetch factor of two per DataLoader worker describe different queues. Fixing the settings gives a repeatable comparison at one operating point. Tuning the worker count, batch size, or accelerator for a particular deployment can change the ranking. [Fixed workload](benchmark_execution_contract.md#fixed-rgb-workload)
+All paths use the same file order for a given seed, a batch size of 256, and the same L4 machine type. The timer starts after 30 warm-up batches and measures the next 165 batches to keep pipeline setup out of the throughput number. We also fix the worker and prefetch settings for the DataLoader paths. DALI uses its native pipeline, so a prefetch depth of two there and a prefetch factor of two per DataLoader worker describe different queues. Fixing the settings gives a repeatable comparison at one operating point. Tuning the worker count, batch size, or accelerator for a particular deployment can change the ranking. [Fixed workload](benchmark_execution_contract.md#fixed-rgb-workload)
 
 ## Why measure throughput and GPU memory together?
 

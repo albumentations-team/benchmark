@@ -58,8 +58,8 @@ fall outside the production benchmark.
 | Seeds | 137, 138, 139, 140, 141 |
 | Batch size | 256 images |
 | Warm-up | 30 full batches outside the timer |
-| Measurement | 100 full batches, 25,600 images |
-| Workers | 15, `persistent_workers=True`, `prefetch_factor=2`, `pin_memory=True` |
+| Measurement | 165 full batches, 42,240 images; a whole number of 15-worker rounds (11) |
+| Workers | 15, started with `fork`, `persistent_workers=True`, `prefetch_factor=2`, `pin_memory=True` |
 | Hardware | Standard `g2-standard-16` VMs, each with one NVIDIA L4, in any eligible GCP zone. A run uses up to 20 VMs at once |
 
 All PyTorch DataLoader paths use `prefetch_factor=2`. Each worker can prepare up to two
@@ -190,7 +190,7 @@ a fixed crop size, `quality` changes the quantization tables. The kernel process
 the same number of blocks and performs the same operations at every quality.
 Reading and decoding the source JPEG still count toward the measured throughput.
 [DALI operator](https://docs.nvidia.com/deeplearning/dali/user-guide/docs/operations/nvidia.dali.fn.jpeg_compression_distortion.html) ·
-[DALI 2.4.0 GPU kernel](https://github.com/NVIDIA/DALI/blob/v2.4.0/dali/kernels/imgproc/jpeg/jpeg_distortion_gpu_impl.cuh)
+[DALI 2.5.0 GPU kernel](https://github.com/NVIDIA/DALI/blob/v2.5.0/dali/kernels/imgproc/jpeg/jpeg_distortion_gpu_impl.cuh)
 
 ColorJitter recipes sample factors and operation order per image. DALI uses
 its native hue adjustment, an RGB-space approximation to HSV hue rotation.
@@ -359,7 +359,10 @@ original cells for reproduction.
 For a targeted run, `measurements` lists the implementation IDs to measure for each
 recipe. The catalog still records full support. The paper generators take a complete
 RGB run and can replace its AX observations with a complete AX-only run under the
-same workload, hardware, and package locks.
+same workload, hardware, and recipes (`--ax-run`). The AX-only run's RGB package lock may differ
+from the full run's only in the `albumentationsx` and `albucore` entries, which a new AX release
+moves together; the generator rejects any other difference and checks that every replacement cell
+records the locked AX version. `configs/families/rgb-ax.yaml` freezes that run.
 
 ## Adding a benchmark family
 

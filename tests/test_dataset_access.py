@@ -1,6 +1,9 @@
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from augbench.dataset_access import prewarm_files, reordered_items
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_prewarm_reads_every_file_once_in_selection_order(tmp_path: Path) -> None:

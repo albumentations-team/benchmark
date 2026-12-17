@@ -1,6 +1,6 @@
 \begin{tikzpicture}
 \begin{axis}[width=8.2cm, xmin=0, xmax=2.0, xtick distance=1, minor x tick num=1,
-  xticklabel={$\pgfmathprintnumber{\tick}\times$}, ytick={0,...,1}, yticklabels={TorchVision CPU,TorchVision GPU}, ymin=-0.7, ymax=1.7,
+  xticklabel={$\pgfmathprintnumber{\tick}\times$}, ytick={0,...,1}, yticklabels={TorchVision GPU,TorchVision CPU}, ymin=-0.7, ymax=1.7,
   height=2.90cm,
   xlabel={Throughput of the path divided by AX on each shared recipe},
   legend style={at={(0.5,-0.22)}, anchor=north, draw=none, font=\footnotesize, legend columns=2,
@@ -12,21 +12,21 @@
 \addlegendentry{interval excludes 1}
 \addlegendimage{only marks, mark=o, mark size=1.7pt, thick, black!70}
 \addlegendentry{tied}
-\addplot[only marks, forget plot, mark=*, mark size=1.5pt, draw=pathTorchVisionCPU!75!black, fill=pathTorchVisionCPU] coordinates {(0.843568,-0.18) (0.87063,0.135) (0.800054,0.045) (0.852939,-0.045) (0.900259,-0.135) (0.798968,0.18) (0.578111,0.09) (0.653369,0) (0.655491,-0.09) (0.0782114,-0.18) (0.344137,0.135) (0.873236,0.045) (0.838138,-0.045) (0.558136,-0.135) (0.39872,0.18) (0.874873,0.09) (0.878826,0) (0.78706,-0.09) (0.483548,-0.18) (0.693026,0.135) (0.76522,0.045) (0.844647,-0.045) (0.836966,-0.135) (0.677317,0.18) (0.830277,0.09) (0.780447,0) (0.368296,-0.09) (0.67179,-0.18) (0.340041,0.135) (0.343447,0.045) (0.862122,-0.045) (0.859403,-0.135) (0.900665,0.18) (0.883659,0.09) (0.829696,0) (0.830741,-0.09) (0.91291,-0.18) (0.834101,0.135) (0.860965,0.045) (0.775789,-0.045) (0.855591,-0.135) (0.643145,0.18)};
-\addplot[only marks, forget plot, mark=*, mark size=1.5pt, draw=pathTorchVisionGPU!75!black, fill=pathTorchVisionGPU] coordinates {(0.664536,1.045) (0.891815,0.955) (0.969978,0.865) (0.838402,1.18) (0.399925,1.09) (0.446594,1) (0.323084,0.91) (0.0104938,0.82) (0.254213,1.135) (0.818772,1.045) (0.871241,0.955) (0.567574,0.865) (1.16634,1.18) (0.886631,1.09) (0.903722,1) (0.920197,0.91) (0.671026,0.82) (0.744805,1.135) (0.424519,1.045) (0.554122,0.955) (0.731038,0.865) (0.771891,1) (0.278438,0.91) (0.466951,0.82) (0.243971,1.135) (0.253454,1.045) (0.864996,0.955) (0.926938,0.865) (1.40705,1.09) (0.957894,1) (0.847172,0.91) (1.0705,0.82) (0.81733,1.135) (0.851304,1.045) (0.601129,0.955) (0.590425,0.865) (0.456525,1.18)};
-\addplot[only marks, forget plot, mark=o, mark size=1.7pt, thick, draw=pathTorchVisionGPU, fill=white] coordinates {(0.965622,0.82) (1.12617,1.135) (1.04393,1.18) (0.977601,1.09) (1.01479,1.18)};
+\addplot[only marks, forget plot, mark=*, mark size=1.5pt, draw=pathTorchVisionGPU!75!black, fill=pathTorchVisionGPU] coordinates {(0.901364,-0.18) (0.610686,0.045) (0.836098,-0.045) (0.795196,-0.135) (0.760345,0.18) (0.368551,0.09) (0.413007,0) (0.311669,-0.09) (0.00988201,-0.18) (0.257278,0.135) (0.693121,0.045) (0.763661,-0.045) (0.503454,-0.135) (0.772631,0.09) (0.856943,0) (0.804252,-0.09) (0.593721,-0.18) (0.705298,0.135) (0.385994,0.045) (0.505395,-0.045) (0.686807,-0.135) (0.906024,0.18) (0.86345,0.09) (0.671224,0) (0.281013,-0.09) (0.426627,-0.18) (0.243363,0.135) (0.259544,0.045) (0.730151,-0.045) (0.811038,-0.135) (1.23175,0.09) (0.790934,0) (0.779484,-0.09) (0.9302,-0.18) (0.687374,0.135) (0.846494,0.045) (0.578754,-0.045) (0.562441,-0.135) (0.437501,0.18)};
+\addplot[only marks, forget plot, mark=o, mark size=1.7pt, thick, draw=pathTorchVisionGPU, fill=white] coordinates {(1.00805,0.135) (1.02718,0.18) (0.962624,0.18)};
+\addplot[only marks, forget plot, mark=*, mark size=1.5pt, draw=pathTorchVisionCPU!75!black, fill=pathTorchVisionCPU] coordinates {(0.858678,0.82) (0.891381,1.135) (0.809778,1.045) (0.897706,0.955) (0.893036,0.865) (0.825951,1.18) (0.587154,1.09) (0.667875,1) (0.678762,0.91) (0.0751842,0.82) (0.367998,1.135) (0.887306,1.045) (0.849849,0.955) (0.55934,0.865) (0.419896,1.18) (0.888175,1.09) (0.905257,1) (0.804661,0.91) (0.490112,0.82) (0.709836,1.135) (0.780868,1.045) (0.872154,0.955) (0.882607,0.865) (0.692217,1.18) (0.850879,1.09) (0.797575,1) (0.386075,0.91) (0.684375,0.82) (0.363719,1.135) (0.371513,1.045) (0.873452,0.955) (0.883838,0.865) (0.911202,1.18) (0.880711,1.09) (0.875774,1) (0.856114,0.91) (0.901554,0.82) (0.854748,1.135) (0.880068,1.045) (0.79577,0.955) (0.863497,0.865) (0.663915,1.18)};
 \node[anchor=south east,xshift=40pt,font=\footnotesize\bfseries] at (axis cs:2.0,1.55) {shared};
 \node[anchor=south east,xshift=80pt,font=\footnotesize\bfseries] at (axis cs:2.0,1.55) {faster};
 \node[anchor=south east,xshift=112pt,font=\footnotesize\bfseries] at (axis cs:2.0,1.55) {tied};
 \node[anchor=south east,xshift=152pt,font=\footnotesize\bfseries] at (axis cs:2.0,1.55) {slower};
 \draw[black!40] ([xshift=4pt]axis cs:2.0,1.55) -- ([xshift=152pt]axis cs:2.0,1.55);
 \node[anchor=east,xshift=40pt,font=\footnotesize] at (axis cs:2.0,0) {42};
-\node[anchor=east,xshift=80pt,font=\footnotesize] at (axis cs:2.0,0) {0};
-\node[anchor=east,xshift=112pt,font=\footnotesize] at (axis cs:2.0,0) {0};
-\node[anchor=east,xshift=152pt,font=\footnotesize] at (axis cs:2.0,0) {42};
+\node[anchor=east,xshift=80pt,font=\footnotesize] at (axis cs:2.0,0) {1};
+\node[anchor=east,xshift=112pt,font=\footnotesize] at (axis cs:2.0,0) {3};
+\node[anchor=east,xshift=152pt,font=\footnotesize] at (axis cs:2.0,0) {38};
 \node[anchor=east,xshift=40pt,font=\footnotesize] at (axis cs:2.0,1) {42};
-\node[anchor=east,xshift=80pt,font=\footnotesize] at (axis cs:2.0,1) {3};
-\node[anchor=east,xshift=112pt,font=\footnotesize] at (axis cs:2.0,1) {5};
-\node[anchor=east,xshift=152pt,font=\footnotesize] at (axis cs:2.0,1) {34};
+\node[anchor=east,xshift=80pt,font=\footnotesize] at (axis cs:2.0,1) {0};
+\node[anchor=east,xshift=112pt,font=\footnotesize] at (axis cs:2.0,1) {0};
+\node[anchor=east,xshift=152pt,font=\footnotesize] at (axis cs:2.0,1) {42};
 \end{axis}
 \end{tikzpicture}

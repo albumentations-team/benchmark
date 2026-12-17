@@ -12,7 +12,7 @@ The data loader prepares the next batch while the GPU trains on the current one.
 
 ## Results
 
-- **Input pipeline alone.** DALI delivers the most images per second: 5,857, the median over the 31 recipes all paths share, while holding 912 MiB of GPU memory. The CPU paths deliver 1,317 to 3,124 images/s and hold 300 to 440 MiB. DALI decodes only the crop window when a recipe starts with a crop: 5,906 images/s on 21 recipes, against 4,825 on the 10 that need the whole image.
+- **Input pipeline alone.** DALI delivers the most images per second: 6,364, the median over the 31 recipes all paths share, while holding 912 MiB of GPU memory. The CPU paths deliver 1,334 to 3,198 images/s and hold 300 to 440 MiB. DALI decodes only the crop window when a recipe starts with a crop: 6,447 images/s on 21 recipes, against 5,355 on the 10 that need the whole image.
 - **ResNet-18 training step (1,707 images/s without input).** AlbumentationsX and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 23% (TorchVision GPU), 36% (Kornia CPU), 55% (TorchVision CPU), 80% (Pillow) and 92% (DALI).
 - **ResNet-50 training step (529 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 49% (TorchVision GPU).
 
@@ -28,14 +28,14 @@ Medians over the 31 recipes that all eight paths support:
 
 | Path | Version | Images/s | Slowest to fastest recipe | Peak GPU memory (MiB) |
 | --- | --- | ---: | ---: | ---: |
-| DALI | 2.4.0 | 5,857 | 4,523–6,051 | 912 |
-| AlbumentationsX | 2.6.9 | 3,124 | 2,542–3,418 | 300 |
-| Pillow-AllSIMD | 13.0.0.post4 | 2,737 | 1,701–3,077 | 330 |
-| TorchVision CPU | 0.29.2 | 2,524 | 1,690–3,012 | 330 |
-| TorchVision GPU | 0.29.2 | 2,500 | 888–4,796 | 1,250 |
-| Pillow | 13.0.0 | 2,499 | 579–3,005 | 330 |
-| Kornia GPU | 0.9.2 | 1,568 | 724–1,833 | 538 |
-| Kornia CPU | 0.9.2 | 1,317 | 476–1,830 | 440 |
+| DALI | 2.5.0 | 6,364 | 4,334–6,653 | 912 |
+| AlbumentationsX | 2.7.6 | 3,198 | 2,578–3,471 | 300 |
+| Pillow-AllSIMD | 13.0.0.post4 | 2,803 | 1,721–3,140 | 330 |
+| TorchVision CPU | 0.29.2 | 2,640 | 1,766–3,091 | 330 |
+| Pillow | 13.0.0 | 2,536 | 592–3,073 | 330 |
+| TorchVision GPU | 0.29.2 | 2,301 | 876–4,276 | 1,276 |
+| Kornia GPU | 0.9.2 | 1,566 | 734–1,768 | 538 |
+| Kornia CPU | 0.9.2 | 1,334 | 507–1,821 | 440 |
 
 ### Each path against AlbumentationsX
 
@@ -45,12 +45,12 @@ The author maintains AlbumentationsX (AX), and AX transforms define the referenc
 
 | Path | Shared recipes | Path faster | Tied | AX faster | Median ratio, path / AX |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| DALI | 51 | 51 | 0 | 0 | 1.82 |
-| Pillow-AllSIMD | 46 | 1 | 2 | 43 | 0.90 |
-| TorchVision GPU | 42 | 3 | 5 | 34 | 0.82 |
-| TorchVision CPU | 42 | 0 | 0 | 42 | 0.81 |
+| DALI | 51 | 51 | 0 | 0 | 1.91 |
+| Pillow-AllSIMD | 46 | 1 | 1 | 44 | 0.90 |
+| TorchVision CPU | 42 | 0 | 0 | 42 | 0.84 |
 | Pillow | 46 | 1 | 0 | 45 | 0.78 |
-| Kornia GPU | 61 | 0 | 1 | 60 | 0.51 |
+| TorchVision GPU | 42 | 1 | 3 | 38 | 0.70 |
+| Kornia GPU | 61 | 0 | 0 | 61 | 0.49 |
 | Kornia CPU | 61 | 0 | 0 | 61 | 0.38 |
 
 ### Feeding a training step
@@ -89,9 +89,9 @@ A dash means the path has no implementation of that recipe. Kornia GPU and Torch
 
 ### Measurement settings
 
-One Standard `g2-standard-16` VM with one `nvidia-l4` per job. Input pipeline: 49,999 sorted ImageNet validation JPEGs (all but one CMYK file), 30 warm-up batches and 100 measured batches (25,600 images). Training step: the same files, 10 warm-up and 150 measured batches. Seeds: 137, 138, 139, 140, 141; every path reads the same file order for a given seed. DataLoader paths use 15 workers with prefetch factor 2; DALI uses the same number of threads.
+One Standard `g2-standard-16` VM with one `nvidia-l4` per job. Input pipeline: 49,999 sorted ImageNet validation JPEGs (all but one CMYK file), 30 warm-up batches and 165 measured batches (42,240 images). Training step: the same files, 10 warm-up and 150 measured batches. Seeds: 137, 138, 139, 140, 141; every path reads the same file order for a given seed. DataLoader paths use 15 workers with prefetch factor 2; DALI uses the same number of threads.
 
-NVML samples the process's GPU memory every 50 ms from before pipeline construction to the end of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: `8b5152c09b0e` (ResNet-18), `eb35667fb31d` (ResNet-50). Input-pipeline run: `d84d75894f2a`.
+NVML samples the process's GPU memory every 50 ms from before pipeline construction to the end of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: `8b5152c09b0e` (ResNet-18), `eb35667fb31d` (ResNet-50). Input-pipeline run: `7550787c3346`; `f6d2996e6bfa` replaces its AlbumentationsX cells. The training runs used an earlier package lock, so their library versions differ from the table above.
 
 <!-- END GENERATED RESULTS -->
 

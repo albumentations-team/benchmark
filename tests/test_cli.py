@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -6,8 +7,10 @@ from augbench.cli import main
 from augbench.frozen_run import FrozenRun
 from augbench.gcp_controller import GcpLaunch, LaunchedInstance
 from augbench.guest_request import GuestRequest
-from augbench.run_config import FamilyRunConfig
 from augbench.run_records import RunInputs, build_run_record
+
+if TYPE_CHECKING:
+    from augbench.run_config import FamilyRunConfig
 
 ROOT = Path(__file__).parents[1]
 

@@ -22,7 +22,7 @@ def test_rgb_config_defines_the_entire_runnable_contract() -> None:
     assert config.dataset.archive_member_suffix == ".JPEG"
     assert config.execution.batch_size == 256
     assert config.execution.warmup_batches == 30
-    assert config.execution.measured_batches == 100
+    assert config.execution.measured_batches == 165
     assert config.execution.seeds == (137, 138, 139, 140, 141)
     assert config.execution.num_workers == 15
     assert config.execution.prefetch_factor == 2

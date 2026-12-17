@@ -140,7 +140,8 @@ stage_environment() {
     --link-mode copy "$lock_path"
   if [[ "$cache_missing" == true ]]; then
     tar --exclude='bin/python*' -czf "$cache_archive" -C "$environment_root" .
-    gcloud storage cp --quiet --if-generation-match=0 "$cache_archive" "$cache_uri" || true
+    gcloud storage cp --quiet --if-generation-match=0 "$cache_archive" "$cache_uri" ||
+      echo "Environment cache not uploaded (another VM may have published it first); continuing."
   fi
 }
 

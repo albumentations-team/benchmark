@@ -14,18 +14,20 @@ The output is `paper/build/main.pdf`. The generated inputs are checked in, so th
 
 ## Regenerate the results
 
-The report combines three immutable runs. All three are under `gs://imagenet_validation/augmentation-benchmark/runs/<run_id>/`, each with a `run.json` manifest and a `cells/` directory. A run's source archive is `code/<code_archive_sha256>/source.tar.gz` under the same root; the recipe catalog and package lock below come from it (or from the listed Git revision).
+The report combines four immutable runs. All four are under `gs://imagenet_validation/augmentation-benchmark/runs/<run_id>/`, each with a `run.json` manifest and a `cells/` directory. A run's source archive is `code/<code_archive_sha256>/source.tar.gz` under the same root; the recipe catalog and package lock below come from it (or from the listed Git revision).
 
 | Run | Run ID | Source revision |
 | --- | --- | --- |
-| Input pipeline, all eight paths | `d84d75894f2a0b5ad879c5df1c06ca1ec82690486652c62ed50295a241e19a1a` | `fd09812` |
+| Input pipeline, all eight paths | `7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363` | `8bc9a2f` |
+| Input pipeline, AlbumentationsX 2.7.6 replaces the AlbumentationsX cells | `f6d2996e6bfae6c0ae5602a40fb63bbe3c53e49f77960fe26f087286d1bab92d` | `60830eb` |
 | Training step, ResNet-18 | `8b5152c09b0eb23f4a6b0fb87d01650da8575cef8e37818049ac54974b866822` | `fd09812` |
 | Training step, ResNet-50 | `eb35667fb31dfd0f2a47b5b3c50f61b646291a289d99a7c5f2e32b2aece05c61` | `fd09812` |
 
-Put each run in its own directory: `run.json`, `cells/`, and the run's recipe catalog (`catalog/recipes/rgb.yaml` or `imagenet_train.yaml` at the source revision). Then, from the repository root:
+Put each run in its own directory: `run.json`, `cells/`, and the run's recipe catalog (`catalog/recipes/rgb.yaml` or `imagenet_train.yaml` at the source revision). The AlbumentationsX run needs the RGB package locks of both input-pipeline runs, `environments/rgb/lock.txt` at `8bc9a2f` and at `60830eb`; the generator accepts them only if AlbumentationsX and Albucore are the sole differences. Then, from the repository root:
 
 ```bash
-rgb_args=(--run rgb/run.json --cells rgb/cells --recipes rgb/rgb.yaml)
+rgb_args=(--run rgb/run.json --cells rgb/cells --recipes rgb/rgb.yaml
+  --ax-run rgb-ax/run.json rgb-ax/cells rgb-ax/rgb.yaml rgb/rgb.lock rgb-ax/rgb.lock)
 uv run python -m paper.generate_results "${rgb_args[@]}"
 uv run python -m paper.generate_training \
   --run resnet18/run.json resnet18/cells resnet18/imagenet_train.yaml \

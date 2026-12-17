@@ -215,7 +215,7 @@ def training_shares(panels: Sequence[tuple[str, Sequence[Row]]], recipe_names: S
     offsets = [(index - (len(recipes) - 1) / 2) * 0.18 for index in range(len(recipes))]
     axes = []
     for panel, (title, rows) in enumerate(panels):
-        plots = []
+        plots: list[str] = []
         if panel == 0:
             plots.extend(
                 f"\\addlegendimage{{only marks, mark={mark}, mark size=1.7pt, black!70}}"
