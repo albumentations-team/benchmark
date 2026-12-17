@@ -337,8 +337,7 @@ The longer window changed the absolute rates more than any code change. It is 16
 15 DataLoader workers. An earlier run of the same paths with the short window (run \texttt{d89b7ecffa4c}) measured the
 DataLoader paths 25--29\% lower here than there: AX 3,198 images/s against 4,348 on the 31 shared recipes,
 Pillow-AllSIMD 2,803 against 3,839, TorchVision CPU 2,640 against 3,537, and Kornia CPU 1,334 against 1,867.
-DALI is 1.5\% higher (6,364 against 6,271) and TorchVision GPU, whose workers only read JPEG bytes, is 8\% lower
-(2,301 against 2,507). The pattern for the DataLoader paths fits a start-up effect visible in the code: the 15
+DALI is 1.5\% higher (6,364 against 6,271). The pattern for the DataLoader paths fits a start-up effect visible in the code: the 15
 DataLoader workers start together and prepare up to 30 batches while the one warm-up batch is
 consumed, so a window of 32 batches begins with about 14 batches already finished. A longer warm-up
 and window removes that head start. We did not isolate the cause with a separate experiment, and the library
