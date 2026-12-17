@@ -20,8 +20,8 @@ The report combines four immutable runs. All four are under `gs://imagenet_valid
 | --- | --- | --- |
 | Input pipeline, all eight paths | `7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363` | `8bc9a2f` |
 | Input pipeline, AlbumentationsX 2.7.6 replaces the AlbumentationsX cells | `f6d2996e6bfae6c0ae5602a40fb63bbe3c53e49f77960fe26f087286d1bab92d` | `60830eb` |
-| Training step, ResNet-18 | `8b5152c09b0eb23f4a6b0fb87d01650da8575cef8e37818049ac54974b866822` | `fd09812` |
-| Training step, ResNet-50 | `eb35667fb31dfd0f2a47b5b3c50f61b646291a289d99a7c5f2e32b2aece05c61` | `fd09812` |
+| Training step, ResNet-18 | `eab67a74bba315e5190bd139b4801219549cf6e96afa7074ed584ca065740748` | `3d8cd5f` |
+| Training step, ResNet-50 | `feee92205cd592989c13659307f24f13961f986d14bf6b7426d75b93583ef2d7` | `3d8cd5f` |
 
 Put each run in its own directory: `run.json`, `cells/`, and the run's recipe catalog (`catalog/recipes/rgb.yaml` or `imagenet_train.yaml` at the source revision). The AlbumentationsX run needs the RGB package locks of both input-pipeline runs, `environments/rgb/lock.txt` at `8bc9a2f` and at `60830eb`; the generator accepts them only if AlbumentationsX and Albucore are the sole differences. Then, from the repository root:
 
