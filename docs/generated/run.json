@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "d84d75894f2a0b5ad879c5df1c06ca1ec82690486652c62ed50295a241e19a1a",
+  "run_id": "7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363",
   "family_config": {
     "cloud": "configs/cloud/gcp-l4.yaml",
     "coverage_catalog": "catalog/operations.yaml",
@@ -15,7 +15,7 @@
     },
     "execution": {
       "batch_size": 256,
-      "measured_batches": 100,
+      "measured_batches": 165,
       "num_workers": 15,
       "persistent_workers": true,
       "prefetch_factor": 2,
@@ -53,23 +53,23 @@
     "schema_version": 1
   },
   "inputs": {
-    "git_commit": "fd0981270dea5be638890b112c875447555e919d",
-    "code_archive_sha256": "10fb36cf4aebc7dad16036d258cc2181ba1147509f7b86fb6017c123c86f9a15",
+    "git_commit": "8bc9a2fab28cde08528925436e116875e408211a",
+    "code_archive_sha256": "0c9326f1dbae5a9701db4269d888db85a0e41ed7315e4622873ebe97761e27f6",
     "dataset_archive_sha256": "1a97eafff044ac04b5f222fa83a6a20d5f9946f053fee86fa4f1ce030c64c8a2",
     "recipe_catalog_sha256": "2cbf6e7e1a030284dd5099bd2c15d408d2c067af8d84e1396d24226d4c896bf5",
     "environment_lock_sha256": {
-      "pillow_allsimd": "d6d279fadead4b30426d96f4dfbfcdf77c4ae876b91d44915b20e20b1996cf8a",
-      "rgb": "597eec39911aa9ce3ef02b8f6a8d94ceaa202ae62bbd979322268ac0a4602eca"
+      "pillow_allsimd": "474ed3dc8f5d14ce6f7e000acaf7425f68295ce8b26ae079e0ef4429c5a9207c",
+      "rgb": "bdda80149976956e3a6e5b94b8c6fe29e1e786d56a74a88a5779c81c05ba570d"
     }
   },
   "hardware": {
     "accelerator": "nvidia-l4",
     "boot_disk_size_gib": "350",
     "boot_disk_type": "pd-balanced",
-    "image": "projects/deeplearning-platform-release/global/images/common-cu129-ubuntu-2204-nvidia-580-v20260730",
+    "image": "projects/deeplearning-platform-release/global/images/common-cu129-ubuntu-2404-nvidia-580-v20261215",
     "machine_type": "g2-standard-16",
     "provisioning_model": "STANDARD",
-    "python_version": "3.13.14"
+    "python_version": "3.14.10"
   },
   "access_order": "seeded-random-without-replacement"
 }

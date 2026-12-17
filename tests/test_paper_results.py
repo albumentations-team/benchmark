@@ -234,11 +234,60 @@ def test_torchvision_gpu_replacement_allows_only_addition_of_torchcodec(
         assert paper._torchcodec_lock_version(*runs, old_lock, new_lock) == "0.17.0"
 
 
+_AX_LOCK = b"""albucore==0.3.16 \\
+    --hash=sha256:aa
+    # via
+    #   -r environments/rgb/requirements.in
+    #   albumentationsx
+albumentationsx==2.7.5 \\
+    --hash=sha256:bb
+    # via -r environments/rgb/requirements.in
+torch==2.15.0 \\
+    --hash=sha256:cc
+"""
+
+
+def _lock_runs(tmp_path: Path, selected_run: RunRecord, new_lock: bytes) -> tuple[list[RunRecord], Path, Path]:
+    old_path, new_path = tmp_path / "rgb.lock", tmp_path / "ax.lock"
+    old_path.write_bytes(_AX_LOCK)
+    new_path.write_bytes(new_lock)
+    runs = [
+        selected_run.model_copy(
+            update={
+                "inputs": selected_run.inputs.model_copy(
+                    update={"environment_lock_sha256": {"rgb": hashlib.sha256(path.read_bytes()).hexdigest()}}
+                )
+            }
+        )
+        for path in (old_path, new_path)
+    ]
+    return runs, old_path, new_path
+
+
+def test_ax_replacement_allows_only_albumentationsx_and_albucore_to_change(
+    tmp_path: Path, selected_run: RunRecord
+) -> None:
+    newer = _AX_LOCK.replace(b"0.3.16", b"0.3.17").replace(b"2.7.5", b"2.7.6").replace(b"sha256:aa", b"sha256:dd")
+    runs, old_path, new_path = _lock_runs(tmp_path, selected_run, newer)
+
+    assert paper._ax_lock_version(*runs, old_path, new_path) == "2.7.6"
+
+
+def test_ax_replacement_rejects_any_other_lock_change(tmp_path: Path, selected_run: RunRecord) -> None:
+    newer = _AX_LOCK.replace(b"2.7.5", b"2.7.6").replace(b"torch==2.15.0", b"torch==2.14.0")
+    runs, old_path, new_path = _lock_runs(tmp_path, selected_run, newer)
+
+    with pytest.raises(ValueError, match="sole changes"):
+        paper._ax_lock_version(*runs, old_path, new_path)
+
+
 def test_published_export_flag_marks_the_published_run(paper_data: paper._PaperData, selected_run: RunRecord) -> None:
     published = selected_run.model_copy(update={"run_id": paper.RUN_ID})
+    ax_run = selected_run.model_copy(update={"run_id": paper.AX_RUN_ID})
 
-    assert readme.export_results(paper_data, published)["is_published_run"] is True
-    assert readme.export_results(paper_data, selected_run)["is_published_run"] is False
+    assert readme.export_results(paper_data, published, (ax_run,))["is_published_run"] is True
+    assert readme.export_results(paper_data, published)["is_published_run"] is False
+    assert readme.export_results(paper_data, selected_run, (ax_run,))["is_published_run"] is False
 
 
 def test_selected_run_rejects_missing_foreign_or_tampered_results(

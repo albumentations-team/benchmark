@@ -359,7 +359,10 @@ original cells for reproduction.
 For a targeted run, `measurements` lists the implementation IDs to measure for each
 recipe. The catalog still records full support. The paper generators take a complete
 RGB run and can replace its AX observations with a complete AX-only run under the
-same workload, hardware, and package locks.
+same workload, hardware, and recipes (`--ax-run`). The AX-only run's RGB package lock may differ
+from the full run's only in the `albumentationsx` and `albucore` entries, which a new AX release
+moves together; the generator rejects any other difference and checks that every replacement cell
+records the locked AX version. `configs/families/rgb-ax.yaml` freezes that run.
 
 ## Adding a benchmark family
 

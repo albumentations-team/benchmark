@@ -19,6 +19,7 @@ from augbench.run_config import FamilyRunConfig
 from paper.figures import LABELS
 from paper.generate_results import (
     AX,
+    AX_RUN_ID,
     PILLOW_ALLSIMD,
     RUN_ID,
     _dali_decode_metrics,
@@ -35,7 +36,7 @@ from paper.generate_training import recipe_label
 from paper.intervals import median_interval
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Mapping, Sequence
 
     from augbench.run_records import RunRecord
     from paper.generate_results import _PaperData
@@ -223,7 +224,7 @@ def export_results(
         "schema_version": 2,
         "run": run.model_dump(mode="json"),
         "supplemental_runs": [source.model_dump(mode="json") for source in supplemental_runs],
-        "is_published_run": not supplemental_runs and run.run_id == RUN_ID,
+        "is_published_run": run.run_id == RUN_ID and [source.run_id for source in supplemental_runs] == [AX_RUN_ID],
         "measurement_count": sum(map(len, data.groups.values())),
         "gpu_memory_poll_ms": _single(
             {record.gpu_memory.poll_interval_ms for records in data.groups.values() for record in records}
@@ -498,9 +499,19 @@ def _workload_lines(
             f"NVML samples the process's GPU memory every {poll_ms} ms from before pipeline construction to the end "
             "of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: "
             + ", ".join(f"`{item['run_id'][:12]}` ({_MODEL_NAMES[item['model']]})" for item in training["runs"])
-            + f". Input-pipeline run: `{run.run_id[:12]}`."
+            + f". Input-pipeline run: `{run.run_id[:12]}`{_replacement_note(data.supplemental_runs)}"
+            "The training runs used an earlier package lock, so their library versions differ from the table above."
         ),
     ]
+
+
+def _replacement_note(sources: Sequence[RunRecord]) -> str:
+    notes = []
+    for source in sources:
+        if measurements := source.family_config.get("measurements"):
+            paths = sorted({LABELS[path] for selected in measurements.values() for path in selected})
+            notes.append(f"; `{source.run_id[:12]}` replaces its {', '.join(paths)} cells")
+    return "".join(notes) + ". "
 
 
 def _image(name: str, description: str) -> str:
