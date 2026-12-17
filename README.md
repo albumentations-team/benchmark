@@ -13,8 +13,8 @@ The data loader prepares the next batch while the GPU trains on the current one.
 ## Results
 
 - **Input pipeline alone.** DALI delivers the most images per second: 6,364, the median over the 31 recipes all paths share, while holding 912 MiB of GPU memory. The CPU paths deliver 1,334 to 3,198 images/s and hold 300 to 440 MiB. DALI decodes only the crop window when a recipe starts with a crop: 6,447 images/s on 21 recipes, against 5,355 on the 10 that need the whole image.
-- **ResNet-18 training step (1,707 images/s without input).** AlbumentationsX and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 23% (TorchVision GPU), 36% (Kornia CPU), 55% (TorchVision CPU), 80% (Pillow) and 92% (DALI).
-- **ResNet-50 training step (529 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 49% (TorchVision GPU).
+- **ResNet-18 training step (1,705 images/s without input).** AlbumentationsX and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 22% (TorchVision GPU), 37% (Kornia CPU), 56% (TorchVision CPU), 80% (Pillow) and 91% (DALI).
+- **ResNet-50 training step (530 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 48% (TorchVision GPU).
 
 2,105 input-pipeline measurements cover 421 path–recipe pairs with 5 seeds each. Every measurement records throughput and peak process GPU memory in the same pass. [Per-seed results](docs/generated/results.json) · [training-step results](docs/generated/training-summary.md)
 
@@ -59,31 +59,31 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 
 ![Training-step throughput as a share of the model-only ceiling, per path and recipe](docs/generated/training.png)
 
-**ResNet-18, batch 256.** Ceiling 1,707 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
+**ResNet-18, batch 256.** Ceiling 1,705 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
 
 | Path | Crop + flip | + ColorJitter | + ColorJitter + Erasing | + RandAugment |
 | --- | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 100% (1,749) | 100% (1,744) | 100% (1,738) | 100% (1,726) |
-| Pillow-AllSIMD | 98% (1,664) | – | – | 99% (1,656) |
-| DALI | 97% (1,669) | 92% (1,565) | 92% (1,562) | 96% (1,631) |
-| Pillow | 98% (1,697) | – | – | 80% (1,379) |
-| TorchVision CPU | 98% (1,706) | 56% (964) | 55% (933) | 89% (1,503) |
-| Kornia CPU | 82% (1,401) | 39% (680) | 36% (626) | 46% (799) |
-| TorchVision GPU | 61% (1,048) | 26% (439) | 23% (378) | 34% (580) |
-| Kornia GPU | 85% (1,469) | 17% (287) | 17% (283) | 15% (253) |
+| AlbumentationsX | 99% (1,733) | 99% (1,709) | 100% (1,701) | 100% (1,705) |
+| Pillow-AllSIMD | 98% (1,697) | – | – | 99% (1,691) |
+| DALI | 97% (1,654) | 92% (1,566) | 91% (1,553) | 95% (1,625) |
+| Pillow | 98% (1,699) | – | – | 80% (1,381) |
+| TorchVision CPU | 98% (1,700) | 57% (984) | 56% (960) | 90% (1,521) |
+| Kornia CPU | 82% (1,410) | 40% (674) | 37% (626) | 46% (784) |
+| TorchVision GPU | 60% (1,031) | 26% (439) | 22% (376) | 33% (576) |
+| Kornia GPU | 83% (1,423) | 17% (286) | 17% (283) | 15% (253) |
 
-**ResNet-50, batch 128.** Ceiling 529 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
+**ResNet-50, batch 128.** Ceiling 530 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
 
 | Path | Crop + flip | + ColorJitter | + ColorJitter + Erasing | + RandAugment |
 | --- | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 99% (532) | 99% (527) | 100% (527) | 100% (527) |
-| Pillow-AllSIMD | 99% (525) | – | – | 100% (528) |
-| Pillow | 99% (532) | – | – | 99% (525) |
-| TorchVision CPU | 99% (532) | 99% (528) | 99% (526) | 99% (526) |
-| Kornia CPU | 98% (523) | 99% (524) | 99% (524) | 99% (524) |
-| DALI | 99% (522) | 98% (515) | 98% (514) | 99% (520) |
-| TorchVision GPU | 83% (439) | 53% (279) | 49% (255) | 63% (331) |
-| Kornia GPU | 98% (521) | 40% (209) | 39% (207) | 36% (191) |
+| AlbumentationsX | 99% (535) | 100% (530) | 100% (529) | 100% (528) |
+| Pillow-AllSIMD | 99% (526) | – | – | 100% (528) |
+| Kornia CPU | 98% (524) | 99% (526) | 99% (526) | 99% (525) |
+| Pillow | 99% (533) | – | – | 99% (526) |
+| TorchVision CPU | 99% (530) | 99% (524) | 99% (526) | 99% (525) |
+| DALI | 99% (524) | 98% (517) | 97% (516) | 98% (522) |
+| TorchVision GPU | 83% (440) | 53% (279) | 48% (253) | 62% (329) |
+| Kornia GPU | 98% (524) | 39% (206) | 38% (204) | 36% (189) |
 
 A dash means the path has no implementation of that recipe. Kornia GPU and TorchVision GPU augment on the GPU inside the training loop, so their work takes GPU time from the step.
 
@@ -91,7 +91,7 @@ A dash means the path has no implementation of that recipe. Kornia GPU and Torch
 
 One Standard `g2-standard-16` VM with one `nvidia-l4` per job. Input pipeline: 49,999 sorted ImageNet validation JPEGs (all but one CMYK file), 30 warm-up batches and 165 measured batches (42,240 images). Training step: the same files, 10 warm-up and 150 measured batches. Seeds: 137, 138, 139, 140, 141; every path reads the same file order for a given seed. DataLoader paths use 15 workers with prefetch factor 2; DALI uses the same number of threads.
 
-NVML samples the process's GPU memory every 50 ms from before pipeline construction to the end of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: `8b5152c09b0e` (ResNet-18), `eb35667fb31d` (ResNet-50). Input-pipeline run: `7550787c3346`; `f6d2996e6bfa` replaces its AlbumentationsX cells. The training runs used an earlier package lock, so their library versions differ from the table above.
+NVML samples the process's GPU memory every 50 ms from before pipeline construction to the end of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: `eab67a74bba3` (ResNet-18), `feee92205cd5` (ResNet-50). Input-pipeline run: `7550787c3346`; `f6d2996e6bfa` replaces its AlbumentationsX cells.
 
 <!-- END GENERATED RESULTS -->
 

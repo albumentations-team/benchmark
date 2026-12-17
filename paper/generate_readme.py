@@ -500,7 +500,6 @@ def _workload_lines(
             "of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: "
             + ", ".join(f"`{item['run_id'][:12]}` ({_MODEL_NAMES[item['model']]})" for item in training["runs"])
             + f". Input-pipeline run: `{run.run_id[:12]}`{_replacement_note(data.supplemental_runs)}"
-            "The training runs used an earlier package lock, so their library versions differ from the table above."
         ),
     ]
 

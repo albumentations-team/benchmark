@@ -28624,7 +28624,7 @@
     },
     "training": {
       "caption": "Training-step throughput as a share of the model-only ceiling, with the seed interval.",
-      "sha256": "fd69c8ba7f1c38e710bd9dbff55c77490ef87759756ddcabc816b81d1e5446a0",
+      "sha256": "298553436067ad1244b425934335175aa7a05a78970fd96ea6583bbd35de93c3",
       "width": 1132,
       "height": 604
     },
