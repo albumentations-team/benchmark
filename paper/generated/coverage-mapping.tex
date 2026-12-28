@@ -16,7 +16,7 @@ Channel\allowbreak{}Shuffle & Random\allowbreak{}Channel\allowbreak{}Shuffle & R
 Channel\allowbreak{}Swap & color.\allowbreak{}rgb\_\allowbreak{}to\_\allowbreak{}bgr & functional.\allowbreak{}permute\_\allowbreak{}channels & Image.\allowbreak{}split + Image.\allowbreak{}merge & color\_\allowbreak{}space\_\allowbreak{}conversion RGB to BGR [composed] \\
 Chromatic\allowbreak{}Aberration & --- & --- & --- & --- \\
 Coarse\allowbreak{}Dropout & Random\allowbreak{}Erasing & Random\allowbreak{}Erasing & Image.\allowbreak{}paste & uniform + erase [composed] \\
-Color\allowbreak{}Jitter & Color\allowbreak{}Jitter /\allowbreak{} Color\allowbreak{}Jiggle & Color\allowbreak{}Jitter & --- & color\_\allowbreak{}twist [approx.] \\
+Color\allowbreak{}Jitter & Color\allowbreak{}Jitter /\allowbreak{} Color\allowbreak{}Jiggle & Color\allowbreak{}Jitter & Image\allowbreak{}Enhance + HSV hue lookup [composed] & color\_\allowbreak{}twist [approx.] \\
 Colorize & color.\allowbreak{}Apply\allowbreak{}Color\allowbreak{}Map & --- & Image\allowbreak{}Ops.\allowbreak{}colorize & color\_\allowbreak{}space\_\allowbreak{}conversion + lookup\_\allowbreak{}table [composed] \\
 Constrained\allowbreak{}Coarse\allowbreak{}Dropout & --- & --- & --- & --- \\
 Copy\allowbreak{}And\allowbreak{}Paste & --- & --- & --- & --- \\
@@ -31,7 +31,7 @@ Elastic\allowbreak{}Transform & Random\allowbreak{}Elastic\allowbreak{}Transform
 Emboss & --- & --- & Image\allowbreak{}Filter.\allowbreak{}Kernel & filter + emboss kernel [composed] \\
 Enhance & --- & --- & Image\allowbreak{}Filter.\allowbreak{}EDGE\_\allowbreak{}ENHANCE\_\allowbreak{}MORE /\allowbreak{} Image\allowbreak{}Filter.\allowbreak{}DETAIL & --- \\
 Equalize & Random\allowbreak{}Equalize & Random\allowbreak{}Equalize & Image\allowbreak{}Ops.\allowbreak{}equalize & equalize \\
-Erasing & Random\allowbreak{}Erasing & Random\allowbreak{}Erasing & --- & erase \\
+Erasing & Random\allowbreak{}Erasing & Random\allowbreak{}Erasing & random rectangle + Image.\allowbreak{}paste [composed] & erase \\
 Exposure\allowbreak{}Matching & --- & --- & --- & --- \\
 FDA & --- & --- & --- & --- \\
 Fancy\allowbreak{}PCA & --- & --- & --- & --- \\
