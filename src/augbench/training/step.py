@@ -9,11 +9,11 @@ from augbench.training.model import build_model
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from typing import Literal
 
     import torch
 
     from augbench.run_config import TrainingConfig
+    from augbench.run_records import ModelName
 
 
 class TrainSession:
@@ -47,7 +47,7 @@ class TrainSession:
         return self._model
 
     @property
-    def model_name(self) -> Literal["resnet18", "resnet50"]:
+    def model_name(self) -> ModelName:
         return self._config.model
 
     @property

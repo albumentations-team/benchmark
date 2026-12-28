@@ -9,6 +9,8 @@ import numpy as np
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from augbench.run_records import ModelName
+
 _RGB_CHANNELS = 3
 
 
@@ -63,7 +65,7 @@ class ExecutionConfig(_ConfigModel):
 class TrainingConfig(_ConfigModel):
     """One ImageNet-style training step on each delivered batch."""
 
-    model: Literal["resnet18", "resnet50"]
+    model: ModelName
     compile: bool = True
     amp_dtype: Literal["bfloat16"] = "bfloat16"
     learning_rate: float = Field(gt=0)

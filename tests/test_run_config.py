@@ -68,8 +68,13 @@ def test_config_rejects_a_measurement_window_larger_than_the_dataset() -> None:
         source_order(item_count=32, required_items=33, seed=137)
 
 
-def test_a100_training_config_selects_three_paths_on_two_recipes() -> None:
-    config = load_family_config(ROOT / "configs" / "families" / "train-resnet18-a100.yaml")
+@pytest.mark.parametrize(
+    ("model", "batch_size"), [("resnet18", 256), ("resnet34", 256), ("resnet50", 128), ("resnet101", 128)]
+)
+def test_a100_training_config_selects_three_paths_on_two_recipes(model: str, batch_size: int) -> None:
+    config = load_family_config(ROOT / "configs" / "families" / f"train-{model}-a100.yaml")
+    assert config.training is not None
+    assert (config.training.model, config.execution.batch_size) == (model, batch_size)
     cloud = load_gcp_config(ROOT / config.cloud)
     cells = build_matrix(run_id="0" * 64, config=config, recipes=load_recipe_catalog(ROOT / config.recipes))
 

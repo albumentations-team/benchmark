@@ -253,6 +253,10 @@ AlbumentationsX, TorchVision CPU and DALI on `ColorJitter+Erasing` and `RandAugm
 cells. The VM has 12 vCPUs against 16 on the L4 run and still uses 15 workers, so GPU and core count differ from the
 L4 runs together. Read it as a second operating point, not as an isolated GPU effect.
 
+Three further A100 runs repeat it for ResNet-34 (batch 256), ResNet-50 (batch 128) and ResNet-101 (batch 128) with the same
+paths and recipes (`configs/families/train-resnet{34,50,101}-a100.yaml`): 30 cells each. Batch sizes follow the L4 runs of the
+same depth class and are not tuned per card.
+
 The step runs on the delivered batch with no extra copy: the loader's normalized `float16` BCHW batch
 goes into autocast. The labels are random and fixed per seed because the cell measures speed. It makes no
 claim about accuracy or convergence.
