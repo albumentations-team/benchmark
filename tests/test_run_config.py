@@ -69,7 +69,7 @@ def test_config_rejects_a_measurement_window_larger_than_the_dataset() -> None:
 
 
 @pytest.mark.parametrize(
-    ("model", "batch_size"), [("resnet18", 256), ("resnet34", 256), ("resnet50", 128), ("resnet101", 128)]
+    ("model", "batch_size"), [("resnet18", 256), ("resnet34", 256), ("resnet50", 256), ("resnet101", 256)]
 )
 def test_a100_training_config_selects_three_paths_on_two_recipes(model: str, batch_size: int) -> None:
     config = load_family_config(ROOT / "configs" / "families" / f"train-{model}-a100.yaml")

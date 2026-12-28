@@ -17,7 +17,7 @@ dataset:
   selection: first-sorted-non-cmyk
   access_order: seeded-random-without-replacement
 execution:
-  batch_size: 128
+  batch_size: 256
   warmup_batches: 10
   measured_batches: 150
   seeds:
