@@ -1,6 +1,6 @@
 # TorchVision and Kornia adapters
 
-The benchmark uses AlbumentationsX as the reference. TorchVision and Kornia run their own image operators. The adapters handle differences in input format, parameter units, sampling, and batch APIs. This inventory applies to the active RGB and grayscale catalogs with TorchVision 0.29.2, TorchCodec 0.17.0, and Kornia 0.9.2. Recipe numbers follow the order of the active catalogs. [RGB catalog](../catalog/recipes/rgb.yaml) · [Grayscale catalog](../catalog/recipes/grayscale.yaml) · [Package lock](../environments/rgb/lock.txt)
+The benchmark uses AlbumentationsX as the reference. TorchVision and Kornia run their own image operators. The adapters handle differences in input format, parameter units, sampling, and batch APIs. This inventory applies to the active RGB and grayscale catalogs with TorchVision 0.29.2, TorchCodec 1.0.0, and Kornia 0.9.2. Recipe numbers follow the order of the active catalogs. [RGB catalog](../catalog/recipes/rgb.yaml) · [Grayscale catalog](../catalog/recipes/grayscale.yaml) · [Package lock](../environments/rgb/lock.txt)
 
 ## JPEG to CUDA batch
 

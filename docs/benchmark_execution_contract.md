@@ -54,7 +54,7 @@ fall outside the production benchmark.
 | --- | --- |
 | Data | All 49,999 non-CMYK `val/*.JPEG` files in lexicographic order from the SHA-256-verified ImageNet validation archive |
 | Recipes | 72 RGB recipes, each supported by at least two libraries |
-| Matrix | 421 supported implementation–recipe pairs × 5 seeds = 2,105 cells |
+| Matrix | 427 supported implementation–recipe pairs × 5 seeds = 2,135 cells |
 | Seeds | 137, 138, 139, 140, 141 |
 | Batch size | 256 images |
 | Warm-up | 30 full batches outside the timer |
@@ -192,7 +192,13 @@ Reading and decoding the source JPEG still count toward the measured throughput.
 [DALI operator](https://docs.nvidia.com/deeplearning/dali/user-guide/docs/operations/nvidia.dali.fn.jpeg_compression_distortion.html) ·
 [DALI 2.5.0 GPU kernel](https://github.com/NVIDIA/DALI/blob/v2.5.0/dali/kernels/imgproc/jpeg/jpeg_distortion_gpu_impl.cuh)
 
-ColorJitter recipes sample factors and operation order per image. DALI uses
+ColorJitter and ColorJiggle sample factors and operation order per image. Both Pillow builds use
+ImageEnhance for brightness, contrast and saturation, and shift the hue channel in HSV with a wrapping
+byte lookup table. Pillow Erasing uses the AX area and aspect ratio sampler and fills the rectangle
+with Image.paste. These additions require new runs. The published RGB and training tables retain
+their original support matrices.
+
+DALI uses
 its native hue adjustment, an RGB-space approximation to HSV hue rotation.
 
 R46 (Shear) samples an X shear angle uniformly from −10° to +10° per image. TorchVision and
@@ -239,8 +245,8 @@ contract. Each ready batch feeds one training step, and the cell reports the rat
 | Models | ResNet-18 (batch 256) and ResNet-50 (batch 128), `torchvision.models`, untrained |
 | Step | `torch.compile`, bfloat16 autocast without `GradScaler`, `channels_last`, fused SGD, cross-entropy on fixed random labels |
 | Window | 10 warm-up and 150 measured batches; 15 workers, prefetch 2, persistent workers, pinned memory |
-| Recipes | `RandomResizedCrop+HorizontalFlip`; `+ColorJitter`; `+ColorJitter+Erasing`; `RandomResizedCrop+HorizontalFlip+RandAugment`. Stage definitions come from the RGB catalog. Pillow paths lack ColorJitter and Erasing |
-| Cells | 5 seeds × (8 + 6 + 6 + 8) pairs = 140 per run |
+| Recipes | `RandomResizedCrop+HorizontalFlip`; `+ColorJitter`; `+ColorJitter+Erasing`; `RandomResizedCrop+HorizontalFlip+RandAugment`. Stage definitions come from the RGB catalog. |
+| Cells | 5 seeds × 8 paths × 4 recipes = 160 per run |
 
 The step runs on the delivered batch with no extra copy: the loader's normalized `float16` BCHW batch
 goes into autocast. The labels are random and fixed per seed because the cell measures speed. It makes no

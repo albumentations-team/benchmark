@@ -348,8 +348,8 @@ operations:
       api: ColorJitter / ColorJiggle
       status: direct
     pillow:
-      api: null
-      status: none
+      api: ImageEnhance + HSV hue lookup
+      status: composed
     dali: {api: "color_twist", status: approximate}
   benchmark_recipe_ids:
   - ColorJitter
@@ -605,8 +605,8 @@ operations:
       api: RandomErasing
       status: direct
     pillow:
-      api: null
-      status: none
+      api: random rectangle + Image.paste
+      status: composed
     dali: {api: "erase", status: direct}
   benchmark_recipe_ids:
   - Erasing

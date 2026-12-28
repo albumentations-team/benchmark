@@ -121,6 +121,7 @@ recipes:
   - albumentationsx
   - torchvision
   - kornia
+  - pillow
   - dali
   supported_implementations:
   - albumentationsx_cpu
@@ -128,6 +129,8 @@ recipes:
   - torchvision_gpu
   - kornia_cpu
   - kornia_gpu
+  - pillow_cpu
+  - pillow_allsimd_cpu
   - dali_gpu
 - recipe_id: RandomResizedCrop+HorizontalFlip+ColorJitter+Erasing
   augmentation_id: Erasing
@@ -202,6 +205,7 @@ recipes:
   - albumentationsx
   - torchvision
   - kornia
+  - pillow
   - dali
   supported_implementations:
   - albumentationsx_cpu
@@ -209,6 +213,8 @@ recipes:
   - torchvision_gpu
   - kornia_cpu
   - kornia_gpu
+  - pillow_cpu
+  - pillow_allsimd_cpu
   - dali_gpu
 - recipe_id: RandomResizedCrop+HorizontalFlip+RandAugment
   augmentation_id: RandAugment
