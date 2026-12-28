@@ -80,3 +80,12 @@ def test_a100_training_config_selects_three_paths_on_two_recipes(model: str, bat
 
     assert (cloud.machine_type, cloud.accelerator) == ("a2-highgpu-1g", "nvidia-tesla-a100")
     assert len(cells) == 3 * 2 * len(config.execution.seeds)
+
+
+def test_l4_12vcpu_config_matches_a100_workload_on_the_l4_card() -> None:
+    l4 = load_family_config(ROOT / "configs" / "families" / "train-resnet18-l4-12vcpu.yaml")
+    a100 = load_family_config(ROOT / "configs" / "families" / "train-resnet18-a100.yaml")
+    cloud = load_gcp_config(ROOT / l4.cloud)
+
+    assert (cloud.machine_type, cloud.accelerator) == ("g2-standard-12", "nvidia-l4")
+    assert l4.model_dump(exclude={"cloud"}) == a100.model_dump(exclude={"cloud"})
