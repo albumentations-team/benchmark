@@ -2,6 +2,8 @@ from pathlib import Path
 
 import pytest
 
+from augbench.matrix import build_matrix
+from augbench.recipes.load import load_recipe_catalog
 from augbench.run_config import load_family_config, load_gcp_config, source_order
 
 ROOT = Path(__file__).parents[1]
@@ -64,3 +66,12 @@ def test_each_seed_has_a_stable_random_access_order() -> None:
 def test_config_rejects_a_measurement_window_larger_than_the_dataset() -> None:
     with pytest.raises(ValueError, match="dataset"):
         source_order(item_count=32, required_items=33, seed=137)
+
+
+def test_a100_training_config_selects_three_paths_on_two_recipes() -> None:
+    config = load_family_config(ROOT / "configs" / "families" / "train-resnet18-a100.yaml")
+    cloud = load_gcp_config(ROOT / config.cloud)
+    cells = build_matrix(run_id="0" * 64, config=config, recipes=load_recipe_catalog(ROOT / config.recipes))
+
+    assert (cloud.machine_type, cloud.accelerator) == ("a2-highgpu-1g", "nvidia-tesla-a100")
+    assert len(cells) == 3 * 2 * len(config.execution.seeds)

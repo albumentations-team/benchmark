@@ -91,9 +91,10 @@ def build_delete_instance_command(
     ]
 
 
-def discover_g2_l4_zones(
+def discover_accelerator_zones(
     *,
     project: str,
+    accelerator: str,
     machine_type: str,
     executable: str,
     runner: Callable[[list[str]], subprocess.CompletedProcess[bytes]],
@@ -104,13 +105,13 @@ def discover_g2_l4_zones(
         "accelerator-types",
         "list",
         f"--project={project}",
-        "--filter=name=nvidia-l4",
+        f"--filter=name={accelerator}",
         "--format=value(zone.basename())",
     ]
     accelerator_result = runner(accelerator_command)
     if accelerator_result.returncode != 0:
         message = accelerator_result.stderr.decode(errors="replace")
-        raise RuntimeError(f"failed to discover NVIDIA L4 zones: {message.strip()}")
+        raise RuntimeError(f"failed to discover {accelerator} zones: {message.strip()}")
     machine_command = [
         executable,
         "compute",
@@ -128,26 +129,8 @@ def discover_g2_l4_zones(
     machine_zones = set(machine_result.stdout.decode(errors="replace").split())
     zones = tuple(sorted(accelerator_zones & machine_zones))
     if not zones:
-        raise RuntimeError(f"GCE returned no zones with both NVIDIA L4 and {machine_type}")
+        raise RuntimeError(f"GCE returned no zones with both {accelerator} and {machine_type}")
     return zones
-
-
-def resolve_candidate_zones(
-    *,
-    configured_zones: tuple[str, ...] | Literal["all"],
-    project: str,
-    machine_type: str,
-    executable: str,
-    runner: Callable[[list[str]], subprocess.CompletedProcess[bytes]],
-) -> tuple[str, ...]:
-    if configured_zones != "all":
-        return configured_zones
-    return discover_g2_l4_zones(
-        project=project,
-        machine_type=machine_type,
-        executable=executable,
-        runner=runner,
-    )
 
 
 @dataclass(frozen=True)

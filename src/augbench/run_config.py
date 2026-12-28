@@ -119,8 +119,8 @@ class GcpRunConfig(_ConfigModel):
     project: str = Field(min_length=1)
     gcs_base_uri: str = Field(pattern=r"^gs://")
     zones: Literal["all"]
-    machine_type: Literal["g2-standard-16"]
-    accelerator: Literal["nvidia-l4"]
+    machine_type: Literal["g2-standard-16", "a2-highgpu-1g"]
+    accelerator: Literal["nvidia-l4", "nvidia-tesla-a100"]
     image: str = Field(min_length=1)
     service_account: str = Field(min_length=1)
     python_version: str = Field(pattern=r"^\d+\.\d+\.\d+$")

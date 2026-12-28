@@ -248,6 +248,11 @@ contract. Each ready batch feeds one training step, and the cell reports the rat
 | Recipes | `RandomResizedCrop+HorizontalFlip`; `+ColorJitter`; `+ColorJitter+Erasing`; `RandomResizedCrop+HorizontalFlip+RandAugment`. Stage definitions come from the RGB catalog. |
 | Cells | 5 seeds × 8 paths × 4 recipes = 160 per run |
 
+A separate ResNet-18 run on one `a2-highgpu-1g` VM with one A100 (`configs/families/train-resnet18-a100.yaml`) measures
+AlbumentationsX, TorchVision CPU and DALI on `ColorJitter+Erasing` and `RandAugment`: 5 seeds × 3 paths × 2 recipes = 30
+cells. The VM has 12 vCPUs against 16 on the L4 run and still uses 15 workers, so GPU and core count differ from the
+L4 runs together. Read it as a second operating point, not as an isolated GPU effect.
+
 The step runs on the delivered batch with no extra copy: the loader's normalized `float16` BCHW batch
 goes into autocast. The labels are random and fixed per seed because the cell measures speed. It makes no
 claim about accuracy or convergence.
