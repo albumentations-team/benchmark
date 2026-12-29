@@ -40,7 +40,7 @@ Gauss\allowbreak{}Noise & Random\allowbreak{}Gaussian\allowbreak{}Noise & Gaussi
 Gaussian\allowbreak{}Blur & Random\allowbreak{}Gaussian\allowbreak{}Blur & Gaussian\allowbreak{}Blur & Image\allowbreak{}Filter.\allowbreak{}Kernel + reflection padding [composed] & gaussian\_\allowbreak{}blur \\
 Gibbs\allowbreak{}Ringing & --- & --- & --- & --- \\
 Glass\allowbreak{}Blur & --- & --- & --- & --- \\
-Grid\allowbreak{}Distortion & --- & --- & --- & --- \\
+Grid\allowbreak{}Distortion & Random\allowbreak{}Grid\allowbreak{}Distortion & --- & --- & --- \\
 Grid\allowbreak{}Dropout & --- & --- & --- & grid\_\allowbreak{}mask \\
 Grid\allowbreak{}Elastic\allowbreak{}Deform & --- & --- & --- & --- \\
 Grid\allowbreak{}Mask & --- & --- & --- & grid\_\allowbreak{}mask [approx.] \\
@@ -53,14 +53,13 @@ Hue\allowbreak{}Saturation\allowbreak{}Value & --- & Color\allowbreak{}Jitter & 
 ISONoise & --- & --- & --- & --- \\
 Illumination & Random\allowbreak{}Linear\allowbreak{}Illumination /\allowbreak{} Random\allowbreak{}Linear\allowbreak{}Corner\allowbreak{}Illumination /\allowbreak{} Random\allowbreak{}Gaussian\allowbreak{}Illumination & --- & --- & --- \\
 Image\allowbreak{}Compression & Random\allowbreak{}JPEG & JPEG & JPEG save/\allowbreak{}load roundtrip & jpeg\_\allowbreak{}compression\_\allowbreak{}distortion \\
-Invert\allowbreak{}Img & Random\allowbreak{}Invert & Random\allowbreak{}Invert & Image\allowbreak{}Ops.\allowbreak{}invert & lookup\_\allowbreak{}table [composed] \\
+Invert & Random\allowbreak{}Invert & Random\allowbreak{}Invert & Image\allowbreak{}Ops.\allowbreak{}invert & lookup\_\allowbreak{}table [composed] \\
 KSpace\allowbreak{}Spike\allowbreak{}Noise & --- & --- & --- & --- \\
 Lens\allowbreak{}Flare & --- & --- & --- & --- \\
 Letter\allowbreak{}Box & --- & --- & Image\allowbreak{}Ops.\allowbreak{}pad & resize + slice with padding [composed] \\
 Longest\allowbreak{}Max\allowbreak{}Size & Longest\allowbreak{}Max\allowbreak{}Size & Resize(\allowbreak{}size=\allowbreak{}None,\allowbreak{} max\_\allowbreak{}size=\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{})\allowbreak{} & Image\allowbreak{}Ops.\allowbreak{}contain & resize (\allowbreak{}resize\_\allowbreak{}longer)\allowbreak{} \\
 Mask\allowbreak{}Dropout & --- & --- & --- & --- \\
 Median\allowbreak{}Blur & Random\allowbreak{}Median\allowbreak{}Blur & --- & Image\allowbreak{}Filter.\allowbreak{}Median\allowbreak{}Filter & experimental.\allowbreak{}median\_\allowbreak{}blur \\
-Mode\allowbreak{}Filter & --- & --- & Image\allowbreak{}Filter.\allowbreak{}Mode\allowbreak{}Filter & --- \\
 Morphological & morphology.\allowbreak{}dilation /\allowbreak{} morphology.\allowbreak{}erosion & --- & Image\allowbreak{}Filter.\allowbreak{}Max\allowbreak{}Filter /\allowbreak{} Image\allowbreak{}Filter.\allowbreak{}Min\allowbreak{}Filter & experimental.\allowbreak{}dilate /\allowbreak{} erode + min /\allowbreak{} max [composed] \\
 Mosaic & Random\allowbreak{}Mosaic & --- & --- & --- \\
 Motion\allowbreak{}Blur & Random\allowbreak{}Motion\allowbreak{}Blur & --- & --- & --- \\

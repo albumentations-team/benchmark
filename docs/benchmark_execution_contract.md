@@ -125,8 +125,7 @@ strength of the pixel change. Record any material difference the public paramete
 Compare the same operation with fixed parameters or matching sampling ranges and the same output
 shape. A preprocessing adapter may compose native operations such as Pillow channel splitting
 and merging or a byte lookup table. Mosaic, reference-image
-histogram matching, and box-aware crops require a different input protocol. ModeFilter is outside
-the recipe selection. DALI's grid mask drops square patches, while AX GridMask drops stripes.
+histogram matching, and box-aware crops require a different input protocol. DALI's grid mask drops square patches, while AX GridMask drops stripes.
 
 Each stochastic stage samples independently for every image during recipe execution. A
 batched implementation may draw all its parameters in one call. When a native kernel takes
@@ -213,6 +212,12 @@ R52 (Transpose), R61 (LetterBox), and R70 (Emboss) use AX, Pillow, Pillow-AllSIM
 and DALI. Kornia uses native `PadTo` for R62 (PadIfNeeded), which pads the right and bottom
 edges. R06 (Pad) and R60 (CropAndPad) require independent control of each border and
 omit Kornia.
+
+## DALI crop control
+
+`configs/families/rgb-dali-crop-control.yaml` measures `RandomCrop224` in DALI twice under the RGB settings: decoding only the
+crop window, as in the main run, and decoding the full image before the same crop. Preflight compares the first batch of both
+paths and stops the job if the normalized outputs differ by more than 0.02 on average. 2 recipes × 5 seeds = 10 cells.
 
 ## Grayscale Colorize workload
 

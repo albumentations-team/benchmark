@@ -100,3 +100,17 @@ def test_a100_pillow_allsimd_config_matches_the_a100_workload() -> None:
     assert pillow.model_dump(exclude=paths) == a100.model_dump(exclude=paths)
     assert {cell.implementation for cell in cells} == {"pillow_allsimd_cpu"}
     assert len(cells) == 2 * len(pillow.execution.seeds)
+
+
+def test_dali_crop_control_differs_only_in_full_decode_and_uses_rgb_settings() -> None:
+    rgb = load_family_config(ROOT / "configs" / "families" / "rgb.yaml")
+    control = load_family_config(ROOT / "configs" / "families" / "rgb-dali-crop-control.yaml")
+    recipes = {recipe.recipe_id: recipe for recipe in load_recipe_catalog(ROOT / control.recipes).recipes}
+    published = next(r for r in load_recipe_catalog(ROOT / rgb.recipes).recipes if r.recipe_id == "RandomCrop224")
+    roi, full = recipes["RandomCrop224"], recipes["RandomCrop224FullDecode"]
+
+    changed = {"recipes", "implementations"}
+    assert control.model_dump(exclude=changed) == rgb.model_dump(exclude=changed)
+    assert roi.stages == published.stages
+    assert full.stages[0].parameters == {**roi.stages[0].parameters, "full_decode": True}
+    assert full.stages[1:] == roi.stages[1:]

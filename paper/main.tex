@@ -423,7 +423,7 @@ DALI's hue adjustment approximates the HSV rotation in RGB space. CLAHE (R29) us
 \(8\times8\) grid: AX equalizes Lab lightness, Kornia each RGB channel, and DALI luma. JPEG
 compression (R24) draws a quality from 30 to 90 for each image; Kornia and DALI simulate the
 artifacts, while the other paths encode and decode. The Pillow path applies a sampled-$\sigma$ Gaussian as a 5$\times$5 kernel with reflection padding. Dithering (R64) accumulates error in floating point in AX
-and in integers in Pillow, so their pixels can differ. ModeFilter, Mosaic, reference-image
+and in integers in Pillow, so their pixels can differ. Mosaic, reference-image
 histogram matching, and box-aware crops are outside this workload.
 
 \paragraph{RandAugment.} Every path applies two operations per image at magnitude 9 of 31 bins,
