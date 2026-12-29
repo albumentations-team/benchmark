@@ -113,6 +113,13 @@ lint.ignore = [
   "TRY003",  # Error text belongs at the call site when the exception is not reused.
 ]
 lint.explicit-preview-rules = true
+lint.per-file-ignores."docs/dali-blog-assets/make_figures.py" = [
+  "INP001",  # Standalone script next to the figures it writes.
+  "PLR0913", # One keyword per figure property.
+  "PLR2004", # Plot coordinates and argument positions.
+  "RUF001",  # Russian figure labels.
+  "S101",    # Stop when the plotted data is incomplete or beats the model limit.
+]
 lint.per-file-ignores."src/augbench/cli.py" = [ "T201" ]  # CLI reports progress and machine-readable JSON.
 lint.per-file-ignores."src/augbench/implementations/pillow_impl.py" = [
   "NPY002", # np.random is used only to sample augmentation parameters
