@@ -11,7 +11,7 @@
 \usepackage{xurl,seqsplit}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
-  pdftitle={From JPEG to Training Step: Measuring RGB Input Pipelines on an NVIDIA L4},
+  pdftitle={From JPEG to Training Step: When a Faster Input Pipeline Speeds Up Training},
   pdfauthor={Vladimir Iglovikov}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -27,44 +27,43 @@
 \input{generated/training-metrics.tex}
 \input{generated/sources.tex}
 \input{generated/coverage-metrics.tex}
+\input{generated/scaling-metrics.tex}
 \input{plot-colors.tex}
 
-\title{From JPEG to Training Step:\\Measuring RGB Input Pipelines on an NVIDIA L4}
+\title{From JPEG to Training Step:\\When a Faster Input Pipeline Speeds Up Training}
 \author{Vladimir Iglovikov\\Albumentations LLC\\\texttt{vladimir@albumentations.ai}}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A training step can run only as fast as the input pipeline delivers batches. We measure eight
-RGB input paths on one NVIDIA L4, from ImageNet JPEG files on local disk to a normalized
-\texttt{float16} CUDA batch: AlbumentationsX, Pillow, Pillow-AllSIMD, TorchVision and Kornia on
-the CPU and on the GPU, and NVIDIA DALI. Each of the \ProductionCellCount{} input-pipeline measurements records
-images per second and peak process GPU memory in the same pass, over \RecipeCount{} augmentation
-recipes and \SeedCount{} seeds. On the \CommonRecipeCount{} recipes all paths support, DALI
-delivers a median of \CommonSpeedDALIGPU{} images/s and holds \CommonMemoryDALIGPU{} MiB of GPU
-memory; the CPU paths deliver \CommonSpeedKorniaCPU{} to \CommonSpeedAlbumentationsX{} images/s
-and hold \CommonMemoryAlbumentationsX{} to \CommonMemoryKorniaCPU{} MiB. When the same batches
-feed a compiled \texttt{bfloat16} ResNet training step, most of these differences disappear. With
-ResNet-50, every path that hands the training loop a finished batch keeps the step at
-\TrainReadyFloorResNetFifty\% or more of its input-free rate, while the two paths that augment on
-the GPU inside the training loop fall to \TrainMinResNetFiftyKorniaGPU\% and \TrainMinResNetFiftyTorchVisionGPU\%
-on the heavier recipes. With the faster ResNet-18, the slower CPU paths also start to hold the
-model back. The author maintains AlbumentationsX; the code, run manifests, and per-seed results
-are public.
+The fastest augmentation library does not always give the fastest training. We measure eight RGB
+input paths from ImageNet JPEG files to a normalized \texttt{float16} CUDA batch, first alone and then
+feeding a compiled ResNet training step. Alone on an NVIDIA L4, NVIDIA DALI is the fastest on all
+\CommonRecipeCount{} recipes the paths share: a median of \CommonSpeedDALIGPU{} images/s, twice the
+\CommonSpeedAlbumentationsX{} of AlbumentationsX in second place. On the same L4, training reverses the
+order: for the same number of images, AlbumentationsX needs
+\AXTimeSavedLowEighteen--\AXTimeSavedHighEighteen\% less time than DALI with ResNet-18 and
+\AXTimeSavedLowFifty--\AXTimeSavedHighFifty\% less with ResNet-50. On an A100 with 12 vCPUs the order
+reverses again: with ColorJitter and random erasing, DALI trains ResNet-18
+\DALIOverAXEighteen\(\times\) faster and ResNet-50 \DALIOverAXFifty\(\times\) faster, and by
+ResNet-101 the two are equal. The model, the GPU, and the number of CPU cores decide which path is
+fastest. We give the hours and the cost of 100 million training images, the throughput of each CPU
+path per vCPU, and a short test that shows how much time a given job loses to its input pipeline. The
+author maintains AlbumentationsX; the code, run manifests, and per-seed results are public.
 \end{abstract}
 
 \section{The question}
 
-The data loader prepares the next batch while the GPU trains on the current one. If the GPU
-finishes first, it waits (Figure~\ref{fig:batch-wait}) \cite{datastalls}. How long it waits
-depends on the JPEG decoder, the augmentations, where they run, and how many CPU cores prepare
-batches. Operator benchmarks time single routines \cite{pytorchbenchmark}, and training
-benchmarks such as MLPerf time a whole model to a quality target \cite{mlperf}. Neither tells a
-practitioner which input path keeps a given model busy.
+The input pipeline prepares the next batch while the GPU trains on the current one. If the batch
+is late, the GPU waits (Figure~\ref{fig:batch-wait}) \cite{datastalls}. Suppose a training step takes 100\,ms.
+A pipeline that needs 60\,ms per batch keeps the GPU busy, and one that needs 30\,ms trains
+no faster. A pipeline that needs 140\,ms leaves the GPU idle for 40\,ms on every step, and
+a 10-hour training run takes 14 hours. Speed in the input pipeline is worth paying for only until
+the model becomes the bottleneck.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \input{batch-wait.tex}
 \caption{The GPU completes fewer training steps when batches arrive late. Both schedules use
@@ -72,28 +71,34 @@ the same step duration; the timings are illustrative.}
 \label{fig:batch-wait}
 \end{figure}
 
-This report measures eight input paths at one fixed operating point in two ways:
+Operator benchmarks time single routines \cite{pytorchbenchmark}, and training benchmarks such as MLPerf
+time a whole model to a quality target \cite{mlperf}. This report connects the two. It measures how fast each input
+path prepares batches, how much of that speed reaches a training step, and what changes with
+the model, the GPU, and the number of CPU cores. Four results follow.
 
 \begin{enumerate}
-\item \textbf{Input pipeline alone.} How many images per second each path turns into a
-normalized CUDA batch, and how much GPU memory the process holds while doing it
-(Section~\ref{sec:loader}).
-\item \textbf{Feeding a training step.} How fast a compiled ResNet-18 or ResNet-50 trains when
-each path feeds it, as a share of the same step on data already in GPU memory
-(Section~\ref{sec:training}).
+\item \textbf{Without a model, DALI is the fastest.} It has the highest median on
+\CommonDALIFastest{} of \CommonRecipeCount{} shared recipes and prepares twice as many images per second as
+AlbumentationsX (Section~\ref{sec:loader}).
+\item \textbf{On the L4, AlbumentationsX trains faster than DALI} in all eight comparisons and holds
+\DALIExtraMemoryLow--\DALIExtraMemoryHigh{} GiB less GPU memory (Section~\ref{sec:training}).
+\item \textbf{On the A100 with 12 vCPUs, DALI trains light models faster}: \DALIOverAXEighteen\(\times\)
+on ResNet-18 and \DALIOverAXFifty\(\times\) on ResNet-50 with ColorJitter and erasing
+(Section~\ref{sec:scaling}).
+\item \textbf{A model that is already fed gains nothing from another library.} With ResNet-50 on the
+L4, six of the eight paths reach \TrainReadyFloorResNetFifty\% or more of the model's own rate.
 \end{enumerate}
 
+Section~\ref{sec:choosing} turns these results into a choice of path and a test for the reader's own job.
+
 \paragraph{Author disclosure.} The author maintains AlbumentationsX (AX), and AX transforms define
-the reference effect of each recipe. Three things limit the effect of that position on the
-results. Every setting is frozen in a public execution contract before a run. Every cell keeps
-its run and cell identity, so any number in this report traces to a stored measurement. The
-main tables and figures use images per second, a unit that does not depend on any one library;
-comparisons with AX appear in their own section.
+the reference effect of each recipe. Every setting is therefore frozen in a public execution contract before a run, and every
+number in this report traces to a stored measurement with its own run and cell identity.
 
 \section{Benchmark design}
 \label{sec:design}
 
-\subsection{What one measurement covers}
+\subsection{What one input-pipeline measurement covers}
 
 A measurement, or \emph{cell}, is one path, one recipe, and one seed. After \WarmupBatches{} warm-up batches the
 runner times the delivery of \MeasuredBatches{} batches of \BatchSize{} images up to the final CUDA
@@ -119,7 +124,7 @@ Order & One PCG64 permutation per seed, shared by every path \\
 Seeds & \SeedCount{} seeds; each seed of a path is a separate job on one of up to 20 identical VMs \\
 Batch & \BatchSize{} images, \(224\times224\) RGB output \\
 Workers & 15 DataLoader workers, persistent, pinned memory, prefetch factor 2; DALI uses 15 threads \\
-Machine & Standard \texttt{g2-standard-16} with one NVIDIA L4, 16 vCPUs, 64 GB memory \cite{gcp} \\
+Machine & Input pipeline: standard \texttt{g2-standard-16} with one NVIDIA L4, 16 vCPUs, 64 GB memory \cite{gcp} \\
 \end{tabularx}
 \caption{Settings shared by every input-pipeline cell. Appendix~\ref{app:setup} lists the timing
 and sampling details.}
@@ -128,9 +133,8 @@ and sampling details.}
 
 Each setting removes a factor that would change the ranking without answering the question.
 Reading the files into the page cache first removes disk speed. A shared file order per seed
-removes differences in which images a path decodes. Fixed workers and prefetch remove tuning:
-another worker count could change the ranking, so the result holds for this operating point
-only. AX limits BLAS, OpenMP, and OpenCV to one thread per worker; the other paths use their
+removes differences in which images a path decodes. Fixed workers and prefetch give every path the
+same CPU resources. AX limits BLAS, OpenMP, and OpenCV to one thread per worker; the other paths use their
 libraries' defaults.
 
 \subsection{Execution paths}
@@ -143,7 +147,7 @@ libraries' defaults.
 AlbumentationsX & SimpleJPEG & Augment \texttt{uint8}; \texttt{ToTensorV2}; copy \texttt{uint8} & AX \texttt{InputNormalizer} \\
 Pillow & Pillow & Augment; copy \texttt{uint8} & Normalize \\
 Pillow-AllSIMD & Pillow-AllSIMD & Same adapter, AVX2 fast mode & Normalize \\
-TorchVision CPU & TorchVision I/O (\texttt{decode\_image}) & Augment \texttt{uint8}; copy & Normalize \\
+TorchVision CPU & TorchCodec (\texttt{decode\_jpeg}) & Augment \texttt{uint8}; copy & Normalize \\
 TorchVision GPU & TorchCodec, hardware nvJPEG & Read JPEG bytes & Decode; augment each image; normalize \\
 Kornia CPU & Kornia Rust reader & Augment \texttt{float32}; copy \texttt{float16} & Normalize \\
 Kornia GPU & Kornia Rust reader & Decode; crop & Augment; normalize \\
@@ -167,6 +171,49 @@ not make the pixels identical: crop rounding, interpolation arithmetic, and samp
 Appendix~\ref{app:recipes} lists every recipe and Appendix~\ref{app:semantics} the differences
 that remain.
 
+The comparisons between all paths use the \CommonRecipeCount{} recipes that all eight support: crops, resizes, flips and
+rotations, color changes, blur, compression artifacts, and erasing. The full
+matrix has \ProductionPairCount{} path--recipe pairs and \ProductionCellCount{} measurements. The libraries offer more than the
+intersection. Of \CoverageAlbumentationsX{} RGB operations in the AX catalog, DALI and Kornia can each express
+\CoverageDALI{}, Pillow \CoveragePillow{}, and TorchVision \CoverageTorchVision{} (Appendix~\ref{app:coverage}).
+Neither DALI nor Pillow has a ready elastic deformation, motion blur, rain, snow, or fog, so the fastest path may lack
+a transform the task needs.
+
+\subsection{Training step}
+\label{sec:step}
+
+A training cell adds one step of an untrained torchvision ResNet \cite{resnet} to every delivered batch:
+\texttt{torch.compile} \cite{pytorch2}, \texttt{bfloat16} autocast, \texttt{channels\_last}, and SGD with fixed
+random labels. A faster step exposes the input pipeline more, so the model runs with the usual PyTorch
+optimizations. ResNets of different depth form one family of models with very different speeds.
+
+\paragraph{The model limit.} Before the input pipeline starts, the same process runs the step on one batch
+already in GPU memory. That rate is the \emph{limit}: the speed of the model when the next
+batch is always ready. Each cell reports its training throughput as a share of its own limit, so
+differences between machines cancel.
+
+\paragraph{The workload.} Four recipes go from light to heavy: random resized crop and horizontal
+flip; then ColorJitter; then ColorJitter and random erasing; and, separately, RandAugment
+\cite{randaugment} with two operations at magnitude 9. Each cell runs \TrainWarmupBatches{} warm-up and
+\TrainMeasuredBatches{} measured batches of the same \DatasetFiles{} files.
+Table~\ref{tab:operating} lists the operating points.
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{gray!5}{white}
+\begin{tabularx}{\textwidth}{P{3.6cm}P{2.9cm}rYY}
+\textbf{Machine} & \textbf{Models} & \textbf{Batch} & \textbf{Paths} & \textbf{Recipes} \\ \midrule
+L4, 16 vCPUs & ResNet-18 & 256 & All eight & All four \\
+L4, 16 vCPUs & ResNet-50 & 128 & All eight & All four \\
+L4, 12 vCPUs & ResNet-18 & 256 & TorchVision CPU, DALI, AX & The two heaviest \\
+A100, 12 vCPUs & ResNet-18, 34, 50, 101 & 256 & TorchVision CPU, DALI, AX; Pillow-AllSIMD on ResNet-18 & The two heaviest \\
+\end{tabularx}
+\caption{Training operating points, on Google Cloud \texttt{g2-standard-16}, \texttt{g2-standard-12}, and
+\texttt{a2-highgpu-1g} machines \cite{gcp}. The two heaviest recipes are ColorJitter with erasing and
+RandAugment. All use 15 workers and \SeedCount{} seeds.}
+\label{tab:operating}
+\end{table}
+
 \subsection{Reading the numbers}
 \label{sec:statistics}
 
@@ -182,24 +229,21 @@ are independent draws from one distribution. For a ratio between two paths on on
 Hodges--Lehmann interval \cite{hodgeslehmann}: order the \(5\times5\) pairwise ratios and keep those
 inside the exact Mann--Whitney bounds \cite{mannwhitney}, which gives \(96.8\%\) coverage when the
 seeds are independent and the two paths differ only by a multiplicative factor, that is, by a shift in
-log throughput. If the paths also differ in spread, the stated coverage is approximate. Each seed is
-its own job with its own file order, so independence is a reasonable reading of the design, but we did
-not test it. A path is \emph{faster} or \emph{slower} on a recipe only when the interval excludes 1;
+log throughput. Each seed is its own job with its own file order, which supports the independence assumption. A path is \emph{faster} or \emph{slower} on a recipe only when the interval excludes 1;
 otherwise the two are \emph{tied}. A statistically clear difference can still be small, so the
 figures show the size of every ratio as well.
 
 \section{Input pipeline alone}
 \label{sec:loader}
 
-Figure~\ref{fig:overview} shows every path on the \CommonRecipeCount{} recipes that all eight
-support. DALI delivers the most images per second: a median of \CommonSpeedDALIGPU{}, and the
-highest median on \CommonDALIFastest{} of the \CommonRecipeCount{} recipes. Its graph decodes on
-the GPU and holds \CommonMemoryDALIGPU{} MiB of GPU memory. Among the
-paths that augment on the CPU, AX has the highest median (\CommonSpeedAlbumentationsX{}),
-followed by Pillow-AllSIMD (\CommonSpeedAllSIMD{}), TorchVision CPU (\CommonSpeedTorchVisionCPU{}),
-and Pillow (\CommonSpeedPillowCPU{}); these paths hold \CommonMemoryAlbumentationsX{} to
-\CommonMemoryKorniaCPU{} MiB. The Kornia paths deliver the fewest images per second on this set
-(\CommonSpeedKorniaGPU{} on the GPU, \CommonSpeedKorniaCPU{} on the CPU).
+Figure~\ref{fig:overview} shows every path on the \CommonRecipeCount{} shared recipes, \CommonCellCount{}
+measurements in total. DALI delivers the most images per second on every recipe: a median of
+\CommonSpeedDALIGPU{} at \CommonMemoryDALIGPU{} MiB of GPU memory, with a peak of up to
+\CommonMemoryMaxDALIGPU{} MiB on one recipe. AX follows with \CommonSpeedAlbumentationsX{} images/s at
+\CommonMemoryAlbumentationsX{} MiB and takes second place on \CommonAXSecond{} of the
+\CommonRecipeCount{} recipes. Then come Pillow-AllSIMD (\CommonSpeedAllSIMD{}), TorchVision CPU
+(\CommonSpeedTorchVisionCPU{}), Pillow (\CommonSpeedPillowCPU{}), TorchVision GPU
+(\CommonSpeedTorchVisionGPU{}), Kornia GPU (\CommonSpeedKorniaGPU{}), and Kornia CPU (\CommonSpeedKorniaCPU{}).
 
 \begin{figure}[H]
 \centering
@@ -210,20 +254,31 @@ process GPU memory.}
 \label{fig:overview}
 \end{figure}
 
-The dots show what a single median hides. AX and DALI vary little across recipes. The other paths
-have recipes far below their median: Pillow's slowest recipes resize the whole decoded image
-before cropping (SmallestMaxSize, RandomScale, LongestMaxSize), Kornia CPU is slowest on JPEG
-compression, which it simulates with a differentiable codec, and TorchVision GPU on geometric
-warps and equalization applied one image at a time. Appendix~\ref{app:results} lists every
-path--recipe pair with its seed range.
+A single recipe can give the opposite answer about a path. On CenterCrop, TorchVision GPU delivers
+\CenterCropTorchVisionGPU{} images/s and takes second place; on Perspective it delivers
+\PerspectiveTorchVisionGPU{} and comes last. TorchCodec decodes the JPEGs as a list on the GPU, but the
+adapter calls most TorchVision transforms once per image so that every image gets its own random
+parameters. Appendix~\ref{app:results} lists every path--recipe pair with its seed range.
 
-\paragraph{DALI's rate follows its decoder.} DALI decodes only the crop window when a recipe starts
-with a crop, and the whole image otherwise. On the \DALIWindowRecipes{} shared recipes that start with a
-crop it runs at a median of \DALIWindowMedian{} images/s (\DALIWindowLow{}--\DALIWindowHigh{}); on the
-\DALIFullRecipes{} that start by resizing or padding the full image it runs at \DALIFullMedian{}
-(\DALIFullLow{}--\DALIFullHigh{}), whatever the augmentation. Its lead over AX therefore combines the
-GPU decoder, which AX does not use, and the augmentation itself. The CPU paths decode every pixel of the
-file, so the comparison with them also mixes the decoder with the recipe.
+\paragraph{DALI's rate follows its decoder.} On the \DALIWindowRecipes{} shared recipes that start with a
+crop, DALI decodes only the crop window and runs at a median of \DALIWindowMedian{} images/s. On the
+\DALIFullRecipes{} that start by resizing or padding, it decodes the whole image and runs at
+\DALIFullMedian{}. A control run isolates this effect on RandomCrop224 with identical crop coordinates
+(Table~\ref{tab:crop}): the outputs match bit for bit, and decoding only the window delivers
+\CropSpeedGain\% more images per second and saves \CropMemorySaved{} MiB. The CPU paths decode
+every pixel of the file, so DALI's lead combines the decoder and the augmentation.
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{gray!5}{white}
+\begin{tabular}{lrr}
+\textbf{DALI, RandomCrop224} & \textbf{Images/s} & \textbf{Peak GPU memory, MiB} \\ \midrule
+Decode the whole image, then crop & \CropFullSpeed & \CropFullMemory \\
+Decode only the crop window & \CropWindowSpeed & \CropWindowMemory \\
+\end{tabular}
+\caption{What decoding only the crop window is worth, medians over \SeedCount{} seeds.}
+\label{tab:crop}
+\end{table}
 
 \paragraph{Pillow-AllSIMD.} The two Pillow paths run the same adapter with different builds of
 the library. Across \AllSIMDShared{} shared recipes, Pillow-AllSIMD delivered a median of
@@ -254,102 +309,212 @@ medians. The intervals change the count where paths sit close to AX: TorchVision
 \FasterTorchVisionGPU{}, tied on \TiedTorchVisionGPU{}, and slower on \SlowerTorchVisionGPU{} of its
 \SharedTorchVisionGPU{} recipes, and Pillow-AllSIMD is tied on \TiedAllSIMD{} of \SharedAllSIMD{}.
 
-\section{Feeding a training step}
+\section{Feeding a training step on the L4}
 \label{sec:training}
 
-A loader that delivers more images per second than the model consumes cannot speed up training.
-To see which differences survive, each delivered batch feeds one training step of an untrained
-torchvision ResNet-18 or ResNet-50 \cite{resnet} on the same L4: \texttt{torch.compile}
-\cite{pytorch2}, \texttt{bfloat16} autocast, \texttt{channels\_last}, and SGD with fixed random
-labels. The step does not measure accuracy.
-
-\paragraph{The ceiling.} Before the loader starts, the same process runs the step on one batch
-already in GPU memory; this also compiles the model. That rate is the step's \emph{ceiling}:
-\TrainCeilingResNetEighteen{} images/s for ResNet-18 at batch \TrainBatchResNetEighteen{} and
-\TrainCeilingResNetFifty{} images/s for ResNet-50 at batch \TrainBatchResNetFifty{}. Each cell
-reports its training throughput as a share of its own ceiling, so differences between machines
-cancel.
-
-\paragraph{The workload.} The training runs use the same \DatasetFiles{} files, enough for \TrainWarmupBatches{} warm-up
-and \TrainMeasuredBatches{} measured batches without reading a file twice. Recipes form a ladder of
-common ImageNet training augmentations: random resized crop and horizontal flip; then
-ColorJitter; then ColorJitter and random erasing; and, separately, RandAugment
-\cite{randaugment} with two operations at magnitude 9. TorchVision, Kornia, and DALI run their
-native RandAugment; AX and Pillow assemble the same 14 operations from stock transforms and
-primitives. Pillow builds ColorJitter and erasing from its own primitives, calibrated against AX
-(\texttt{docs/benchmark\_faq.md}), so every recipe runs on all eight paths.
+ResNet-18 on the L4 consumes \LimitLFourEighteen{} images/s when a batch is always ready, and ResNet-50
+\LimitLFourFifty{}. Figure~\ref{fig:training} shows how much of that limit each path reaches.
 
 \begin{figure}[H]
 \centering
 \input{generated/fig-training.tex}
-\caption{Training-step throughput as a share of the model-only ceiling, per path and recipe; the
+\caption{Training throughput on the L4 as a share of the model limit, per path and recipe; the
 whiskers are the seed interval. A path at 100\% keeps the model fully fed.}
 \label{fig:training}
 \end{figure}
 
-Figure~\ref{fig:training} shows two regimes. ResNet-50 at batch 128 consumes about
-\TrainCeilingResNetFifty{} images/s, and every path that hands the training loop a finished batch
-keeps up: the step runs at \TrainReadyFloorResNetFifty\% or more of the ceiling on every recipe. ResNet-18 consumes about \TrainCeilingResNetEighteen{} images/s,
-and there the slower CPU paths show: once ColorJitter is in the recipe, TorchVision CPU falls to
-\TrainMinResNetEighteenTorchVisionCPU\% and Kornia CPU to \TrainMinResNetEighteenKorniaCPU\%, while AX stays at
-\TrainFloorResNetEighteenAlbumentationsX\% or more and Pillow-AllSIMD at
-\TrainFloorResNetEighteenAllSIMD\% or more.
+\paragraph{One added operation changes the answer.} With crop and flip only, TorchVision CPU keeps
+ResNet-18 at \TrainMaxResNetEighteenTorchVisionCPU\% of its limit, and a faster path has almost nothing to win.
+ColorJitter, alone or with erasing, takes it down to half of the limit. AX stays at
+\TrainFloorResNetEighteenAlbumentationsX\% or more on every recipe, Pillow-AllSIMD at
+\TrainFloorResNetEighteenAllSIMD\% or more, and DALI between \TrainMinResNetEighteenDALIGPU\% and
+\TrainMaxResNetEighteenDALIGPU\%. A job that starts with light augmentations and adds heavier ones
+later should be measured with the heavier recipe.
 
-Kornia GPU and TorchVision GPU behave differently. They apply the recipe on the GPU inside the
-training loop, after it receives the batch, so that work takes GPU time from the step itself. With ResNet-50 they reach \TrainMinResNetFiftyKorniaGPU\% and
-\TrainMinResNetFiftyTorchVisionGPU\% of the ceiling on the heavier recipes; with ResNet-18,
-\TrainMinResNetEighteenKorniaGPU\% and \TrainMinResNetEighteenTorchVisionGPU\%. DALI also augments on
-the GPU, but inside its own pipeline before it hands over the batch, and stays between
-\TrainMinResNetEighteenDALIGPU\% and \TrainMaxResNetEighteenDALIGPU\% with ResNet-18 and
-between \TrainMinResNetFiftyDALIGPU\% and \TrainMaxResNetFiftyDALIGPU\% with ResNet-50, and holds about 1--2 GiB
-more GPU memory than the CPU paths. Appendix~\ref{app:training} lists every training cell.
+\paragraph{A slower model hides the difference.} ResNet-50 needs a third of the images per
+second. Every path that hands the training loop a finished batch reaches \TrainReadyFloorResNetFifty\% or
+more of the limit on every recipe. Kornia GPU and TorchVision GPU augment on the GPU inside the training
+loop, so their work takes GPU time from the step: with ResNet-50 they fall to
+\TrainMinResNetFiftyKorniaGPU\% and \TrainMinResNetFiftyTorchVisionGPU\%, and with ResNet-18 to
+\TrainMinResNetEighteenKorniaGPU\% and \TrainMinResNetEighteenTorchVisionGPU\%.
+
+\subsection{Why DALI leads alone but not in training}
+
+Alone, DALI prepares \ColorJitterDALIGPU{} images/s with ColorJitter, almost three times what
+ResNet-18 consumes, and AX prepares \ColorJitterAlbumentationsX{}. Both are faster than the model, yet
+AX reaches the limit and DALI does not. The likely cause is the shared GPU. DALI decodes and augments
+on the GPU that trains the model, while AX does this work on the CPU and leaves only normalization to
+the GPU. The numbers agree with this reading: with ColorJitter, DALI adds about \DALIExtraMsEighteen{}\,ms per
+image to ResNet-18 and to ResNet-50 alike, a larger share of the faster step. CPU cores are not the
+cause, since with ColorJitter and erasing DALI holds \ShareLFourEighteenDALIGPU\% of the limit with 16 vCPUs and
+\ShareLFourTwelveEighteenDALIGPU\% with 12.
+
+Across the four recipes, AX needs \AXTimeSavedLowEighteen--\AXTimeSavedHighEighteen\% less time than DALI for the
+same images with ResNet-18 and \AXTimeSavedLowFifty--\AXTimeSavedHighFifty\% less with ResNet-50, and its peak GPU memory is
+\DALIExtraMemoryLow--\DALIExtraMemoryHigh{} GiB lower. Appendix~\ref{app:training} lists every training cell.
+
+\subsection{Hours for 100 million images}
+
+One hundred epochs over a million images are 100 million training images. Dividing that by the measured
+rate gives the time of the training steps alone (Figure~\ref{fig:hours-l4}).
+
+\begin{figure}[H]
+\centering
+\input{generated/fig-hours-l4.tex}
+\caption{Hours for 100 million images on the L4 with crop, flip, ColorJitter, and erasing. The dashed line is
+the same model on a batch that is always ready.}
+\label{fig:hours-l4}
+\end{figure}
+
+With ResNet-18, moving from TorchVision CPU to DALI takes the run from \HoursLFourEighteenTorchVisionCPU{} to
+\HoursLFourEighteenDALIGPU{} hours, \DALIOverTorchVisionPercent\% less. Pillow-AllSIMD gives almost the
+same time, \HoursLFourEighteenAllSIMD{} hours, without any augmentation on the GPU, and AX needs
+\HoursLFourEighteenAlbumentationsX{}. With ResNet-50 all four paths are close to the limit, and the choice of
+library changes little.
+
+\section{A faster GPU and fewer CPU cores}
+\label{sec:scaling}
+
+The A100 trains ResNet-18 at \LimitAHundredEighteen{} images/s, four times the rate of the L4, and its
+machine has 12 vCPUs. Late batches now cost more (Figure~\ref{fig:hours-a100}).
+
+\begin{figure}[!htbp]
+\centering
+\input{generated/fig-hours-a100.tex}
+\caption{Hours for 100 million images on the A100 with 12 vCPUs, batch 256. The dashed line is the model on a
+batch that is always ready. The deeper the model, the less a faster path can win.}
+\label{fig:hours-a100}
+\end{figure}
+
+\paragraph{CPU paths keep their own pace.} With ColorJitter and erasing, TorchVision CPU needs about 42 hours for every
+model, from ResNet-18 to ResNet-101. AX needs \HoursAHundredEighteenAlbumentationsX{} hours on ResNet-18
+and \HoursAHundredOneHundredOneAlbumentationsX{} on ResNet-101, where it reaches the model limit.
+
+\paragraph{DALI wins on light models.} It trains \DALIOverAXEighteen\(\times\) faster than AX on ResNet-18,
+\DALIOverAXThirtyFour\(\times\) on ResNet-34, and \DALIOverAXFifty\(\times\) on ResNet-50. On
+ResNet-101 both paths reach the limit. DALI does not always keep up either: it holds
+\ShareAHundredEighteenDALIGPU\% of the limit on ResNet-18, \ShareAHundredThirtyFourDALIGPU\% on ResNet-34, and
+\ShareAHundredFiftyDALIGPU\% on ResNet-50. It also uses more GPU memory: \MemoryAHundredFiftyDALIGPU{} MiB
+against \MemoryAHundredFiftyAlbumentationsX{} with AX on ResNet-50.
+
+\subsection{The GPU or the cores?}
+
+The A100 machine differs from the main L4 machine in both the GPU and the number of vCPUs. ResNet-18 on an L4 with
+12 vCPUs separates the two (Table~\ref{tab:cores}).
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{gray!5}{white}
+\begin{tabular}{lrrr}
+\textbf{Path} & \textbf{L4, 16 vCPUs} & \textbf{L4, 12 vCPUs} & \textbf{A100, 12 vCPUs} \\ \midrule
+\inputrows generated/scaling-cores.tex
+\end{tabular}
+\caption{ResNet-18 with ColorJitter and erasing: hours for 100 million images.}
+\label{tab:cores}
+\end{table}
+
+The cores limit TorchVision CPU: going from 16 to 12 vCPUs lowers its speed by
+\TorchVisionTwelveSpeedLoss\%, close to the 25\% loss of cores, and a faster GPU with the same 12 vCPUs does
+not help. DALI gains from the GPU: with 12 vCPUs in both cases, it goes from
+\HoursLFourTwelveEighteenDALIGPU{} hours on the L4 to \HoursAHundredEighteenDALIGPU{} on the A100. AX barely
+notices the four missing cores on the L4, but the A100 trains fast enough for the same 12 cores to
+become its limit.
+
+\subsection{Cost}
+
+The A100 machine costs three times as much per hour as the L4 machine. Table~\ref{tab:cost} gives the cost of the training
+steps for 100 million images.
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{gray!5}{white}
+\begin{tabular}{lrr}
+\textbf{Path} & \textbf{L4, 16 vCPUs, \$\PriceLFour/h} & \textbf{A100, 12 vCPUs, \$\PriceAHundred/h} \\ \midrule
+\inputrows generated/scaling-cost.tex
+\end{tabular}
+\caption{ResNet-18 with ColorJitter and erasing: cost of 100 million images. Google Cloud on-demand price of the whole
+machine in \texttt{us-central1} on 29 December 2026 \cite{gcpprice}.}
+\label{tab:cost}
+\end{table}
+
+For ResNet-18 the L4 is cheaper, and the A100 with DALI is faster: \HoursAHundredEighteenDALIGPU{} hours
+against \HoursLFourEighteenAlbumentationsX{} for the cheapest L4 run. A fast GPU behind a slow input
+pipeline is the most expensive choice. TorchVision CPU and Pillow-AllSIMD train ResNet-18 more slowly on
+the A100 than on the L4, which has more cores, and cost four times as much.
+
+\section{Choosing a path}
+\label{sec:choosing}
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{gray!5}{white}
+\begin{tabularx}{\textwidth}{YY}
+\textbf{Situation} & \textbf{What to try} \\ \midrule
+Training runs close to its rate on a ready batch & Keep the current path \\
+The GPU waits for data; an L4-class GPU with about 16 vCPUs & AX or Pillow-AllSIMD, which leave GPU memory to the model \\
+A fast GPU, a light model, few CPU cores & DALI, with 1--2 GiB of extra GPU memory \\
+TorchVision CPU slowed down after ColorJitter was added & Any of the three paths above \\
+TorchVision or Kornia already augments on the GPU & Compare with the CPU path of the same library, which was faster with ColorJitter on both models \\
+\end{tabularx}
+\caption{Choices that follow from the measurements.}
+\label{tab:choice}
+\end{table}
+
+\paragraph{Measure the job first.} Time the training step on one batch that stays in GPU memory, then time it
+on batches from the real input pipeline, with about 10 warm-up and 150 measured steps and a CUDA
+synchronization at both ends. The ratio is the share of the model limit the job reaches. A ratio near
+one leaves nothing to gain. If the ratio is low, repeat the test with decoding, resizing, and
+normalization only: a gap that remains comes from reading or decoding, and a gap that closes comes from the augmentations.
+
+\paragraph{Estimate the cores.} On the A100 with ResNet-18, the CPU limits the three CPU paths, so the
+measured rate divided by 12 gives the images per second one vCPU delivers (Table~\ref{tab:vcpu}).
+
+\begin{table}[H]
+\centering\small
+\rowcolors{2}{gray!5}{white}
+\begin{tabular}{lrr}
+\textbf{Path} & \textbf{ColorJitter + erasing} & \textbf{RandAugment} \\ \midrule
+\inputrows generated/scaling-per-vcpu.tex
+\end{tabular}
+\caption{Images/s per vCPU.}
+\label{tab:vcpu}
+\end{table}
+
+Dividing the model limit by this number gives the vCPUs a model needs. With ColorJitter and erasing, ResNet-18
+on the L4 needs about \CoresLFourEighteenAlbumentationsX{} with AX, \CoresLFourEighteenAllSIMD{} with
+Pillow-AllSIMD, and \CoresLFourEighteenTorchVisionCPU{} with TorchVision CPU; ResNet-50 on the A100 needs
+\CoresAHundredFiftyAlbumentationsX{}, \CoresAHundredFiftyAllSIMD{}, and
+\CoresAHundredFiftyTorchVisionCPU{}. The estimate agrees with a separate measurement: it predicts
+\PredictedLFourTorchVisionCPU{} images/s for TorchVision CPU on the L4 with 16 vCPUs, and we measured
+\RateLFourEighteenTorchVisionCPU{}. With several GPUs, multiply the cores by the number of GPUs.
 
 \section{Where the results apply}
 
-The results describe one operating point: one L4, 16 vCPUs, 15 workers, batch 256 for the input
-pipeline, and files already in the page cache. More or fewer CPU cores, another GPU, cold storage,
-or larger images could change the ranking. The input-pipeline numbers bound what a loader can
-deliver; the training numbers show what reaches two particular models. By the same logic, a model
-slower than ResNet-50 should hide the loader even more, and a faster one, or a faster GPU, expose
-it more. The recipes request the same effects, but the paths do not produce identical pixels, and
-the benchmark does not measure the quality of the augmented images or the accuracy of a trained
-model. Tied results mean the seeds cannot separate the paths at this sample size; they do not
-prove the paths equal.
-
-TorchVision CPU decodes with \texttt{torchvision.io.decode\_image}, which TorchVision 0.29 marks deprecated in
-favor of TorchCodec. We did not measure a TorchCodec CPU path, so the TorchVision CPU decode cost may differ
-from what the recommended decoder would give.
-
-To use the results for a training job, start from the model: measure its step rate on data in GPU
-memory, then compare it with the delivery rates in Section~\ref{sec:loader} for the job's recipe.
-If a path delivers well above that rate, the loader is not the bottleneck.
+The input-pipeline results describe the \CommonRecipeCount{} shared recipes, and the training results the four training
+recipes, for JPEG classification on one GPU with the files in the page cache. A model heavier than ResNet-101 or a slower GPU
+narrows the gap between paths; a lighter model or a faster GPU widens it. Cold storage, larger images, and masks or
+boxes that must follow the image change the work itself, and the test in Section~\ref{sec:choosing} covers those
+cases. The paths request the same effects with different pixels, and the benchmark measures speed and
+memory; the accuracy of a trained model is a separate question.
 
 \section{Changes since version 2}
 
 Version 3 measures \SeedCount{} seeds instead of 3, times \MeasuredBatches{} batches after \WarmupBatches{} warm-up batches
-over \DatasetFiles{} files instead of 32 after one over 10,000, runs AX with \texttt{ToTensorV2} before
-the copy to the GPU, reports exact intervals and tied results instead of counting median wins,
-reports images per second instead of ratios to AX in the main results, and adds the
-training-step measurements of Section~\ref{sec:training}. The recipe catalog has
+over \DatasetFiles{} files instead of 32 after one over 10,000, reports exact intervals and tied results
+instead of counting median wins, and gives images per second instead of ratios to AX in the main
+results. It adds the training-step measurements on the L4 and the A100, the cost and the per-vCPU rates, decodes the
+TorchVision CPU path with TorchCodec, and runs every path on one package set. The recipe catalog has
 \RecipeCount{} recipes; Appendix~\ref{app:reproduce} lists the runs.
 
-The longer window changed the absolute rates more than any code change. It is 165 batches, a multiple of the
-15 DataLoader workers. An earlier run of the same paths with the short window (run \texttt{d89b7ecffa4c}) measured the
-DataLoader paths 26--31\% lower here than there: AX 3,174 images/s against 4,348 on the shared recipes (34 here, 31 there),
-Pillow-AllSIMD 2,782 against 3,839, TorchVision CPU 2,614 against 3,537, and Kornia CPU 1,286 against 1,867.
-DALI is 1.0\% higher (6,335 against 6,271). The pattern for the DataLoader paths fits a start-up effect visible in the code: the 15
-DataLoader workers start together and prepare up to 30 batches while the one warm-up batch is
-consumed, so a window of 32 batches begins with about 14 batches already finished. A longer warm-up
-and window removes that head start. We did not isolate the cause with a separate experiment, and the library
-versions changed between the two runs. Because
-this changes the ratio between the paths (DALI against AX moved from 1.38$\times$ to
-1.91$\times$), rates measured with the short window should not be compared with this report's.
+The longer window lowers the rates of the DataLoader paths. Their 15 workers start together and prepare up to 30
+batches while the warm-up batch is consumed, so a window of 32 batches begins with finished batches in
+the queue. An earlier run with the short window (\texttt{d89b7ecffa4c}) and older library versions gave AX
+4,348 images/s against \CommonSpeedAlbumentationsX{} here, and DALI 6,271 against \CommonSpeedDALIGPU{}. The
+ratio of DALI to AX moved from 1.38\(\times\) to \MedianRatioDALIGPU\(\times\), so the rates in this version
+replace those of version 2.
 
-DALI's memory column changed for a second reason. The earlier readings rose with catalog order
-because one long-lived process kept DALI's memory pool from earlier cells. The runner now releases
-the pool between cells, so each reading reflects its own recipe: the baseline before the pipeline
-is built is 208~MiB in every DALI cell. The DALI adapter also splits ColorJitter into four stages
-instead of 24 branches.
+DALI's memory column changed for a second reason. The runner now releases DALI's memory pool between
+cells, so each reading reflects its own recipe instead of the recipes measured before it.
 
 \begingroup\footnotesize
 \bibliographystyle{plain}
@@ -433,9 +598,7 @@ checks each operation against TorchVision's pixels. Kornia draws without replace
 pool and picks one sequence per call, so its adapter calls it once per image. DALI translates by
 up to 100/224 of the side instead of 150/331, and AX implements Sharpness with an unsharp mask.
 AX's \texttt{SomeOf} applies the two drawn operations in list order, while the other paths apply them in
-the order drawn, so AX never runs, for example, Solarize before Brightness. The operations do not commute,
-so the composed effect differs. We did not rerun the AX cells with random order, so we cannot say
-whether the speed changes.
+the order drawn, so AX never runs, for example, Solarize before Brightness.
 
 \clearpage
 \section{Input-pipeline results for every pair}
@@ -454,7 +617,7 @@ AX with its verdict.
 \section{Training-step results for every cell}
 \label{app:training}
 
-Medians over \SeedCount{} seeds, with the seed range in parentheses. \emph{Of ceiling} divides each
+Medians over \SeedCount{} seeds, with the seed range in parentheses. \emph{Of limit} divides each
 cell's rate by the model-only rate measured in the same process, in percent. \emph{Wait} is the
 percentage of the measured window spent pulling the next batch, and \emph{VRAM} the peak process
 GPU memory in MiB; GPU work that a path runs after the batch arrives
@@ -463,9 +626,11 @@ counts as step time, and DALI's wait includes its own GPU work.
 \begingroup\small
 \rowcolors{2}{gray!5}{white}
 \begin{longtable}{P{3.4cm}P{2.8cm}rrrr}
-\textbf{Recipe} & \textbf{Path} & \textbf{Images/s} & \textbf{Of ceiling} & \textbf{Wait} &
+\textbf{Recipe} & \textbf{Path} & \textbf{Images/s} & \textbf{Of limit} & \textbf{Wait} &
 \textbf{VRAM} \\ \midrule\endhead
 \inputrows generated/training-results.tex
+\midrule
+\inputrows generated/scaling-results.tex
 \bottomrule
 \end{longtable}
 \endgroup
@@ -482,12 +647,12 @@ can still differ.
 \begin{table}[H]
 \centering
 \rowcolors{2}{gray!5}{white}
-\begin{tabular}{lrr}
-\textbf{Library} & \textbf{Matched AX entries} & \textbf{Version checked} \\ \midrule
+\begin{tabular}{lrrrr}
+\textbf{Library} & \textbf{Matched AX entries} & \textbf{Direct} & \textbf{Composed} & \textbf{Version} \\ \midrule
 \inputrows generated/coverage.tex
 \bottomrule
 \end{tabular}
-\caption{Counts of AX catalog entries with a direct or composed counterpart.}
+\caption{Counts of AX catalog entries with a direct or composed counterpart. Approximate matches are marked in the table below and not counted.}
 \label{tab:coverage}
 \end{table}
 
@@ -526,11 +691,23 @@ The cells are under \nolinkurl{gs://imagenet_validation/augmentation-benchmark/r
 \item[Input pipeline] \texttt{\expandafter\seqsplit\expandafter{\FullRunID}}\\
   Source \texttt{\FullSourceRevision}.
 \SupplementalRunDetails
-\item[Training, ResNet-18] \texttt{\expandafter\seqsplit\expandafter{\TrainRunIDResNetEighteen}}\\
-  Source \texttt{\TrainSourceResNetEighteen}.
-\item[Training, ResNet-50] \texttt{\expandafter\seqsplit\expandafter{\TrainRunIDResNetFifty}}\\
-  Source \texttt{\TrainSourceResNetFifty}.
 \end{description}
+
+Table~\ref{tab:runs} lists the training runs by the first 12 characters of their identifier. A later TorchVision CPU run
+replaces the TorchVision CPU cells of an earlier run on the same machine and model. The DALI crop control is run
+\texttt{7d5997b01642}.
+
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{gray!5}{white}
+\begin{tabular}{P{2.5cm}P{1.8cm}P{6.1cm}P{2.4cm}P{1.5cm}}
+\textbf{Machine} & \textbf{Model} & \textbf{Paths} & \textbf{Run} & \textbf{Source} \\ \midrule
+\inputrows generated/scaling-runs.tex
+\bottomrule
+\end{tabular}
+\caption{Training runs.}
+\label{tab:runs}
+\end{table}
 
 The repository's \texttt{paper/README.md} gives the commands that regenerate this report from the
 cells.

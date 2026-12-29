@@ -164,12 +164,27 @@ _TRAINING = {
 }
 
 
+_SCALING = {
+    "tables": {"scaling-cost": {"title": "Cost", "header": ["Path", "L4"], "rows": [["DALI", "$20.4"]]}},
+    "results": [
+        {
+            "model": "resnet18",
+            "machine_type": "a2-highgpu-1g",
+            "recipe_id": "RandomResizedCrop+HorizontalFlip+ColorJitter+Erasing",
+            "implementation": implementation,
+            "images_per_second_median": speed,
+        }
+        for implementation, speed in (("albumentationsx_cpu", 1800.0), ("dali_gpu", 4050.0))
+    ],
+}
+
+
 def test_readme_updates_results_without_replacing_manual_text(
     paper_data: paper._PaperData,
     selected_run: RunRecord,
 ) -> None:
     template = "Cite this work.\n<!-- BEGIN GENERATED RESULTS -->\nstale\n<!-- END GENERATED RESULTS -->\nInstructions."
-    before = readme.replace_results(template, readme.readme_results(paper_data, selected_run, _TRAINING))
+    before = readme.replace_results(template, readme.readme_results(paper_data, selected_run, _TRAINING, _SCALING))
     records = [
         record.model_copy(update={"throughput": Throughput(completed_items=8192, duration_seconds=8192 / 200)})
         if record.cell.implementation == "pillow_cpu"
@@ -178,7 +193,7 @@ def test_readme_updates_results_without_replacing_manual_text(
         for record in group
     ]
     changed = paper._prepare(records, paper_data.recipes)
-    after = readme.replace_results(before, readme.readme_results(changed, selected_run, _TRAINING))
+    after = readme.replace_results(before, readme.readme_results(changed, selected_run, _TRAINING, _SCALING))
 
     assert "| Pillow | test | 100 |" in before
     assert "| Pillow | test | 200 |" in after
@@ -187,9 +202,11 @@ def test_readme_updates_results_without_replacing_manual_text(
     assert "(docs/generated/ax-pairs.png)" in after
     assert "AlbumentationsX keeps the step at 95% or more of that rate on every recipe." in after
     assert "the others reach 50% (Kornia GPU) and 60% (TorchVision GPU)." in after
+    assert "against AlbumentationsX is 2.2\N{MULTIPLICATION SIGN} on ResNet-18." in after
+    assert "| DALI | $20.4 |" in after
     assert after.startswith("Cite this work.\n")
     assert after.endswith("\nInstructions.")
-    assert readme.replace_results(after, readme.readme_results(changed, selected_run, _TRAINING)) == after
+    assert readme.replace_results(after, readme.readme_results(changed, selected_run, _TRAINING, _SCALING)) == after
 
 
 def _write_observation(directory: Path, run: RunRecord, record: ResultRecord) -> None:
@@ -283,11 +300,11 @@ def test_ax_replacement_rejects_any_other_lock_change(tmp_path: Path, selected_r
 
 def test_published_export_flag_marks_the_published_run(paper_data: paper._PaperData, selected_run: RunRecord) -> None:
     published = selected_run.model_copy(update={"run_id": paper.RUN_ID})
-    ax_run = selected_run.model_copy(update={"run_id": paper.AX_RUN_ID})
+    replacement = selected_run.model_copy(update={"run_id": paper.TORCHVISION_CPU_RUN_ID})
 
-    assert readme.export_results(paper_data, published, (ax_run,))["is_published_run"] is True
+    assert readme.export_results(paper_data, published, (replacement,))["is_published_run"] is True
     assert readme.export_results(paper_data, published)["is_published_run"] is False
-    assert readme.export_results(paper_data, selected_run, (ax_run,))["is_published_run"] is False
+    assert readme.export_results(paper_data, selected_run, (replacement,))["is_published_run"] is False
 
 
 def test_selected_run_rejects_missing_foreign_or_tampered_results(

@@ -273,7 +273,7 @@
       "access_order": "seeded-random-without-replacement"
     }
   ],
-  "is_published_run": false,
+  "is_published_run": true,
   "measurement_count": 2135,
   "gpu_memory_poll_ms": 50,
   "libraries": [
@@ -28920,7 +28920,7 @@
     },
     "common-summary": {
       "caption": "Images per second on the 34 recipes all paths share: one dot per recipe, the bar marks the median. Right: peak process GPU memory.",
-      "sha256": "3140e48031e4fc569c44b49a0349f4df801dc96dd3357c2cfec2907155de4d0b",
+      "sha256": "f6a6a629ddf5704ac012d23481444b22c2b0e0042ebc29556205fe3b2e50f95e",
       "width": 1175,
       "height": 534
     },
@@ -28932,9 +28932,21 @@
     },
     "training": {
       "caption": "Training-step throughput as a share of the model-only ceiling, with the seed interval.",
-      "sha256": "263b2d49d7f9dee31f60d9b4b692c6002af69ff152bcd8c0c7589983eda69887",
-      "width": 1132,
+      "sha256": "5dd7c000f20605b3eea401f199a33ba7a028b3a2e2ca1bd144badffe2a84144a",
+      "width": 1120,
       "height": 604
+    },
+    "hours-l4": {
+      "caption": "Hours for 100 million training images on the L4.",
+      "sha256": "b2f0cb302d3a38575e09f938dfe38f0bf78a7eb2c52e23d16945109da1df46a2",
+      "width": 1183,
+      "height": 321
+    },
+    "hours-a100": {
+      "caption": "Hours for 100 million training images on the A100.",
+      "sha256": "e025603dd79ce1943646eeb373f444c533cad7fd9813964300cce70606a39dc9",
+      "width": 1198,
+      "height": 613
     },
     "pairwise-kornia": {
       "caption": "Kornia against AX on 61 shared recipes, per recipe",

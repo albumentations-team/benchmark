@@ -1,6 +1,6 @@
 # Augmentation input-pipeline benchmark
 
-This benchmark measures eight ways to turn ImageNet JPEG files into a normalized batch on one NVIDIA L4 GPU. For each path it records how many images per second reach the GPU, how much GPU memory the process holds, and how fast a ResNet trains when that path feeds it. The paths are AlbumentationsX, Pillow, Pillow-AllSIMD, TorchVision and Kornia on the CPU and on the GPU, and NVIDIA DALI.
+The fastest augmentation library does not always give the fastest training. This benchmark measures eight ways to turn ImageNet JPEG files into a normalized batch on an NVIDIA GPU. For each path it records how many images per second reach the GPU, how much GPU memory the process holds, and how fast a ResNet trains when that path feeds it on an L4 and an A100. The paths are AlbumentationsX, Pillow, Pillow-AllSIMD, TorchVision and Kornia on the CPU and on the GPU, and NVIDIA DALI.
 
 The author maintains AlbumentationsX. Every setting is fixed in the [execution contract](docs/benchmark_execution_contract.md) before a run, and the code, run manifests, and per-seed results are public. The [preprint](paper/main.tex) describes the method and results in full.
 
@@ -15,6 +15,7 @@ The data loader prepares the next batch while the GPU trains on the current one.
 - **Input pipeline alone.** DALI delivers the most images per second: 6,335, the median over the 34 recipes all paths share, while holding 944 MiB of GPU memory. The CPU paths deliver 1,286 to 3,174 images/s and hold 300 to 440 MiB. DALI decodes only the crop window when a recipe starts with a crop: 6,413 images/s on 24 recipes, against 5,357 on the 10 that need the whole image.
 - **ResNet-18 training step (1,714 images/s without input).** AlbumentationsX keeps the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 22% (TorchVision GPU), 36% (Kornia CPU), 48% (TorchVision CPU), 62% (Pillow), 91% (DALI) and 92% (Pillow-AllSIMD).
 - **ResNet-50 training step (531 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 48% (TorchVision GPU).
+- **A100 with 12 vCPUs.** With ColorJitter and Erasing, DALI's training speed against AlbumentationsX is 2.3× on ResNet-18, 2.0× on ResNet-34, 1.4× on ResNet-50 and 1.0× on ResNet-101.
 
 2,135 input-pipeline measurements cover 427 path–recipe pairs with 5 seeds each. Every measurement records throughput and peak process GPU memory in the same pass. [Per-seed results](docs/generated/results.json) · [training-step results](docs/generated/training-summary.md)
 
@@ -87,6 +88,41 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 
 A dash means the path has no implementation of that recipe. Kornia GPU and TorchVision GPU augment on the GPU inside the training loop, so their work takes GPU time from the step.
 
+### Faster GPU, fewer CPU cores
+
+The fastest path depends on the model, the GPU, and the number of CPU cores. The figures and tables give the training steps for 100 million images. The dashed line is the same model on a batch that is always ready. [All results](docs/generated/scaling-summary.md)
+
+![Hours for 100 million images on the L4 with ColorJitter and Erasing](docs/generated/hours-l4.png)
+
+![Hours for 100 million images on the A100, four ResNet depths and two recipes](docs/generated/hours-a100.png)
+
+**ResNet-18 with ColorJitter and Erasing, hours for 100 million images.**
+
+| Path | L4, 16 vCPUs | L4, 12 vCPUs | A100, 12 vCPUs |
+| --- | ---: | ---: | ---: |
+| TorchVision CPU | 33.2 | 42.5 | 42.7 |
+| AlbumentationsX | 16.3 | 16.7 | 15.5 |
+| DALI | 17.7 | 17.4 | 6.9 |
+
+**ResNet-18 with ColorJitter and Erasing, dollars for 100 million images.**
+
+| Path | L4, 16 vCPUs, $1.15/h | A100, 12 vCPUs, $3.67/h |
+| --- | ---: | ---: |
+| TorchVision CPU | $38.1 | $156.6 |
+| Pillow-AllSIMD | $20.4 | $85.5 |
+| DALI | $20.4 | $25.2 |
+| AlbumentationsX | $18.7 | $56.9 |
+
+**Images/s per vCPU, measured where the CPU limits ResNet-18 on the A100.**
+
+| Path | ColorJitter + Erasing | RandAugment |
+| --- | ---: | ---: |
+| AlbumentationsX | 149 | 173 |
+| Pillow-AllSIMD | 99 | 151 |
+| TorchVision CPU | 54 | 95 |
+
+Prices are Google Cloud on-demand rates for the whole VM in us-central1 on 29 December 2026.
+
 ### Measurement settings
 
 One Standard `g2-standard-16` VM with one `nvidia-l4` per job. Input pipeline: 49,999 sorted ImageNet validation JPEGs (all but one CMYK file), 30 warm-up batches and 165 measured batches (42,240 images). Training step: the same files, 10 warm-up and 150 measured batches. Seeds: 137, 138, 139, 140, 141; every path reads the same file order for a given seed. DataLoader paths use 15 workers with prefetch factor 2; DALI uses the same number of threads.
@@ -101,7 +137,7 @@ NVML samples the process's GPU memory every 50 ms from before pipeline construct
 - **Ties.** A path counts as faster or slower than another on a recipe only when the exact 95% interval of their throughput ratio over seeds excludes 1. Tied means the seeds cannot separate the two; it does not prove they are equal. The intervals assume independent seeds and paths that differ by a scale factor; the preprint's section *Reading the numbers* states the assumptions.
 - **Same effect, different pixels.** AlbumentationsX transforms define what each recipe should do. The other paths use their own operators with parameters set toward that effect, so crop rounding, interpolation arithmetic, and samplers still differ. The [contract](docs/benchmark_execution_contract.md#rgb-workload-and-reference-implementations) lists the differences.
 - **Training ceiling.** In the training-step results, 100% is the rate of the same compiled step on a batch already in GPU memory, measured in the same process. Below 100%, the model waits for input or shares the GPU with the path's own work.
-- **One operating point.** One L4, 16 vCPUs, 15 workers, files in the page cache. Another GPU, more or fewer cores, cold storage, or larger images can change the ranking. The benchmark does not measure image quality or model accuracy.
+- **Operating points.** The input pipeline runs on one L4 with 16 vCPUs, 15 workers, and files in the page cache. Training also runs on an L4 and an A100 with 12 vCPUs. Cold storage or larger images change the work itself. The benchmark measures speed and memory, not accuracy.
 
 ## What is measured
 

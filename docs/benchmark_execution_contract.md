@@ -255,18 +255,17 @@ contract. Each ready batch feeds one training step, and the cell reports the rat
 
 A separate ResNet-18 run on one `a2-highgpu-1g` VM with one A100 (`configs/families/train-resnet18-a100.yaml`) measures
 AlbumentationsX, TorchVision CPU and DALI on `ColorJitter+Erasing` and `RandAugment`: 5 seeds × 3 paths × 2 recipes = 30
-cells. The VM has 12 vCPUs against 16 on the L4 run and still uses 15 workers, so GPU and core count differ from the
-L4 runs together. Read it as a second operating point, not as an isolated GPU effect.
+cells. The VM has 12 vCPUs against 16 on the L4 run and uses the same 15 workers.
 
 `configs/families/train-resnet18-a100-pillow-allsimd.yaml` adds Pillow-AllSIMD to that operating point as a separate run with the same
 workload, recipes, seeds and package lock: 10 cells.
 
-To separate the two, `configs/families/train-resnet18-l4-12vcpu.yaml` repeats the A100 ResNet-18 workload (same paths, recipes,
+To separate the effect of the GPU from the effect of the cores, `configs/families/train-resnet18-l4-12vcpu.yaml` repeats the A100 ResNet-18 workload (same paths, recipes,
 batch 256 and 15 workers) on one `g2-standard-12` VM with one L4: the A100 core count on the L4 card.
 
 Three further A100 runs repeat it for ResNet-34, ResNet-50 and ResNet-101 with the same paths and recipes
 (`configs/families/train-resnet{34,50,101}-a100.yaml`): 30 cells each. All four A100 runs use batch 256, so the models
-differ only in depth. The A100 ResNet-50 run therefore has twice the L4 batch and is not comparable with it at equal batch.
+differ only in depth. ResNet-50 uses batch 128 on the L4.
 
 The step runs on the delivered batch with no extra copy: the loader's normalized `float16` BCHW batch
 goes into autocast. The labels are random and fixed per seed because the cell measures speed. It makes no
