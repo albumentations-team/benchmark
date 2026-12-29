@@ -35,6 +35,7 @@ RUN_ID = "7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363"
 AX_RUN_ID = "f6d2996e6bfae6c0ae5602a40fb63bbe3c53e49f77960fe26f087286d1bab92d"
 INVALID_DALI_FLIP_RUN = "75bc062fe770cfec3d857f401e16366deb01f6582c8645e952930e3cd3d788fb"
 AX = "albumentationsx_cpu"
+TORCHVISION_CPU = "torchvision_cpu"
 TORCHVISION_GPU = "torchvision_gpu"
 PILLOW_ALLSIMD = ("pillow_allsimd_cpu", "Pillow-AllSIMD CPU (fast)")
 IMPLEMENTATIONS = (
@@ -120,6 +121,13 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
         metavar=("MANIFEST", "CELLS", "RECIPES", "PRIMARY_LOCK", "AX_LOCK"),
         help="replace all AlbumentationsX cells with an AX-only run and verify both RGB locks",
     )
+    parser.add_argument(
+        "--torchvision-cpu-run",
+        nargs=3,
+        type=Path,
+        metavar=("MANIFEST", "CELLS", "RECIPES"),
+        help="replace all TorchVision CPU cells with a TorchCodec run on the same package locks",
+    )
 
 
 def _run_catalog(run: RunRecord, path: Path) -> RecipeCatalog:
@@ -160,6 +168,9 @@ def load_report(args: argparse.Namespace, root: Path) -> tuple[_PaperData, RunRe
         records = [record for record in records if record.cell.implementation != AX] + ax_records
         _validate_combined_matrix(records, run, recipes)
         supplemental_runs.append(ax_run)
+    if cpu_inputs := getattr(args, "torchvision_cpu_run", None):
+        cpu_run, records = replace_torchvision_cpu(records, run, cpu_inputs)
+        supplemental_runs.append(cpu_run)
     data = _prepare(records, recipes.recipes, tuple(supplemental_runs))
     if not data.common:
         raise ValueError("the selected results have no recipes shared by all paths")
@@ -236,6 +247,38 @@ def _load_ax_run(
     if any(record.runtime.get("library_version") != version for record in records):
         raise ValueError("AlbumentationsX cells must record the locked AlbumentationsX version")
     return replacement, records
+
+
+def replace_torchvision_cpu(
+    records: Sequence[ResultRecord], primary: RunRecord, inputs: Sequence[Path]
+) -> tuple[RunRecord, list[ResultRecord]]:
+    """Swap every TorchVision CPU cell for its TorchCodec measurement; all other inputs must be unchanged."""
+    manifest, cells, catalog = inputs
+    replacement = RunRecord.model_validate_json(manifest.read_bytes())
+    selection = {"implementations", "measurements"}
+    primary_config, config = (
+        {key: value for key, value in run.family_config.items() if key not in selection}
+        for run in (primary, replacement)
+    )
+    if (
+        config != primary_config
+        or replacement.hardware != primary.hardware
+        or replacement.inputs.environment_lock_sha256 != primary.inputs.environment_lock_sha256
+        or replacement.inputs.dataset_archive_sha256 != primary.inputs.dataset_archive_sha256
+        or replacement.inputs.recipe_catalog_sha256 != primary.inputs.recipe_catalog_sha256
+    ):
+        raise ValueError("TorchVision CPU replacement must use the same workload, hardware, recipes, and locks")
+    measured = load_run_results(cells, replacement, _run_catalog(replacement, catalog))
+    replaced = [record for record in records if record.cell.implementation == TORCHVISION_CPU]
+    if {_cell_key(record) for record in measured} != {_cell_key(record) for record in replaced}:
+        raise ValueError("replacement must measure exactly the TorchVision CPU cells of the primary run")
+    if any("jpeg_decoder_version" not in record.runtime for record in measured):
+        raise ValueError("TorchVision CPU cells must record the TorchCodec version")
+    return replacement, [record for record in records if record.cell.implementation != TORCHVISION_CPU] + measured
+
+
+def _cell_key(record: ResultRecord) -> tuple[str, str, int]:
+    return record.cell.implementation, record.cell.recipe_id, record.cell.seed
 
 
 def _ax_lock_version(primary: RunRecord, replacement: RunRecord, primary_lock: Path, ax_lock: Path) -> str:

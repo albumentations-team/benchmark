@@ -15,11 +15,15 @@ import textwrap
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 from statistics import median
+from typing import TYPE_CHECKING
 
 from augbench.run_records import ResultRecord, RunRecord, TrainingObservation
 from paper import figures
-from paper.generate_results import AX, _command, _run_catalog, _tex, load_run_results
+from paper.generate_results import AX, _command, _run_catalog, _tex, load_run_results, replace_torchvision_cpu
 from paper.intervals import median_interval, ratio_interval
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 _LABELS = figures.LABELS
 _RECIPE_PREFIX = "RandomResizedCrop+HorizontalFlip"
@@ -72,12 +76,16 @@ def _training(record: ResultRecord) -> TrainingObservation:
     return record.training
 
 
-def load_training_run(manifest: Path, cells: Path, catalog: Path) -> TrainingRun:
+def load_training_run(
+    manifest: Path, cells: Path, catalog: Path, torchvision_cpu: Sequence[Path] | None = None
+) -> TrainingRun:
     run = RunRecord.model_validate_json(manifest.read_bytes())
     if run.family_config["family"] != _FAMILY:
         raise ValueError(f"{manifest} is not a {_FAMILY} run")
     recipes = _run_catalog(run, catalog)
     records = load_run_results(cells, run, recipes)
+    if torchvision_cpu:
+        _, records = replace_torchvision_cpu(records, run, torchvision_cpu)
     if missing := [record.cell_id for record in records if record.training is None]:
         raise ValueError(f"cells lack their training observation: {missing[:3]}")
     groups: dict[tuple[str, str], list[ResultRecord]] = {}
@@ -325,10 +333,23 @@ def main() -> None:
         metavar=("MANIFEST", "CELLS", "RECIPES"),
         help="one complete run: its run.json, its cells directory, and its recipe catalog",
     )
+    parser.add_argument(
+        "--torchvision-cpu-run",
+        nargs=3,
+        action="append",
+        type=Path,
+        metavar=("MANIFEST", "CELLS", "RECIPES"),
+        help="TorchCodec replacement for the TorchVision CPU cells; give one per --run, in the same order",
+    )
     parser.add_argument("--output", type=Path, default=root / "docs/generated")
     parser.add_argument("--paper-output", type=Path, default=root / "paper/generated")
     args = parser.parse_args()
-    write_outputs([load_training_run(*inputs) for inputs in args.run], args.output, args.paper_output)
+    replacements = args.torchvision_cpu_run or [None] * len(args.run)
+    runs = [
+        load_training_run(*inputs, torchvision_cpu=replacement)
+        for inputs, replacement in zip(args.run, replacements, strict=True)
+    ]
+    write_outputs(runs, args.output, args.paper_output)
 
 
 if __name__ == "__main__":
