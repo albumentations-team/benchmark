@@ -1,3 +1,4 @@
+import random
 from importlib import import_module
 from pathlib import Path
 
@@ -28,7 +29,7 @@ def test_rgb_recipes_declare_a_float16_ready_gpu_batch() -> None:
 
 def test_r09_pillow_matches_native_ax_coordinates(monkeypatch: pytest.MonkeyPatch) -> None:
     albumentations = pytest.importorskip("albumentations")
-    from augbench.implementations import albumentationsx_impl, geometry
+    from augbench.implementations import albumentationsx_impl
 
     catalog = load_recipe_catalog(Path(__file__).parents[1] / "catalog" / "recipes" / "rgb.yaml")
     recipe = next(recipe for recipe in catalog.recipes if recipe.augmentation_id == "Perspective")
@@ -43,7 +44,7 @@ def test_r09_pillow_matches_native_ax_coordinates(monkeypatch: pytest.MonkeyPatc
     seed = 137
     offsets = iter(np.random.default_rng(seed).normal(0, sigma, size=8))
     reference.set_random_seed(seed)
-    monkeypatch.setattr(geometry.random, "gauss", lambda _mean, _sigma: next(offsets))
+    monkeypatch.setattr(random, "gauss", lambda _mean, _sigma: next(offsets))
     y, x = np.indices((224, 224), dtype=np.uint8)
     image = np.stack((x, y, x ^ y), axis=-1)
     expected = reference(image=image)["image"]
@@ -76,7 +77,7 @@ def test_pillow_random_resized_crop_falls_back_to_centered_aspect_ratio(
     pytest.importorskip("torch")
     from augbench.implementations import pillow_pipeline_impl
 
-    monkeypatch.setattr(pillow_pipeline_impl.random, "uniform", lambda _low, high: high)
+    monkeypatch.setattr(random, "uniform", lambda _low, high: high)
     image = Image.fromarray(np.arange(size[0] * size[1], dtype=np.uint8).reshape(size[1], size[0]))
     crop = pillow_pipeline_impl._RandomResizedCrop(resize=lambda patch: patch, scale=(1, 1), ratio=(0.75, 4 / 3))
 
@@ -147,10 +148,11 @@ def test_ax_recipe_stages_are_stock_transforms() -> None:
             assert type(transform).__name__ != "Lambda", recipe.recipe_id
 
 
-@pytest.mark.parametrize("operation", ["Affine", "Shear", "ShiftScaleRotate", "RandomGamma", "Blur", "Emboss"])
+@pytest.mark.parametrize(
+    "operation",
+    ["Affine", "Shear", "ShiftScaleRotate", "RandomGamma", "Blur", "Emboss", "ColorJitter", "ColorJiggle", "Erasing"],
+)
 def test_pillow_samples_parameters_during_each_transform(operation: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    from augbench.implementations import pillow_impl
-
     catalog = load_recipe_catalog(Path(__file__).parents[1] / "catalog" / "recipes" / "rgb.yaml")
     recipe = next(recipe for recipe in catalog.recipes if recipe.augmentation_id == operation)
     spec = next(spec for spec in transform_specs(recipe) if spec.name == operation)
@@ -158,13 +160,13 @@ def test_pillow_samples_parameters_during_each_transform(operation: str, monkeyp
     assert transform is not None
 
     image = Image.frombytes("RGB", (224, 224), bytes(range(256)) * 588)
-    monkeypatch.setattr(pillow_impl.random, "uniform", lambda low, _high: low)
-    monkeypatch.setattr(pillow_impl.random, "randint", lambda low, _high: low)
-    monkeypatch.setattr(pillow_impl.random, "choice", lambda values: values[0])
-    low = transform(image).tobytes()
-    monkeypatch.setattr(pillow_impl.random, "uniform", lambda _low, high: high)
-    monkeypatch.setattr(pillow_impl.random, "randint", lambda _low, high: high)
-    monkeypatch.setattr(pillow_impl.random, "choice", lambda values: values[-1])
+    monkeypatch.setattr(random, "uniform", lambda low, _high: low)
+    monkeypatch.setattr(random, "randint", lambda low, _high: low)
+    monkeypatch.setattr(random, "choice", lambda values: values[0])
+    low = transform(image.copy()).tobytes()
+    monkeypatch.setattr(random, "uniform", lambda _low, high: high)
+    monkeypatch.setattr(random, "randint", lambda _low, high: high)
+    monkeypatch.setattr(random, "choice", lambda values: values[-1])
     high = transform(image).tobytes()
 
     assert low != high
@@ -230,6 +232,7 @@ def test_kornia_rain_uses_native_streaks_with_calibrated_density() -> None:
     recipe = next(recipe for recipe in catalog.recipes if recipe.augmentation_id == "Rain")
     spec = next(spec for spec in transform_specs(recipe) if spec.name == "Rain")
     transform = kornia_impl.create_transform(spec)
+    assert transform is not None
     assert type(transform) is kornia.augmentation.RandomRain
     torch.manual_seed(137)
     result = transform(torch.zeros((8, 3, 224, 224)))[:, 0]
@@ -266,6 +269,7 @@ def test_kornia_tps_matches_ax_anchor_strength() -> None:
     recipe = next(recipe for recipe in catalog.recipes if recipe.augmentation_id == "ThinPlateSpline")
     spec = next(spec for spec in transform_specs(recipe) if spec.name == "ThinPlateSpline")
     transform = kornia_impl.create_transform(spec)
+    assert transform is not None
     assert type(transform) is kornia.augmentation.RandomThinPlateSpline
     torch.manual_seed(137)
     params = transform.generate_parameters((128, 3, 224, 224))
@@ -312,13 +316,12 @@ def test_perspective_maps_sampled_inner_points_to_the_output_canvas(
 ) -> None:
     torch = pytest.importorskip("torch")
     pytest.importorskip(library)
-    from augbench.implementations import geometry
 
     catalog = load_recipe_catalog(Path(__file__).parents[1] / "catalog" / "recipes" / "rgb.yaml")
     spec = next(transform_specs(recipe)[-1] for recipe in catalog.recipes if recipe.augmentation_id == "Perspective")
     adapter = import_module(f"augbench.implementations.{library}_impl")
     transform = adapter.create_transform(spec)
-    monkeypatch.setattr(geometry.random, "gauss", lambda _mean, _sigma: 0.08)
+    monkeypatch.setattr(random, "gauss", lambda _mean, _sigma: 0.08)
     torch.manual_seed(137)
     image = torch.ones((3, 224, 224))
 
@@ -345,3 +348,29 @@ def test_ax_sample_is_a_chw_uint8_tensor_that_the_batch_normalizer_accepts_unper
     output = runtime.gpu_transform(torch.stack(samples))
     assert output.dtype == torch.float16
     assert tuple(output.shape) == (2, 3, 224, 224)
+
+
+def test_pillow_jitter_wraps_hue() -> None:
+    transform = create_transform(
+        TransformSpec(
+            "ColorJitter",
+            {
+                "brightness": 1,
+                "contrast": 1,
+                "saturation": 1,
+                "hue": -0.25,
+            },
+        )
+    )
+    assert transform is not None
+    result = transform(Image.new("RGB", (1, 1), "red"))
+    expected = Image.new("HSV", (1, 1), (192, 255, 255)).convert("RGB")
+    assert result.tobytes() == expected.tobytes()
+
+
+def test_pillow_erasing_respects_area_ratio_and_fill() -> None:
+    erase = create_transform(TransformSpec("Erasing", {"scale": 0.125, "ratio": 2, "fill": 0}))
+    assert erase is not None
+    image = erase(Image.new("RGB", (32, 32), "white"))
+    y, x = np.where(np.asarray(image)[:, :, 0] == 0)
+    assert (np.ptp(x) + 1, np.ptp(y) + 1, len(x)) == (16, 8, 128)

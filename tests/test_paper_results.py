@@ -388,3 +388,58 @@ def test_figure_export_records_exact_generated_image_bytes_and_dimensions(tmp_pa
     }
     Image.new("RGB", (120, 80), "black").save(path)
     assert readme.export_figures(tmp_path, captions)["common-summary"]["sha256"] != figures["common-summary"]["sha256"]
+
+
+def _replacement(
+    tmp_path: Path, paper_data: paper._PaperData, primary: RunRecord, inputs: dict[str, object]
+) -> list[Path]:
+    """Write a TorchVision CPU run that measures the fixture's recipes at a new speed."""
+    config = {
+        **primary.family_config,
+        "implementations": [paper.TORCHVISION_CPU],
+        "measurements": {recipe.recipe_id: [paper.TORCHVISION_CPU] for recipe in paper_data.recipes},
+    }
+    run = build_run_record(
+        family_config=config, inputs=primary.inputs.model_copy(update=inputs), hardware=primary.hardware
+    )
+    cells = tmp_path / "cells"
+    cells.mkdir()
+    for recipe in paper_data.recipes:
+        for record in paper_data.groups[paper.TORCHVISION_CPU, recipe.recipe_id]:
+            measured = record.model_copy(
+                update={
+                    "run_id": run.run_id,
+                    "cell": record.cell.model_copy(update={"run_id": run.run_id}),
+                    "gpu_memory": record.gpu_memory.model_copy(update={"peak_mib": 777.0}),
+                    "runtime": {"jpeg_decoder_version": "1.0.0"},
+                }
+            )
+            (cells / f"{measured.cell_id}.json").write_bytes(encode_result(measured))
+    manifest = tmp_path / "run.json"
+    manifest.write_text(run.model_dump_json())
+    return [manifest, cells, Path(__file__).parents[1] / "catalog/recipes/rgb.yaml"]
+
+
+def test_torchcodec_run_replaces_only_the_torchvision_cpu_cells(
+    tmp_path: Path, paper_data: paper._PaperData, selected_run: RunRecord
+) -> None:
+    records = [record for group in paper_data.groups.values() for record in group]
+    catalog = Path(__file__).parents[1] / "catalog/recipes/rgb.yaml"
+    checksum = {"recipe_catalog_sha256": hashlib.sha256(catalog.read_bytes()).hexdigest()}
+    selected_run = selected_run.model_copy(update={"inputs": selected_run.inputs.model_copy(update=checksum)})
+    inputs = _replacement(tmp_path, paper_data, selected_run, {})
+
+    _, merged = paper.replace_torchvision_cpu(records, selected_run, inputs)
+
+    assert len(merged) == len(records)
+    assert {r.cell.implementation for r in merged if r.gpu_memory.peak_mib == 777} == {paper.TORCHVISION_CPU}
+    assert sum(r.gpu_memory.peak_mib == 777 for r in merged) == 3 * len(paper_data.recipes)
+
+
+def test_torchcodec_run_on_another_lock_is_rejected(
+    tmp_path: Path, paper_data: paper._PaperData, selected_run: RunRecord
+) -> None:
+    inputs = _replacement(tmp_path, paper_data, selected_run, {"environment_lock_sha256": {"rgb": "f" * 64}})
+
+    with pytest.raises(ValueError, match="same workload, hardware, recipes, and locks"):
+        paper.replace_torchvision_cpu([], selected_run, inputs)

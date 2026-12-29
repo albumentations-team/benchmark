@@ -6,7 +6,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from augbench.run_records import RunRecord  # noqa: TC001 - Pydantic resolves this nested model at runtime.
+from augbench.run_records import RunRecord
 
 Sha256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 

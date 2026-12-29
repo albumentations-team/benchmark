@@ -276,8 +276,8 @@ common ImageNet training augmentations: random resized crop and horizontal flip;
 ColorJitter; then ColorJitter and random erasing; and, separately, RandAugment
 \cite{randaugment} with two operations at magnitude 9. TorchVision, Kornia, and DALI run their
 native RandAugment; AX and Pillow assemble the same 14 operations from stock transforms and
-primitives. Pillow has no ColorJitter or erasing in this catalog, so those two recipes run on six
-paths.
+primitives. Pillow builds ColorJitter and erasing from its own primitives, calibrated against AX
+(\texttt{docs/benchmark\_faq.md}), so every recipe runs on all eight paths.
 
 \begin{figure}[H]
 \centering
@@ -335,9 +335,9 @@ training-step measurements of Section~\ref{sec:training}. The recipe catalog has
 
 The longer window changed the absolute rates more than any code change. It is 165 batches, a multiple of the
 15 DataLoader workers. An earlier run of the same paths with the short window (run \texttt{d89b7ecffa4c}) measured the
-DataLoader paths 25--29\% lower here than there: AX 3,198 images/s against 4,348 on the 31 shared recipes,
-Pillow-AllSIMD 2,803 against 3,839, TorchVision CPU 2,640 against 3,537, and Kornia CPU 1,334 against 1,867.
-DALI is 1.5\% higher (6,364 against 6,271). The pattern for the DataLoader paths fits a start-up effect visible in the code: the 15
+DataLoader paths 26--31\% lower here than there: AX 3,174 images/s against 4,348 on the shared recipes (34 here, 31 there),
+Pillow-AllSIMD 2,782 against 3,839, TorchVision CPU 2,614 against 3,537, and Kornia CPU 1,286 against 1,867.
+DALI is 1.0\% higher (6,335 against 6,271). The pattern for the DataLoader paths fits a start-up effect visible in the code: the 15
 DataLoader workers start together and prepare up to 30 batches while the one warm-up batch is
 consumed, so a window of 32 batches begins with about 14 batches already finished. A longer warm-up
 and window removes that head start. We did not isolate the cause with a separate experiment, and the library
@@ -423,7 +423,7 @@ DALI's hue adjustment approximates the HSV rotation in RGB space. CLAHE (R29) us
 \(8\times8\) grid: AX equalizes Lab lightness, Kornia each RGB channel, and DALI luma. JPEG
 compression (R24) draws a quality from 30 to 90 for each image; Kornia and DALI simulate the
 artifacts, while the other paths encode and decode. The Pillow path applies a sampled-$\sigma$ Gaussian as a 5$\times$5 kernel with reflection padding. Dithering (R64) accumulates error in floating point in AX
-and in integers in Pillow, so their pixels can differ. ModeFilter, Mosaic, reference-image
+and in integers in Pillow, so their pixels can differ. Mosaic, reference-image
 histogram matching, and box-aware crops are outside this workload.
 
 \paragraph{RandAugment.} Every path applies two operations per image at magnitude 9 of 31 bins,
@@ -516,7 +516,7 @@ matrix. Each implementation and seed ran in its own process.
 \inputrows generated/versions.tex
 \bottomrule
 \end{tabular}
-\caption{Library versions recorded in the cells. The lock pins PyTorch 2.15.0, TorchCodec 1.0.0,
+\caption{Library versions recorded in the cells. The lock pins PyTorch 2.16.0, TorchCodec 1.0.0,
 and Triton 3.9.0.}
 \end{table}
 

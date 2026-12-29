@@ -101,6 +101,7 @@ format.quote-style = "double"
 format.line-ending = "auto"
 format.skip-magic-trailing-comma = false
 lint.select = [ "ALL" ]
+lint.flake8-type-checking.runtime-evaluated-base-classes = [ "pydantic.BaseModel" ]
 lint.ignore = [
   "COM812",  # Conflicts with the Ruff formatter.
   "CPY001",  # The repository-level MIT LICENSE applies; per-file headers are not used.

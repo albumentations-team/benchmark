@@ -109,7 +109,7 @@ stage_environment "$@"
             **env,
             "STATE_ROOT": str(state_root),
             "TEST_UV": uv,
-            "TEST_PYTHON": sys._base_executable,
+            "TEST_PYTHON": str((environment / "bin/python").resolve()),
             "TEST_CACHE": str(cache_archive),
         },
         capture_output=True,
@@ -124,6 +124,7 @@ stage_environment "$@"
     restored = subprocess.check_output(  # noqa: S603 - runs the virtual environment built in this test.
         [
             str(state_root / "environment/bin/python"),
+            "-I",
             "-c",
             (
                 "import cache_probe; from importlib.metadata import distributions; "

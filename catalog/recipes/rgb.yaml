@@ -557,6 +557,7 @@ recipes:
   - albumentationsx
   - torchvision
   - kornia
+  - pillow
   - dali
   supported_implementations:
   - albumentationsx_cpu
@@ -564,6 +565,8 @@ recipes:
   - torchvision_gpu
   - kornia_cpu
   - kornia_gpu
+  - pillow_cpu
+  - pillow_allsimd_cpu
   - dali_gpu
 - recipe_id: RandomCrop224+ChannelShuffle
   augmentation_id: ChannelShuffle
@@ -1143,6 +1146,7 @@ recipes:
   - albumentationsx
   - torchvision
   - kornia
+  - pillow
   - dali
   supported_implementations:
   - albumentationsx_cpu
@@ -1150,6 +1154,8 @@ recipes:
   - torchvision_gpu
   - kornia_cpu
   - kornia_gpu
+  - pillow_cpu
+  - pillow_allsimd_cpu
   - dali_gpu
 - recipe_id: RandomCrop224+JpegCompression
   augmentation_id: JpegCompression
@@ -2342,6 +2348,7 @@ recipes:
   - albumentationsx
   - torchvision
   - kornia
+  - pillow
   - dali
   supported_implementations:
   - albumentationsx_cpu
@@ -2349,6 +2356,8 @@ recipes:
   - torchvision_gpu
   - kornia_cpu
   - kornia_gpu
+  - pillow_cpu
+  - pillow_allsimd_cpu
   - dali_gpu
 - recipe_id: LongestMaxSize+RandomCrop224
   augmentation_id: LongestMaxSize

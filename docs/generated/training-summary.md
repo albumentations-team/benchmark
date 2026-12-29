@@ -8,107 +8,115 @@ the same process. *vs AX* is the ratio of medians with an exact 95% interval; *t
 
 ## ResNet-18, batch 256
 
-Model-only ceiling: 1,705 images/s (range 1,677–1,757 over 140 cells).
+Model-only ceiling: 1,714 images/s (range 1,666–1,770 over 160 cells).
 
 ### Crop and flip only
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 1,733 (1,727–1,749) | 99% (99–100) | reference | 0% | 4,842 |
-| TorchVision CPU | 1,700 (1,686–1,714) | 98% (97–98) | 0.98× slower | 0% | 4,844 |
-| Pillow | 1,699 (1,676–1,727) | 98% (98–98) | 0.98× slower | 0% | 4,844 |
-| Pillow-AllSIMD | 1,697 (1,651–1,717) | 98% (98–99) | 0.98× slower | 0% | 4,844 |
-| DALI | 1,654 (1,645–1,656) | 97% (97–97) | 0.95× slower | 80% | 6,400 |
-| Kornia GPU | 1,423 (1,409–1,450) | 83% (82–85) | 0.82× slower | 39% | 4,848 |
-| Kornia CPU | 1,410 (1,377–1,422) | 82% (80–83) | 0.81× slower | 40% | 4,842 |
-| TorchVision GPU | 1,031 (1,028–1,049) | 60% (60–61) | 0.59× slower | 0% | 5,530 |
+| AlbumentationsX | 1,740 (1,724–1,745) | 99% (99–100) | reference | 0% | 4,842 |
+| Pillow | 1,719 (1,715–1,735) | 98% (98–98) | 0.99× tied | 0% | 4,842 |
+| TorchVision CPU | 1,717 (1,692–1,728) | 98% (97–98) | 0.99× slower | 0% | 4,844 |
+| DALI | 1,680 (1,669–1,703) | 97% (97–98) | 0.97× slower | 80% | 6,400 |
+| Pillow-AllSIMD | 1,674 (1,653–1,706) | 98% (98–98) | 0.96× slower | 0% | 4,842 |
+| Kornia CPU | 1,409 (1,338–1,429) | 82% (78–82) | 0.81× slower | 46% | 4,842 |
+| Kornia GPU | 1,406 (1,369–1,431) | 82% (80–84) | 0.81× slower | 37% | 4,848 |
+| TorchVision GPU | 1,039 (1,026–1,047) | 61% (60–61) | 0.60× slower | 0% | 5,530 |
 
 ### ColorJitter
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 1,709 (1,703–1,733) | 99% (99–100) | reference | 0% | 4,844 |
-| DALI | 1,566 (1,559–1,573) | 92% (92–93) | 0.92× slower | 81% | 6,974 |
-| TorchVision CPU | 984 (974–1,001) | 57% (57–58) | 0.58× slower | 47% | 4,842 |
-| Kornia CPU | 674 (666–676) | 40% (39–40) | 0.39× slower | 71% | 4,844 |
-| TorchVision GPU | 439 (431–445) | 26% (25–26) | 0.26× slower | 0% | 5,534 |
-| Kornia GPU | 286 (284–287) | 17% (17–17) | 0.17× slower | 0% | 4,930 |
+| AlbumentationsX | 1,724 (1,700–1,728) | 100% (100–100) | reference | 0% | 4,844 |
+| DALI | 1,571 (1,558–1,588) | 92% (91–92) | 0.91× slower | 81% | 6,910 |
+| Pillow-AllSIMD | 1,561 (1,545–1,564) | 92% (89–93) | 0.91× slower | 29% | 4,844 |
+| Pillow | 1,086 (1,077–1,100) | 62% (62–63) | 0.63× slower | 55% | 4,844 |
+| TorchVision CPU | 854 (841–860) | 49% (49–50) | 0.50× slower | 56% | 4,842 |
+| Kornia CPU | 668 (654–676) | 39% (38–39) | 0.39× slower | 75% | 4,844 |
+| TorchVision GPU | 438 (428–441) | 26% (25–26) | 0.25× slower | 0% | 5,534 |
+| Kornia GPU | 279 (278–284) | 16% (16–17) | 0.16× slower | 0% | 4,930 |
 
 ### ColorJitter+Erasing
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 1,701 (1,695–1,719) | 100% (100–101) | reference | 0% | 4,842 |
-| DALI | 1,553 (1,551–1,564) | 91% (91–92) | 0.91× slower | 80% | 6,848 |
-| TorchVision CPU | 960 (947–970) | 56% (56–57) | 0.56× slower | 50% | 4,844 |
-| Kornia CPU | 626 (617–634) | 37% (36–38) | 0.37× slower | 76% | 4,842 |
-| TorchVision GPU | 376 (372–380) | 22% (22–22) | 0.22× slower | 0% | 5,534 |
-| Kornia GPU | 283 (281–285) | 17% (17–17) | 0.17× slower | 0% | 4,930 |
+| AlbumentationsX | 1,706 (1,683–1,712) | 100% (100–100) | reference | 0% | 4,842 |
+| DALI | 1,568 (1,561–1,581) | 91% (91–92) | 0.92× slower | 81% | 6,848 |
+| Pillow-AllSIMD | 1,563 (1,528–1,574) | 92% (89–93) | 0.92× slower | 28% | 4,842 |
+| Pillow | 1,092 (1,080–1,096) | 63% (63–65) | 0.64× slower | 53% | 4,842 |
+| TorchVision CPU | 837 (831–847) | 48% (48–50) | 0.49× slower | 58% | 4,844 |
+| Kornia CPU | 611 (602–625) | 36% (36–37) | 0.36× slower | 78% | 4,842 |
+| TorchVision GPU | 378 (370–380) | 22% (22–23) | 0.22× slower | 0% | 5,534 |
+| Kornia GPU | 279 (275–282) | 16% (16–17) | 0.16× slower | 0% | 4,930 |
 
 ### RandAugment
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 1,705 (1,702–1,707) | 100% (100–100) | reference | 0% | 4,844 |
-| Pillow-AllSIMD | 1,691 (1,670–1,706) | 99% (98–100) | 0.99× tied | 0% | 4,842 |
-| DALI | 1,625 (1,613–1,630) | 95% (95–96) | 0.95× slower | 79% | 6,590 |
-| TorchVision CPU | 1,521 (1,465–1,534) | 90% (86–90) | 0.89× slower | 17% | 4,842 |
-| Pillow | 1,381 (1,368–1,392) | 80% (79–83) | 0.81× slower | 40% | 4,842 |
-| Kornia CPU | 784 (775–800) | 46% (45–47) | 0.46× slower | 65% | 4,844 |
-| TorchVision GPU | 576 (566–582) | 33% (33–34) | 0.34× slower | 0% | 5,540 |
-| Kornia GPU | 253 (249–255) | 15% (15–15) | 0.15× slower | 0% | 5,016 |
+| AlbumentationsX | 1,687 (1,682–1,691) | 100% (100–100) | reference | 0% | 4,844 |
+| Pillow-AllSIMD | 1,674 (1,665–1,695) | 99% (98–99) | 0.99× tied | 0% | 4,844 |
+| DALI | 1,633 (1,615–1,641) | 95% (95–96) | 0.97× slower | 78% | 6,526 |
+| TorchVision CPU | 1,468 (1,439–1,481) | 84% (84–88) | 0.87× slower | 20% | 4,842 |
+| Pillow | 1,383 (1,361–1,396) | 81% (80–82) | 0.82× slower | 39% | 4,844 |
+| Kornia CPU | 787 (768–796) | 46% (45–48) | 0.47× slower | 69% | 4,844 |
+| TorchVision GPU | 575 (562–576) | 34% (33–34) | 0.34× slower | 0% | 5,540 |
+| Kornia GPU | 248 (246–251) | 15% (14–15) | 0.15× slower | 0% | 5,016 |
 
 ## ResNet-50, batch 128
 
-Model-only ceiling: 530 images/s (range 524–542 over 140 cells).
+Model-only ceiling: 531 images/s (range 522–543 over 160 cells).
 
 ### Crop and flip only
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 535 (533–539) | 99% (99–99) | reference | 0% | 7,542 |
-| Pillow | 533 (532–534) | 99% (99–100) | 1.00× tied | 0% | 7,542 |
-| TorchVision CPU | 530 (526–533) | 99% (99–99) | 0.99× slower | 0% | 7,542 |
-| Pillow-AllSIMD | 526 (523–527) | 99% (99–99) | 0.98× slower | 0% | 7,542 |
-| DALI | 524 (521–529) | 99% (99–99) | 0.98× slower | 49% | 8,714 |
-| Kornia CPU | 524 (521–529) | 98% (98–99) | 0.98× slower | 0% | 7,542 |
-| Kornia GPU | 524 (520–526) | 98% (98–99) | 0.98× slower | 0% | 7,546 |
-| TorchVision GPU | 440 (438–442) | 83% (82–83) | 0.82× slower | 0% | 8,034 |
+| AlbumentationsX | 535 (533–538) | 99% (99–100) | reference | 0% | 7,542 |
+| Pillow | 533 (532–538) | 99% (99–99) | 1.00× tied | 0% | 7,542 |
+| TorchVision CPU | 532 (520–533) | 99% (98–99) | 1.00× slower | 0% | 7,542 |
+| Pillow-AllSIMD | 527 (521–528) | 99% (99–100) | 0.99× slower | 0% | 7,542 |
+| DALI | 525 (524–532) | 99% (99–99) | 0.98× slower | 53% | 8,714 |
+| Kornia GPU | 524 (524–533) | 98% (98–99) | 0.98× slower | 0% | 7,546 |
+| Kornia CPU | 523 (520–528) | 99% (98–99) | 0.98× slower | 0% | 7,542 |
+| TorchVision GPU | 443 (442–448) | 82% (82–83) | 0.83× slower | 0% | 8,034 |
 
 ### ColorJitter
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 530 (525–533) | 100% (99–100) | reference | 0% | 7,542 |
-| Kornia CPU | 526 (522–530) | 99% (99–99) | 0.99× tied | 0% | 7,542 |
-| TorchVision CPU | 524 (520–529) | 99% (99–99) | 0.99× tied | 0% | 7,542 |
-| DALI | 517 (514–521) | 98% (97–98) | 0.98× slower | 58% | 8,906 |
-| TorchVision GPU | 279 (276–280) | 53% (52–53) | 0.53× slower | 0% | 8,036 |
-| Kornia GPU | 206 (202–209) | 39% (38–40) | 0.39× slower | 0% | 7,570 |
+| Pillow | 531 (526–534) | 99% (99–100) | 1.00× tied | 0% | 7,542 |
+| AlbumentationsX | 530 (526–536) | 99% (99–100) | reference | 0% | 7,542 |
+| Pillow-AllSIMD | 528 (525–530) | 100% (100–100) | 1.00× tied | 0% | 7,542 |
+| TorchVision CPU | 526 (521–528) | 99% (99–100) | 0.99× slower | 0% | 7,542 |
+| Kornia CPU | 526 (521–526) | 99% (99–99) | 0.99× slower | 0% | 7,542 |
+| DALI | 517 (507–520) | 97% (97–98) | 0.98× slower | 57% | 8,970 |
+| TorchVision GPU | 278 (277–281) | 53% (52–53) | 0.52× slower | 0% | 8,036 |
+| Kornia GPU | 206 (205–207) | 39% (38–39) | 0.39× slower | 0% | 7,570 |
 
 ### ColorJitter+Erasing
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 529 (527–534) | 100% (100–100) | reference | 0% | 7,542 |
-| Kornia CPU | 526 (522–530) | 99% (99–99) | 0.99× tied | 0% | 7,542 |
-| TorchVision CPU | 526 (523–529) | 99% (99–100) | 0.99× tied | 0% | 7,542 |
-| DALI | 516 (514–519) | 97% (97–98) | 0.98× slower | 56% | 8,842 |
-| TorchVision GPU | 253 (251–254) | 48% (48–48) | 0.48× slower | 0% | 8,038 |
-| Kornia GPU | 204 (201–208) | 38% (38–40) | 0.38× slower | 0% | 7,570 |
+| AlbumentationsX | 529 (526–534) | 100% (100–100) | reference | 0% | 7,542 |
+| Pillow | 529 (526–531) | 100% (99–100) | 1.00× tied | 0% | 7,542 |
+| Pillow-AllSIMD | 528 (525–530) | 100% (100–100) | 1.00× tied | 0% | 7,542 |
+| Kornia CPU | 524 (522–526) | 99% (99–99) | 0.99× slower | 0% | 7,542 |
+| TorchVision CPU | 523 (520–526) | 99% (99–100) | 0.99× slower | 0% | 7,542 |
+| DALI | 516 (510–518) | 97% (97–98) | 0.97× slower | 54% | 8,778 |
+| TorchVision GPU | 253 (252–255) | 48% (47–48) | 0.48× slower | 0% | 8,038 |
+| Kornia GPU | 205 (204–206) | 38% (38–39) | 0.39× slower | 0% | 7,570 |
 
 ### RandAugment
 
 | Path | Images/s | Of ceiling | vs AX | Loader wait | Peak VRAM (MiB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| AlbumentationsX | 528 (525–534) | 100% (100–100) | reference | 0% | 7,542 |
-| Pillow-AllSIMD | 528 (525–528) | 100% (100–100) | 1.00× tied | 0% | 7,542 |
-| Pillow | 526 (525–530) | 99% (99–99) | 1.00× tied | 0% | 7,542 |
-| Kornia CPU | 525 (522–529) | 99% (99–99) | 0.99× tied | 0% | 7,542 |
-| TorchVision CPU | 525 (521–529) | 99% (99–99) | 0.99× tied | 0% | 7,542 |
-| DALI | 522 (520–526) | 98% (98–99) | 0.99× slower | 53% | 8,778 |
-| TorchVision GPU | 329 (327–332) | 62% (62–63) | 0.62× slower | 0% | 8,040 |
-| Kornia GPU | 189 (186–193) | 36% (35–37) | 0.36× slower | 0% | 7,616 |
+| AlbumentationsX | 529 (525–533) | 100% (100–100) | reference | 0% | 7,542 |
+| Pillow | 527 (526–530) | 99% (99–100) | 1.00× tied | 0% | 7,542 |
+| Pillow-AllSIMD | 527 (525–529) | 100% (100–100) | 1.00× tied | 0% | 7,542 |
+| Kornia CPU | 523 (521–526) | 99% (99–99) | 0.99× slower | 0% | 7,542 |
+| TorchVision CPU | 523 (521–525) | 99% (99–99) | 0.99× slower | 0% | 7,542 |
+| DALI | 522 (515–524) | 99% (98–99) | 0.99× slower | 54% | 8,778 |
+| TorchVision GPU | 327 (325–330) | 62% (62–63) | 0.62× slower | 0% | 8,040 |
+| Kornia GPU | 190 (188–192) | 36% (35–36) | 0.36× slower | 0% | 7,616 |
 
 Loader wait is the share of the window the training loop spent pulling the next batch. GPU work that a path
 runs after the batch arrives (Kornia GPU, TorchVision GPU) belongs to the step, and DALI's wait includes

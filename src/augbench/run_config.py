@@ -9,6 +9,8 @@ import numpy as np
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from augbench.run_records import ModelName
+
 _RGB_CHANNELS = 3
 
 
@@ -63,7 +65,7 @@ class ExecutionConfig(_ConfigModel):
 class TrainingConfig(_ConfigModel):
     """One ImageNet-style training step on each delivered batch."""
 
-    model: Literal["resnet18", "resnet50"]
+    model: ModelName
     compile: bool = True
     amp_dtype: Literal["bfloat16"] = "bfloat16"
     learning_rate: float = Field(gt=0)
@@ -119,8 +121,8 @@ class GcpRunConfig(_ConfigModel):
     project: str = Field(min_length=1)
     gcs_base_uri: str = Field(pattern=r"^gs://")
     zones: Literal["all"]
-    machine_type: Literal["g2-standard-16"]
-    accelerator: Literal["nvidia-l4"]
+    machine_type: Literal["g2-standard-16", "g2-standard-12", "a2-highgpu-1g"]
+    accelerator: Literal["nvidia-l4", "nvidia-tesla-a100"]
     image: str = Field(min_length=1)
     service_account: str = Field(min_length=1)
     python_version: str = Field(pattern=r"^\d+\.\d+\.\d+$")

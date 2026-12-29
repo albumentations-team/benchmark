@@ -13,5 +13,10 @@ def build_model(name: str, device: str) -> torch.nn.Module:
     import torch
     from torchvision import models
 
-    constructors = {"resnet18": models.resnet18, "resnet50": models.resnet50}
+    constructors = {
+        "resnet18": models.resnet18,
+        "resnet34": models.resnet34,
+        "resnet50": models.resnet50,
+        "resnet101": models.resnet101,
+    }
     return constructors[name](weights=None).to(device).to(memory_format=torch.channels_last)

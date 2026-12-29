@@ -26,4 +26,4 @@ def test_frozen_run_resolves_config_locks_and_matrix() -> None:
         "boot_disk_size_gib": "350",
         "python_version": "3.14.10",
     }
-    assert len(frozen.cells) == 2105
+    assert len(frozen.cells) == 2135

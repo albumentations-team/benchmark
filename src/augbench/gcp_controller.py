@@ -17,9 +17,9 @@ from augbench.cloud.gcp.instance_monitor import InstanceCommandRunner, delete_in
 from augbench.cloud.gcp.provisioning import (
     GcpProvisioningAttempt,
     GcpVmSpec,
+    discover_accelerator_zones,
     list_labeled_instances,
     provision_first_available,
-    resolve_candidate_zones,
 )
 from augbench.job_claims import release_stale_claims
 from augbench.remote_results import completed_cell_ids, pending_cells
@@ -139,12 +139,16 @@ def start_or_resume(
     names = _free_instance_names(
         prefix=f"augbench-{family.replace('_', '-')}-{label_value}", taken={i.name for i in active}, how_many=wanted
     )
-    zones = resolve_candidate_zones(
-        configured_zones=cloud.zones,
-        project=cloud.project,
-        machine_type=cloud.machine_type,
-        executable=executable,
-        runner=command_runner,
+    zones = (
+        discover_accelerator_zones(
+            project=cloud.project,
+            accelerator=cloud.accelerator,
+            machine_type=cloud.machine_type,
+            executable=executable,
+            runner=command_runner,
+        )
+        if cloud.zones == "all"
+        else cloud.zones
     )
 
     launched, errors = _provision_fleet(
