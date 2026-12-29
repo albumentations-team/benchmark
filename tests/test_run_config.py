@@ -89,3 +89,14 @@ def test_l4_12vcpu_config_matches_a100_workload_on_the_l4_card() -> None:
 
     assert (cloud.machine_type, cloud.accelerator) == ("g2-standard-12", "nvidia-l4")
     assert l4.model_dump(exclude={"cloud"}) == a100.model_dump(exclude={"cloud"})
+
+
+def test_a100_pillow_allsimd_config_matches_the_a100_workload() -> None:
+    a100 = load_family_config(ROOT / "configs" / "families" / "train-resnet18-a100.yaml")
+    pillow = load_family_config(ROOT / "configs" / "families" / "train-resnet18-a100-pillow-allsimd.yaml")
+    cells = build_matrix(run_id="0" * 64, config=pillow, recipes=load_recipe_catalog(ROOT / pillow.recipes))
+
+    paths = {"implementations", "measurements"}
+    assert pillow.model_dump(exclude=paths) == a100.model_dump(exclude=paths)
+    assert {cell.implementation for cell in cells} == {"pillow_allsimd_cpu"}
+    assert len(cells) == 2 * len(pillow.execution.seeds)

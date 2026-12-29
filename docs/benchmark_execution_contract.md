@@ -253,6 +253,9 @@ AlbumentationsX, TorchVision CPU and DALI on `ColorJitter+Erasing` and `RandAugm
 cells. The VM has 12 vCPUs against 16 on the L4 run and still uses 15 workers, so GPU and core count differ from the
 L4 runs together. Read it as a second operating point, not as an isolated GPU effect.
 
+`configs/families/train-resnet18-a100-pillow-allsimd.yaml` adds Pillow-AllSIMD to that operating point as a separate run with the same
+workload, recipes, seeds and package lock: 10 cells.
+
 To separate the two, `configs/families/train-resnet18-l4-12vcpu.yaml` repeats the A100 ResNet-18 workload (same paths, recipes,
 batch 256 and 15 workers) on one `g2-standard-12` VM with one L4: the A100 core count on the L4 card.
 
