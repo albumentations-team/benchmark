@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "run_id": "7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363",
+  "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
   "family_config": {
     "cloud": "configs/cloud/gcp-l4.yaml",
     "coverage_catalog": "catalog/operations.yaml",
@@ -53,13 +53,13 @@
     "schema_version": 1
   },
   "inputs": {
-    "git_commit": "8bc9a2fab28cde08528925436e116875e408211a",
-    "code_archive_sha256": "0c9326f1dbae5a9701db4269d888db85a0e41ed7315e4622873ebe97761e27f6",
+    "git_commit": "d9a560bbcc0431645b047b751de850814e1ea964",
+    "code_archive_sha256": "2b47aa12ef2a280bb4123481f35e7cd4759d86729d9ff0c0a48eb55dbd7b722e",
     "dataset_archive_sha256": "1a97eafff044ac04b5f222fa83a6a20d5f9946f053fee86fa4f1ce030c64c8a2",
-    "recipe_catalog_sha256": "2cbf6e7e1a030284dd5099bd2c15d408d2c067af8d84e1396d24226d4c896bf5",
+    "recipe_catalog_sha256": "ca5bf2ab51867fe646d63b01f969cbabd6013166abb795259872b4f4bc0e12be",
     "environment_lock_sha256": {
       "pillow_allsimd": "474ed3dc8f5d14ce6f7e000acaf7425f68295ce8b26ae079e0ef4429c5a9207c",
-      "rgb": "bdda80149976956e3a6e5b94b8c6fe29e1e786d56a74a88a5779c81c05ba570d"
+      "rgb": "eec8a92f2d2dbcc56c0054f8c0f23bca3f9438316cee2f94a0e875d7bd391fc0"
     }
   },
   "hardware": {

@@ -54,7 +54,7 @@ fall outside the production benchmark.
 | --- | --- |
 | Data | All 49,999 non-CMYK `val/*.JPEG` files in lexicographic order from the SHA-256-verified ImageNet validation archive |
 | Recipes | 72 RGB recipes, each supported by at least two libraries |
-| Matrix | 421 supported implementation–recipe pairs × 5 seeds = 2,105 cells |
+| Matrix | 427 supported implementation–recipe pairs × 5 seeds = 2,135 cells |
 | Seeds | 137, 138, 139, 140, 141 |
 | Batch size | 256 images |
 | Warm-up | 30 full batches outside the timer |
@@ -105,7 +105,7 @@ Each completed run retains the implementation in its frozen code archive.
 | AlbumentationsX CPU | SimpleJPEG, `uint8` recipe, `ToTensorV2`, pinned H2D transfer in `uint8` | `albumentations.batch.InputNormalizer` with FP32 arithmetic and FP16 output |
 | Pillow CPU | Pillow decode, `uint8` recipe, pinned H2D transfer in `uint8` | Convert to `float16` and normalize |
 | Pillow-AllSIMD CPU (fast) | Same code with the Pillow-AllSIMD wheel in a separate process | Convert to `float16` and normalize |
-| TorchVision CPU | `torchvision.io.decode_image` (deprecated in 0.29; TorchCodec CPU not measured), `uint8` recipe, pinned H2D transfer in `uint8` | Convert the batch to `float16` and apply `torchvision.transforms.v2.Normalize` |
+| TorchVision CPU | TorchCodec `decode_jpeg` on the CPU, `uint8` recipe, pinned H2D transfer in `uint8` | Convert the batch to `float16` and apply `torchvision.transforms.v2.Normalize` |
 | Kornia CPU | `kornia.io.load_image` with `kornia-rs`, CPU recipe in `float32`, cast the host batch to `float16`, pinned H2D transfer | Apply `kornia.enhance.Normalize` to the `float16` batch |
 | TorchVision GPU | DataLoader workers read the prepared JPEG bytes | TorchCodec decodes the batch with nvJPEG, TorchVision applies transforms per image, then normalizes the FP16 batch |
 | Kornia GPU | DataLoader workers decode with `kornia.io.load_image` and `kornia-rs` and apply the shape-forming stages in FP32. The assembled FP16 batch uses pinned H2D transfer. | Apply remaining transforms and `kornia.enhance.Normalize` to the FP16 batch |
@@ -125,8 +125,7 @@ strength of the pixel change. Record any material difference the public paramete
 Compare the same operation with fixed parameters or matching sampling ranges and the same output
 shape. A preprocessing adapter may compose native operations such as Pillow channel splitting
 and merging or a byte lookup table. Mosaic, reference-image
-histogram matching, and box-aware crops require a different input protocol. ModeFilter is outside
-the recipe selection. DALI's grid mask drops square patches, while AX GridMask drops stripes.
+histogram matching, and box-aware crops require a different input protocol. DALI's grid mask drops square patches, while AX GridMask drops stripes.
 
 Each stochastic stage samples independently for every image during recipe execution. A
 batched implementation may draw all its parameters in one call. When a native kernel takes
@@ -192,7 +191,13 @@ Reading and decoding the source JPEG still count toward the measured throughput.
 [DALI operator](https://docs.nvidia.com/deeplearning/dali/user-guide/docs/operations/nvidia.dali.fn.jpeg_compression_distortion.html) ·
 [DALI 2.5.0 GPU kernel](https://github.com/NVIDIA/DALI/blob/v2.5.0/dali/kernels/imgproc/jpeg/jpeg_distortion_gpu_impl.cuh)
 
-ColorJitter recipes sample factors and operation order per image. DALI uses
+ColorJitter and ColorJiggle sample factors and operation order per image. Both Pillow builds use
+ImageEnhance for brightness, contrast and saturation, and shift the hue channel in HSV with a wrapping
+byte lookup table. Pillow Erasing uses the AX area and aspect ratio sampler and fills the rectangle
+with Image.paste. These additions require new runs. The published RGB and training tables retain
+their original support matrices.
+
+DALI uses
 its native hue adjustment, an RGB-space approximation to HSV hue rotation.
 
 R46 (Shear) samples an X shear angle uniformly from −10° to +10° per image. TorchVision and
@@ -207,6 +212,12 @@ R52 (Transpose), R61 (LetterBox), and R70 (Emboss) use AX, Pillow, Pillow-AllSIM
 and DALI. Kornia uses native `PadTo` for R62 (PadIfNeeded), which pads the right and bottom
 edges. R06 (Pad) and R60 (CropAndPad) require independent control of each border and
 omit Kornia.
+
+## DALI crop control
+
+`configs/families/rgb-dali-crop-control.yaml` measures `RandomCrop224` in DALI twice under the RGB settings: decoding only the
+crop window, as in the main run, and decoding the full image before the same crop. Preflight compares the first batch of both
+paths and stops the job if the normalized outputs differ by more than 0.02 on average. 2 recipes × 5 seeds = 10 cells.
 
 ## Grayscale Colorize workload
 
@@ -239,8 +250,22 @@ contract. Each ready batch feeds one training step, and the cell reports the rat
 | Models | ResNet-18 (batch 256) and ResNet-50 (batch 128), `torchvision.models`, untrained |
 | Step | `torch.compile`, bfloat16 autocast without `GradScaler`, `channels_last`, fused SGD, cross-entropy on fixed random labels |
 | Window | 10 warm-up and 150 measured batches; 15 workers, prefetch 2, persistent workers, pinned memory |
-| Recipes | `RandomResizedCrop+HorizontalFlip`; `+ColorJitter`; `+ColorJitter+Erasing`; `RandomResizedCrop+HorizontalFlip+RandAugment`. Stage definitions come from the RGB catalog. Pillow paths lack ColorJitter and Erasing |
-| Cells | 5 seeds × (8 + 6 + 6 + 8) pairs = 140 per run |
+| Recipes | `RandomResizedCrop+HorizontalFlip`; `+ColorJitter`; `+ColorJitter+Erasing`; `RandomResizedCrop+HorizontalFlip+RandAugment`. Stage definitions come from the RGB catalog. |
+| Cells | 5 seeds × 8 paths × 4 recipes = 160 per run |
+
+A separate ResNet-18 run on one `a2-highgpu-1g` VM with one A100 (`configs/families/train-resnet18-a100.yaml`) measures
+AlbumentationsX, TorchVision CPU and DALI on `ColorJitter+Erasing` and `RandAugment`: 5 seeds × 3 paths × 2 recipes = 30
+cells. The VM has 12 vCPUs against 16 on the L4 run and uses the same 15 workers.
+
+`configs/families/train-resnet18-a100-pillow-allsimd.yaml` adds Pillow-AllSIMD to that operating point as a separate run with the same
+workload, recipes, seeds and package lock: 10 cells.
+
+To separate the effect of the GPU from the effect of the cores, `configs/families/train-resnet18-l4-12vcpu.yaml` repeats the A100 ResNet-18 workload (same paths, recipes,
+batch 256 and 15 workers) on one `g2-standard-12` VM with one L4: the A100 core count on the L4 card.
+
+Three further A100 runs repeat it for ResNet-34, ResNet-50 and ResNet-101 with the same paths and recipes
+(`configs/families/train-resnet{34,50,101}-a100.yaml`): 30 cells each. All four A100 runs use batch 256, so the models
+differ only in depth. ResNet-50 uses batch 128 on the L4.
 
 The step runs on the delivered batch with no extra copy: the loader's normalized `float16` BCHW batch
 goes into autocast. The labels are random and fixed per seed because the cell measures speed. It makes no

@@ -1,0 +1,92 @@
+\begin{tikzpicture}
+\begin{axis}[name=p0x0, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, title={ResNet-18}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(15.5,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:15.5,0) {15.5};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(6.871,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:6.871,1) {6.9};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(42.67,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:42.67,2) {42.7};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:3.868,-0.6) -- (axis cs:3.868,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:8.738,2.65) {limit 3.9};
+\end{axis}
+\begin{axis}[name=p0x1, at={(p0x0.east)}, anchor=west, xshift=0.35cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, yticklabels={}, title={ResNet-34}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(15.68,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:15.68,0) {15.7};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(7.661,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:7.661,1) {7.7};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(42,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:42,2) {42.0};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:5.971,-0.6) -- (axis cs:5.971,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:8.738,2.65) {limit 6.0};
+\end{axis}
+\begin{axis}[name=p0x2, at={(p0x1.east)}, anchor=west, xshift=0.35cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, yticklabels={}, title={ResNet-50}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(15.99,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:15.99,0) {16.0};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(11.25,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:11.25,1) {11.2};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(41.95,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:41.95,2) {41.9};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:10.81,-0.6) -- (axis cs:10.81,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:10.81,2.65) {limit 10.8};
+\end{axis}
+\begin{axis}[name=p0x3, at={(p0x2.east)}, anchor=west, xshift=0.35cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, yticklabels={}, title={ResNet-101}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(16.77,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:16.77,0) {16.8};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(16.84,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:16.84,1) {16.8};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(42.19,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:42.19,2) {42.2};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:16.53,-0.6) -- (axis cs:16.53,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:16.53,2.65) {limit 16.5};
+\end{axis}
+\node[anchor=south west,font=\small\itshape,inner xsep=0pt,yshift=1.0cm] at (p0x0.north west) {Crop, flip, ColorJitter, and Erasing};
+\begin{axis}[name=p1x0, at={(p0x0.south)}, anchor=north, yshift=-2.3cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, title={ResNet-18}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(13.36,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:13.36,0) {13.4};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(6.91,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:6.91,1) {6.9};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(24.24,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:24.24,2) {24.2};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:3.868,-0.6) -- (axis cs:3.868,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:8.738,2.65) {limit 3.9};
+\end{axis}
+\begin{axis}[name=p1x1, at={(p1x0.east)}, anchor=west, xshift=0.35cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, yticklabels={}, title={ResNet-34}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(13.59,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:13.59,0) {13.6};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(7.751,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:7.751,1) {7.8};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(23.72,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:23.72,2) {23.7};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:5.971,-0.6) -- (axis cs:5.971,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:8.738,2.65) {limit 6.0};
+\end{axis}
+\begin{axis}[name=p1x2, at={(p1x1.east)}, anchor=west, xshift=0.35cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, yticklabels={}, title={ResNet-50}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(14.09,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:14.09,0) {14.1};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(11.08,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:11.08,1) {11.1};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(24.11,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:24.11,2) {24.1};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:10.81,-0.6) -- (axis cs:10.81,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:10.81,2.65) {limit 10.8};
+\end{axis}
+\begin{axis}[name=p1x3, at={(p1x2.east)}, anchor=west, xshift=0.35cm, scale only axis, width=3.05cm, height=1.86cm, xmin=0, xmax=54.61, xtick distance=20,
+  ytick={0,...,2}, yticklabels={AlbumentationsX,DALI,TorchVision CPU}, ymin=-0.7, ymax=2.7, yticklabels={}, title={ResNet-101}, axis lines*=left, y axis line style={draw=none}, ytick style={draw=none}, xmajorgrids, major grid style={black!10}, tick label style={font=\small}, label style={font=\small}, clip=false, title style={font=\small\bfseries, yshift=8pt}]
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathAlbumentationsX] coordinates {(16.76,0)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:16.76,0) {16.8};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathDALI] coordinates {(16.7,1)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:16.7,1) {16.7};
+\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill=pathTorchVisionCPU] coordinates {(24.35,2)};
+\node[anchor=west,font=\footnotesize\bfseries,inner xsep=2pt] at (axis cs:24.35,2) {24.3};
+\draw[densely dashed, black!75, line width=0.8pt] (axis cs:16.53,-0.6) -- (axis cs:16.53,2.65);
+\node[anchor=south,font=\scriptsize,text=black!75,inner ysep=1pt] at (axis cs:16.53,2.65) {limit 16.5};
+\end{axis}
+\node[anchor=south west,font=\small\itshape,inner xsep=0pt,yshift=1.0cm] at (p1x0.north west) {Crop, flip, and RandAugment};
+\end{tikzpicture}

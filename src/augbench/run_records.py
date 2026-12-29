@@ -8,6 +8,8 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+ModelName = Literal["resnet18", "resnet34", "resnet50", "resnet101"]
+
 Sha256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
 
@@ -105,7 +107,7 @@ class OutputObservation(_Record):
 class TrainingObservation(_Record):
     """What one training cell adds to the shared throughput and memory fields."""
 
-    model: Literal["resnet18", "resnet50"]
+    model: ModelName
     ceiling_images_per_second: float = Field(gt=0)
     loader_wait_seconds: float = Field(ge=0)
     steady_peak_mib: float = Field(ge=0)

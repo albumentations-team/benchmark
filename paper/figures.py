@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from math import ceil
 from statistics import median
 from typing import TYPE_CHECKING
@@ -65,7 +66,7 @@ def rgb_overview(data: _PaperData) -> str:
     labels = [LABELS[path] for path in order]
     dots = "\n".join(
         _scatter(
-            f"mark=*, mark size=1.3pt, draw=none, fill={_color(path)}, fill opacity=0.45",
+            f"mark=*, mark size=1.3pt, draw opacity=0, fill={_color(path)}, fill opacity=0.45",
             [(speed, row) for row, speed in recipes if order[row] == path],
         )
         for path in order
@@ -245,8 +246,58 @@ def training_shares(panels: Sequence[tuple[str, Sequence[Row]]], recipe_names: S
         axes.append(
             f"\\begin{{axis}}[name=panel{panel}, width=7.2cm, height=7cm, xmin=0, xmax=105, xtick={{0,25,50,75,100}},\n"
             f"  {_rows(labels)}, title={{{title}}},\n"
-            f"  xlabel={{Share of the model-only ceiling (\\%)}}{position}{legend_style}, {_STYLE}, {_PANEL}]\n"
+            f"  xlabel={{Share of the model limit (\\%)}}{position}{legend_style}, {_STYLE}, {_PANEL}]\n"
             + "\n".join(plots)
             + "\n\\end{axis}"
         )
+    return "\\begin{tikzpicture}\n" + "\n".join(axes) + "\n\\end{tikzpicture}\n"
+
+
+@dataclass(frozen=True)
+class HourPanel:
+    title: str
+    limit: float
+    hours: dict[str, float]
+
+
+def training_hours(rows: Sequence[tuple[str, Sequence[HourPanel]]], panel_width: float) -> str:
+    """Hours for the same number of images, one bar per path; the dashed line is the model fed from GPU memory."""
+    longest = max(value for _, panels in rows for panel in panels for value in panel.hours.values())
+    xmax = 1.28 * longest
+    axes = []
+    for index, (row_title, panels) in enumerate(rows):
+        for column, panel in enumerate(panels):
+            if min(panel.hours.values()) < panel.limit:
+                raise ValueError(f"{panel.title}: a path is faster than the model without input")
+            paths = list(reversed(panel.hours))
+            bars = "\n".join(
+                f"\\addplot[xbar, bar shift=0pt, bar width=8pt, draw=none, fill={_color(path)}] "
+                f"coordinates {{({panel.hours[path]:.4g},{y})}};\n"
+                f"\\node[anchor=west,font=\\footnotesize\\bfseries,inner xsep=2pt] "
+                f"at (axis cs:{panel.hours[path]:.4g},{y}) {{{panel.hours[path]:.1f}}};"
+                for y, path in enumerate(paths)
+            )
+            if column:
+                position = f"at={{(p{index}x{column - 1}.east)}}, anchor=west, xshift=0.35cm, "
+            elif index:
+                position = f"at={{(p{index - 1}x0.south)}}, anchor=north, yshift=-2.3cm, "
+            else:
+                position = ""
+            hidden = ", yticklabels={}" if column else ""
+            top = len(paths) - 0.35
+            axes.append(
+                f"\\begin{{axis}}[name=p{index}x{column}, {position}scale only axis, width={panel_width}cm, "
+                f"height={0.62 * len(paths):.2f}cm, xmin=0, xmax={xmax:.4g}, xtick distance=20,\n"
+                f"  {_rows([LABELS[path] for path in paths])}{hidden}, title={{{panel.title}}}, "
+                f"{_STYLE}, title style={{font=\\small\\bfseries, yshift=8pt}}]\n{bars}\n"
+                f"\\draw[densely dashed, black!75, line width=0.8pt] (axis cs:{panel.limit:.4g},-0.6) -- "
+                f"(axis cs:{panel.limit:.4g},{top});\n"
+                f"\\node[anchor=south,font=\\scriptsize,text=black!75,inner ysep=1pt] "
+                f"at (axis cs:{max(panel.limit, 0.16 * xmax):.4g},{top}) {{limit {panel.limit:.1f}}};\n\\end{{axis}}"
+            )
+        if row_title:
+            axes.append(
+                f"\\node[anchor=south west,font=\\small\\itshape,inner xsep=0pt,yshift=1.0cm] "
+                f"at (p{index}x0.north west) {{{row_title}}};"
+            )
     return "\\begin{tikzpicture}\n" + "\n".join(axes) + "\n\\end{tikzpicture}\n"

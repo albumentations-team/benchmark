@@ -19,9 +19,9 @@ from augbench.run_config import FamilyRunConfig
 from paper.figures import LABELS
 from paper.generate_results import (
     AX,
-    AX_RUN_ID,
     PILLOW_ALLSIMD,
     RUN_ID,
+    TORCHVISION_CPU_RUN_ID,
     _dali_decode_metrics,
     _mean_ratios,
     _shared_recipes,
@@ -32,7 +32,8 @@ from paper.generate_results import (
     ratio_to_ax,
     write_figures,
 )
-from paper.generate_training import recipe_label
+from paper.generate_scaling import HEAVY, markdown_table
+from paper.generate_training import model_name, recipe_label
 from paper.intervals import median_interval
 
 if TYPE_CHECKING:
@@ -55,12 +56,19 @@ def main() -> None:
         default=root / "docs/generated/training-results.json",
         help="export written by paper.generate_training, which also writes the training figure source",
     )
+    parser.add_argument(
+        "--scaling-results",
+        type=Path,
+        default=root / "docs/generated/scaling-results.json",
+        help="export written by paper.generate_scaling, which also writes the hour figures",
+    )
     args = parser.parse_args()
     data, run = load_report(args, root)
     training = json.loads(args.training_results.read_text())
+    scaling = json.loads(args.scaling_results.read_text())
     captions = figure_captions(data)
     readme = root / "README.md"
-    updated = replace_results(readme.read_text(), readme_results(data, run, training))
+    updated = replace_results(readme.read_text(), readme_results(data, run, training, scaling))
     with tempfile.TemporaryDirectory(prefix="augbench-readme-") as directory:
         staging = Path(directory)
         render_figures(staging, root / "paper", data)
@@ -224,7 +232,8 @@ def export_results(
         "schema_version": 2,
         "run": run.model_dump(mode="json"),
         "supplemental_runs": [source.model_dump(mode="json") for source in supplemental_runs],
-        "is_published_run": run.run_id == RUN_ID and [source.run_id for source in supplemental_runs] == [AX_RUN_ID],
+        "is_published_run": run.run_id == RUN_ID
+        and [source.run_id for source in supplemental_runs] == [TORCHVISION_CPU_RUN_ID],
         "measurement_count": sum(map(len, data.groups.values())),
         "gpu_memory_poll_ms": _single(
             {record.gpu_memory.poll_interval_ms for records in data.groups.values() for record in records}
@@ -283,7 +292,7 @@ def _versions(data: _PaperData) -> dict[str, str]:
     }
 
 
-def readme_results(data: _PaperData, run: RunRecord, training: Mapping[str, object]) -> str:
+def readme_results(data: _PaperData, run: RunRecord, training: Mapping[str, object], scaling: Mapping[str, Any]) -> str:
     config = FamilyRunConfig.model_validate(run.family_config)
     captions = figure_captions(data)
     versions = _versions(data)
@@ -294,6 +303,7 @@ def readme_results(data: _PaperData, run: RunRecord, training: Mapping[str, obje
         "## Results",
         "",
         *_key_results(data, common, memory, training),
+        _scaling_result(scaling),
         "",
         (
             f"{sum(map(len, data.groups.values())):,} input-pipeline measurements cover {len(data.groups)} "
@@ -351,7 +361,14 @@ def readme_results(data: _PaperData, run: RunRecord, training: Mapping[str, obje
             f"| {LABELS[path]} | {len(shared)} | {verdicts.count('faster')} | {verdicts.count('indistinguishable')} | "
             f"{verdicts.count('slower')} | {ratio:.2f} |"
         )
-    lines += ["", *_training_lines(training), "", *_workload_lines(data, run, config, training)]
+    lines += [
+        "",
+        *_training_lines(training),
+        "",
+        *_scaling_lines(scaling),
+        "",
+        *_workload_lines(data, run, config, training),
+    ]
     return "\n".join(lines)
 
 
@@ -397,7 +414,7 @@ def _key_results(
             else f"No path keeps the step at {100 * _FED:.0f}% or more of that rate on every recipe."
         )
         lines.append(
-            f"- **{_MODEL_NAMES[item['model']]} training step ({ceiling:,.0f} images/s without input).** "
+            f"- **{model_name(item['model'])} training step ({ceiling:,.0f} images/s without input).** "
             + kept
             + (
                 f" On their heaviest recipe the {'others' if fed else 'paths'} reach "
@@ -436,7 +453,7 @@ def _training_lines(training: Mapping[str, Any]) -> list[str]:
         lines += [
             "",
             (
-                f"**{_MODEL_NAMES[model]}, batch {run['batch_size']}.** Ceiling {ceiling:,.0f} images/s. "
+                f"**{model_name(model)}, batch {run['batch_size']}.** Ceiling {ceiling:,.0f} images/s. "
                 "Each cell is the share of the ceiling, with images/s in parentheses."
             ),
             "",
@@ -465,9 +482,44 @@ def _training_lines(training: Mapping[str, Any]) -> list[str]:
     return lines
 
 
-_MODEL_NAMES = {"resnet18": "ResNet-18", "resnet50": "ResNet-50"}
 _TIMES = "\N{MULTIPLICATION SIGN}"
 _FED = 0.95
+
+
+def _scaling_result(scaling: Mapping[str, Any]) -> str:
+    speeds = {
+        (row["model"], row["implementation"]): row["images_per_second_median"]
+        for row in scaling["results"]
+        if row["machine_type"] == "a2-highgpu-1g" and row["recipe_id"] == HEAVY
+    }
+    ratios = [
+        f"{speeds[model, 'dali_gpu'] / speeds[model, AX]:.1f}{_TIMES} on {model_name(model)}"
+        for model in dict.fromkeys(model for model, _ in speeds)
+    ]
+    return (
+        "- **A100 with 12 vCPUs.** With ColorJitter and Erasing, DALI's training speed against AlbumentationsX is "
+        f"{_series(ratios)}."
+    )
+
+
+def _scaling_lines(scaling: Mapping[str, Any]) -> list[str]:
+    lines = [
+        "### Faster GPU, fewer CPU cores",
+        "",
+        (
+            "The fastest path depends on the model, the GPU, and the number of CPU cores. The figures and tables give "
+            "the training steps for 100 million images. The dashed line is the same model on a batch that is always "
+            "ready. [All results](docs/generated/scaling-summary.md)"
+        ),
+        "",
+        _image("hours-l4", "Hours for 100 million images on the L4 with ColorJitter and Erasing"),
+        "",
+        _image("hours-a100", "Hours for 100 million images on the A100, four ResNet depths and two recipes"),
+    ]
+    for table in scaling["tables"].values():
+        lines += ["", f"**{table['title']}.**", "", *markdown_table(table["header"], table["rows"])]
+    lines += ["", "Prices are Google Cloud on-demand rates for the whole VM in us-central1 on 29 December 2026."]
+    return lines
 
 
 def _training_window(training: Mapping[str, Any]) -> str:
@@ -498,7 +550,7 @@ def _workload_lines(
         (
             f"NVML samples the process's GPU memory every {poll_ms} ms from before pipeline construction to the end "
             "of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: "
-            + ", ".join(f"`{item['run_id'][:12]}` ({_MODEL_NAMES[item['model']]})" for item in training["runs"])
+            + ", ".join(f"`{item['run_id'][:12]}` ({model_name(item['model'])})" for item in training["runs"])
             + f". Input-pipeline run: `{run.run_id[:12]}`{_replacement_note(data.supplemental_runs)}"
         ),
     ]
@@ -529,6 +581,8 @@ def figure_captions(data: _PaperData) -> dict[str, str]:
             "the exact 95% interval over seeds excludes equal throughput."
         ),
         "training": "Training-step throughput as a share of the model-only ceiling, with the seed interval.",
+        "hours-l4": "Hours for 100 million training images on the L4.",
+        "hours-a100": "Hours for 100 million training images on the A100.",
     }
     for family, paths in data.comparisons:
         count = len(_shared_recipes(data, [AX, *paths]))
@@ -537,16 +591,19 @@ def figure_captions(data: _PaperData) -> dict[str, str]:
 
 
 def render_figures(output: Path, paper_root: Path, data: _PaperData) -> None:
-    """Render the paper's figure sources to PNG; the training figure comes from paper.generate_training."""
+    """Render the paper's figure sources to PNG; the training and hour figures are already generated."""
     generated = output / "generated"
     generated.mkdir()
     write_figures(generated, data)
-    shutil.copyfile(paper_root / "generated/fig-training.tex", generated / "fig-training.tex")
+    for name in ("training", "hours-l4", "hours-a100"):
+        shutil.copyfile(paper_root / f"generated/fig-{name}.tex", generated / f"fig-{name}.tex")
     commands = {
         "batch-wait": r"\input{batch-wait.tex}",
         "common-summary": r"\input{generated/fig-rgb-overview.tex}",
         "ax-pairs": r"\input{generated/fig-ax-pairs.tex}",
         "training": r"\input{generated/fig-training.tex}",
+        "hours-l4": r"\input{generated/fig-hours-l4.tex}",
+        "hours-a100": r"\input{generated/fig-hours-a100.tex}",
         **{
             f"pairwise-{family.lower()}": rf"\input{{generated/fig-pairwise-{family.lower()}.tex}}"
             for family, _ in data.comparisons

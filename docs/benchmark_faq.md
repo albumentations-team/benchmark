@@ -44,12 +44,12 @@ When we test multiple valid options for a path, we keep the one that delivers th
 | --- | --- |
 | AlbumentationsX CPU | SimpleJPEG in the benchmark loader. It supplies RGB `uint8` NumPy arrays to AX. |
 | Pillow and Pillow-AllSIMD | Each wheel's own JPEG decoder through the Pillow image API. |
-| TorchVision CPU | `torchvision.io.decode_image` on the CPU. TorchVision 0.29 marks this function deprecated in favor of TorchCodec; see the note below the table. |
+| TorchVision CPU | TorchCodec `decode_jpeg` on the CPU, one image per call inside each DataLoader worker. |
 | TorchVision GPU | TorchCodec batch decoding through nvJPEG on the L4. |
 | Kornia CPU and GPU | `kornia.io.load_image` with `kornia-rs` on the CPU. |
 | DALI GPU | DALI's file reader and mixed JPEG decoder, with decode-and-crop where the recipe allows it. |
 
-TorchVision CPU uses `decode_image` because the frozen run was measured with it. TorchVision 0.29 deprecates that function and recommends TorchCodec, so the published TorchVision CPU decode cost may differ from what the recommended decoder would give. We have not measured a TorchCodec CPU path. Doing so needs a new run, because a decoder change alters the frozen recipe. The TorchVision GPU path already uses TorchCodec. [Issue 105](https://github.com/albumentations-team/benchmark/issues/105)
+TorchVision 0.29 deprecates `torchvision.io.decode_image` and recommends TorchCodec, so both TorchVision paths decode with TorchCodec. Runs frozen before 29 December 2026 decoded the CPU path with `decode_image`. The `*-torchvision-cpu.yaml` configurations replace those TorchVision CPU cells on the same workload, hardware, and package lock. [Issue 105](https://github.com/albumentations-team/benchmark/issues/105)
 
 The comparisons below use warm-cache ImageNet JPEGs on a Standard GCP `g2-standard-16` with one NVIDIA L4. Each configuration uses 256 images per batch and reports the median across the run's seeds. The frozen run identifies the exact decoder, code, and settings for each measurement. The decoder A/B figures in the sections below come from earlier targeted runs with a shorter measurement window and, for TorchVision GPU, a larger recipe catalog. Each link names its own run. Compare them only within one comparison, not with the published tables: for example, the frozen run gives AlbumentationsX Resize at 3,193 images/s, against 4,805 in the A/B below. [Fixed RGB workload](benchmark_execution_contract.md#fixed-rgb-workload) · [Published result manifests](generated/results.json)
 
@@ -88,6 +88,15 @@ On `RandomCrop224`, the native Kornia path delivered **2,255 images/s** at **464
 
 We use DALI's region-of-interest decoder when the recipe starts with a compatible crop. For `RandomCrop224`, the adapter supplies a separate window for each image and adds centered zero padding on short axes. For `RandomResizedCrop`, DALI samples the crop in the decoder and resizes the result. [DALI execution path](benchmark_execution_contract.md#timing-boundary) · [DALI region-of-interest decoding](https://docs.nvidia.com/deeplearning/dali/user-guide/docs/operations/nvidia.dali.fn.decoders.image_slice.html)
 
+To see what decode-time cropping is worth, a control run measured `RandomCrop224` in DALI 2.5.0 both ways on one L4 with the RGB settings and five seeds. The first batch of 256 normalized outputs matched bit for bit on every seed.
+
+| DALI path | Median images/s | Median peak process VRAM, MiB |
+| --- | ---: | ---: |
+| Decode the full image, then crop | 5,317 | 2,320 |
+| Decode only the crop window | 6,432 | 784 |
+
+Decode-time cropping delivered 21% more images per second and used 1,536 MiB less memory. [Control config](../configs/families/rgb-dali-crop-control.yaml) · [Run cells](https://console.cloud.google.com/storage/browser/imagenet_validation/augmentation-benchmark/runs/7d5997b016420a8ed397627ef4c7d696eaf50bac8fe14b378707a3615a5fdd91)
+
 ## Why apply TorchVision GPU transforms per image?
 
 The recipes require an independent random draw for each image. A single call to a transform such as TorchVision v2 `RandomResizedCrop` on a batch tensor samples one set of crop parameters for that call. Images in the same batch would therefore share the crop. The adapter calls the transform separately for each image. This also lets it crop or resize variable-sized decoded images before stacking them. Two independent draws can still happen to select the same parameters.
@@ -121,6 +130,7 @@ The figures below are CPU checks on 16 ImageNet validation crops at 224×224 wit
 | Rain (R41) | AX draws 74 thick, blurred additive streaks. Native Kornia overwrites pixels with 1,150 thin streaks of a similar length and slant. Pixel RMS was 73.5 in AX and 75.7 in Kornia. The streak texture differs. |
 | ThinPlateSpline (R47) | Both paths use four corners and the center. AX draws Gaussian offsets. Kornia uses its own uniform sampler with scale 0.173. Both give a per-axis anchor displacement standard deviation of about 11.2 px. The native warps preserve their own map conventions. |
 | Pillow blur and sharpness (R15, R32, R55–57) | The Pillow paths reflect-pad before filtering. GaussianBlur uses a sampled σ and a finite 5×5 kernel. At σ=2, both outputs matched on all 16 crops. At α=0.75, the edge and detail enhancement filters each differed by under 0.06 intensity units MAE. UnsharpMask at the five-tap setting and α=0.35 differed by 0.19 units. |
+| Pillow ColorJitter and Erasing (training recipes) | Checked with AX 2.7.7 on 24 random 224×224 crops of a generated photograph. With one factor fixed, mean absolute difference from AX was 0.00 for brightness, at most 0.33 for contrast, 0.22 for saturation and 0.42 for hue, in 0–255 units. Under the catalog ranges, AX and Pillow gave per-image means of 97.4 and 96.0 on red, 95.8 and 94.6 on green, 96.8 and 95.5 on blue, pixel standard deviations of 60.1 and 60.4, and chroma of 41.2 and 40.4. Pillow Erasing erased a rectangle covering a median 16.2% of a constant image against 16.0% in AX, with a median width-to-height ratio of 1.82 against 1.79. Pillow samples the four ColorJitter factors in random order per image. |
 
 R24 independently draws an integer JPEG quality from 30 through 90 with equal probability for each value. At a given quality, differences in chroma subsampling, quantization, and rounding can change the strength and appearance of the artifacts. Kornia maps nominal qualities 30, 70, and 90 to about 24, 63, and 89 to approximate the strength of AX's compression artifacts. [Recipe catalog](../catalog/recipes/rgb.yaml)
 

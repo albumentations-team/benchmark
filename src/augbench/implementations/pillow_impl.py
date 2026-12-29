@@ -1,9 +1,4 @@
-"""Pillow (PIL) implementations for transforms Pillow directly supports.
-
-The Pillow benchmark intentionally does not recreate Albumentations-style
-augmentations with custom NumPy/ImageDraw glue. If Pillow has no direct analogue
-for a transform, the transform is reported as unsupported for Pillow.
-"""
+"""Image augmentations built from native Pillow operations."""
 
 from __future__ import annotations
 
@@ -31,6 +26,7 @@ if TYPE_CHECKING:
     from augbench.implementations.specs import TransformSpec
 
 LIBRARY = "pillow"
+_HUE_RAMP = bytes(range(256)) * 2
 
 
 def __call__(transform: Any, image: Any) -> Any:  # noqa: N807
@@ -45,7 +41,7 @@ def _pil_interp(name: str) -> int:
 
 
 def create_transform(spec: TransformSpec) -> Any | None:
-    """Create a Pillow callable, or None when Pillow has no direct analogue."""
+    """Build a supported Pillow recipe stage."""
 
     builder = _TRANSFORM_BUILDERS.get(spec.name)
     return builder(spec.params) if builder is not None else None
@@ -128,6 +124,56 @@ def _build_shear(params: dict[str, Any]) -> Any | None:
         )
 
     return shear
+
+
+def _adjust_hue(image: Image.Image, factor: float) -> Image.Image:
+    shift = round(factor * 255) % 256
+    if not shift:
+        return image
+    hue, saturation, value = image.convert("HSV").split()
+    table = _HUE_RAMP[shift : shift + 256]
+    return Image.merge("HSV", (hue.point(table), saturation, value)).convert("RGB")
+
+
+def _build_color_jitter(params: dict[str, Any]) -> Callable[[Image.Image], Image.Image]:
+    operations = (
+        (ImageEnhance.Brightness, parameter_range(params["brightness"])),
+        (ImageEnhance.Contrast, parameter_range(params["contrast"])),
+        (ImageEnhance.Color, parameter_range(params["saturation"])),
+        (None, parameter_range(params["hue"])),
+    )
+
+    def jitter(image: Image.Image) -> Image.Image:
+        for enhancer, bounds in random.sample(operations, len(operations)):
+            factor = random.uniform(*bounds)
+            image = _adjust_hue(image, factor) if enhancer is None else enhancer(image).enhance(factor)
+        return image
+
+    return jitter
+
+
+def _build_erasing(params: dict[str, Any]) -> Callable[[Image.Image], Image.Image]:
+    min_scale, max_scale = parameter_range(params["scale"])
+    min_ratio, max_ratio = parameter_range(params["ratio"])
+    fill = params["fill"]
+
+    def erase(image: Image.Image) -> Image.Image:
+        width, height = image.size
+        area = width * height
+        # Match the AX sampler: keep every aspect ratio feasible for the sampled area.
+        upper = min(area * max_scale, height * height * min_ratio, width * width / max_ratio)
+        if upper < area * min_scale:
+            return image
+        target = random.uniform(area * min_scale, upper)
+        ratio = random.uniform(min_ratio, max_ratio)
+        h = round(sqrt(target / ratio))
+        w = round(sqrt(target * ratio))
+        top = random.randint(0, height - h)
+        left = random.randint(0, width - w)
+        image.paste(fill, (left, top, left + w, top + h))
+        return image
+
+    return erase
 
 
 def _build_brightness(params: dict[str, Any]) -> Any:
@@ -489,6 +535,9 @@ def _build_rand_augment(params: dict[str, Any]) -> Any:
 
 _TRANSFORM_BUILDERS = {
     "RandAugment": _build_rand_augment,
+    "ColorJitter": _build_color_jitter,
+    "ColorJiggle": _build_color_jitter,
+    "Erasing": _build_erasing,
     "Resize": _build_resize,
     "CenterCrop": _build_center_crop,
     "Crop": _build_crop,

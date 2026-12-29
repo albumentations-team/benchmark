@@ -31,10 +31,11 @@ if TYPE_CHECKING:
     from augbench.recipes.models import RecipeCatalog, RecipeSpec
     from augbench.run_records import ResultRecord
 
-RUN_ID = "7550787c334603d79e6d0210a761a92b0251cbfa24b25efdc99fe863af4bd363"
-AX_RUN_ID = "f6d2996e6bfae6c0ae5602a40fb63bbe3c53e49f77960fe26f087286d1bab92d"
+RUN_ID = "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f"
+TORCHVISION_CPU_RUN_ID = "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3"
 INVALID_DALI_FLIP_RUN = "75bc062fe770cfec3d857f401e16366deb01f6582c8645e952930e3cd3d788fb"
 AX = "albumentationsx_cpu"
+TORCHVISION_CPU = "torchvision_cpu"
 TORCHVISION_GPU = "torchvision_gpu"
 PILLOW_ALLSIMD = ("pillow_allsimd_cpu", "Pillow-AllSIMD CPU (fast)")
 IMPLEMENTATIONS = (
@@ -120,6 +121,13 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
         metavar=("MANIFEST", "CELLS", "RECIPES", "PRIMARY_LOCK", "AX_LOCK"),
         help="replace all AlbumentationsX cells with an AX-only run and verify both RGB locks",
     )
+    parser.add_argument(
+        "--torchvision-cpu-run",
+        nargs=3,
+        type=Path,
+        metavar=("MANIFEST", "CELLS", "RECIPES"),
+        help="replace all TorchVision CPU cells with a TorchCodec run on the same package locks",
+    )
 
 
 def _run_catalog(run: RunRecord, path: Path) -> RecipeCatalog:
@@ -160,6 +168,9 @@ def load_report(args: argparse.Namespace, root: Path) -> tuple[_PaperData, RunRe
         records = [record for record in records if record.cell.implementation != AX] + ax_records
         _validate_combined_matrix(records, run, recipes)
         supplemental_runs.append(ax_run)
+    if cpu_inputs := getattr(args, "torchvision_cpu_run", None):
+        cpu_run, records = replace_torchvision_cpu(records, run, cpu_inputs)
+        supplemental_runs.append(cpu_run)
     data = _prepare(records, recipes.recipes, tuple(supplemental_runs))
     if not data.common:
         raise ValueError("the selected results have no recipes shared by all paths")
@@ -236,6 +247,38 @@ def _load_ax_run(
     if any(record.runtime.get("library_version") != version for record in records):
         raise ValueError("AlbumentationsX cells must record the locked AlbumentationsX version")
     return replacement, records
+
+
+def replace_torchvision_cpu(
+    records: Sequence[ResultRecord], primary: RunRecord, inputs: Sequence[Path]
+) -> tuple[RunRecord, list[ResultRecord]]:
+    """Swap every TorchVision CPU cell for its TorchCodec measurement; all other inputs must be unchanged."""
+    manifest, cells, catalog = inputs
+    replacement = RunRecord.model_validate_json(manifest.read_bytes())
+    selection = {"implementations", "measurements"}
+    primary_config, config = (
+        {key: value for key, value in run.family_config.items() if key not in selection}
+        for run in (primary, replacement)
+    )
+    if (
+        config != primary_config
+        or replacement.hardware != primary.hardware
+        or replacement.inputs.environment_lock_sha256 != primary.inputs.environment_lock_sha256
+        or replacement.inputs.dataset_archive_sha256 != primary.inputs.dataset_archive_sha256
+        or replacement.inputs.recipe_catalog_sha256 != primary.inputs.recipe_catalog_sha256
+    ):
+        raise ValueError("TorchVision CPU replacement must use the same workload, hardware, recipes, and locks")
+    measured = load_run_results(cells, replacement, _run_catalog(replacement, catalog))
+    replaced = [record for record in records if record.cell.implementation == TORCHVISION_CPU]
+    if {_cell_key(record) for record in measured} != {_cell_key(record) for record in replaced}:
+        raise ValueError("replacement must measure exactly the TorchVision CPU cells of the primary run")
+    if any("jpeg_decoder_version" not in record.runtime for record in measured):
+        raise ValueError("TorchVision CPU cells must record the TorchCodec version")
+    return replacement, [record for record in records if record.cell.implementation != TORCHVISION_CPU] + measured
+
+
+def _cell_key(record: ResultRecord) -> tuple[str, str, int]:
+    return record.cell.implementation, record.cell.recipe_id, record.cell.seed
 
 
 def _ax_lock_version(primary: RunRecord, replacement: RunRecord, primary_lock: Path, ax_lock: Path) -> str:
@@ -393,6 +436,29 @@ def _dali_decode_metrics(data: _PaperData) -> dict[str, str]:
     }
 
 
+def _common_extremes(data: _PaperData) -> dict[str, str]:
+    """The shared recipes that change a path's rank, and the range of DALI's memory."""
+    recipe_ids = {
+        recipe.augmentation_id: recipe.recipe_id for recipe in data.recipes if recipe.recipe_id in data.common
+    }
+    cells = sum(len(data.groups[path, recipe]) for path, _ in data.implementations for recipe in data.common)
+    metrics = {
+        "CommonCellCount": f"{cells:,}",
+        "CommonAXSecond": str(
+            sum(
+                sorted((path for path, _ in data.implementations), key=lambda path: -data.speed[path, recipe])[1] == AX
+                for recipe in data.common
+            )
+        ),
+        "CommonMemoryMaxDALIGPU": f"{max(data.memory['dali_gpu', recipe] for recipe in data.common):,.0f}",
+    }
+    for name in ("CenterCrop", "Perspective", "ColorJitter"):
+        if name in recipe_ids:
+            for path in (AX, TORCHVISION_GPU, "dali_gpu"):
+                metrics[f"{name}{_command(path)}"] = f"{data.speed[path, recipe_ids[name]]:,.0f}"
+    return metrics
+
+
 def _write_metrics(path: Path, data: _PaperData, run: RunRecord) -> None:
     execution = run.family_config["execution"]
     records = [record for group in data.groups.values() for record in group]
@@ -423,6 +489,7 @@ def _write_metrics(path: Path, data: _PaperData, run: RunRecord) -> None:
         (max(speeds) - min(speeds)) / median(speeds) for speeds in (_speeds(data, key) for key in data.groups)
     )
     metrics.update(_dali_decode_metrics(data))
+    metrics.update(_common_extremes(data))
     metrics["SeedSpreadMedian"] = f"{100 * median(spreads):.1f}"
     metrics["SeedSpreadNinety"] = f"{100 * spreads[int(0.9 * (len(spreads) - 1))]:.0f}"
     for implementation, _ in data.implementations:
@@ -527,16 +594,21 @@ def _write_versions(path: Path, data: _PaperData) -> None:
     _write_tex(path, lines)
 
 
+def _source_label(source: RunRecord) -> str:
+    paths = [name for path, name in IMPLEMENTATIONS if path in source.family_config["implementations"]]
+    return f"Input pipeline, {', '.join(paths)}"
+
+
 def _write_sources(path: Path, run: RunRecord, supplemental_runs: Sequence[RunRecord] = ()) -> None:
     lines = [
         rf"\newcommand{{\FullRunID}}{{{run.run_id}}}",
         rf"\newcommand{{\FullSourceRevision}}{{{run.inputs.git_commit}}}",
     ]
     details = [
-        rf"\item[Correction {index}] \texttt{{\expandafter\seqsplit\expandafter{{{source.run_id}}}}}\\"
+        rf"\item[{_source_label(source)}] \texttt{{\expandafter\seqsplit\expandafter{{{source.run_id}}}}}\\"
         rf"Source \texttt{{\expandafter\seqsplit\expandafter{{{source.inputs.git_commit}}}}}."
-        for index, source in enumerate(supplemental_runs, start=1)
-    ] or [r"\item[Correction runs] none"]
+        for source in supplemental_runs
+    ]
     details_tex = "\n".join(details)
     lines.append(rf"\newcommand{{\SupplementalRunDetails}}{{{details_tex}}}")
     _write_tex(path, lines)
@@ -667,8 +739,8 @@ def _write_coverage(output: Path, path: Path) -> None:
         "pillow": "Pillow",
         "dali": "DALI",
     }
-    counts = dict.fromkeys(names, 0)
-    counts["albumentationsx"] = len(operations)
+    direct = dict.fromkeys(names, 0) | {"albumentationsx": len(operations)}
+    composed = dict.fromkeys(names, 0)
     mappings = []
     for operation in operations:
         cells = [_name(operation["operation_id"])]
@@ -677,13 +749,18 @@ def _write_coverage(output: Path, path: Path) -> None:
             status = match["status"]
             if status not in {"direct", "composed", "approximate", "none"}:
                 raise ValueError(f"unexpected {library} coverage status: {status}")
-            counts[library] += status in {"direct", "composed"}
+            direct[library] += status == "direct"
+            composed[library] += status == "composed"
             suffix = {"composed": " [composed]", "approximate": " [approx.]"}.get(status, "")
             cells.append(_name(match["api"] or "---") + suffix)
         mappings.append(" & ".join(cells) + r" \\")
+    counts = {library: direct[library] + composed[library] for library in names}
     _write_tex(
         output / "coverage.tex",
-        (rf"{names[lib]} & {count} & {catalog['versions'][lib]} \\" for lib, count in counts.items()),
+        (
+            rf"{names[lib]} & {counts[lib]} & {direct[lib]} & {composed[lib]} & {catalog['versions'][lib]} \\"
+            for lib in sorted(names, key=lambda lib: -counts[lib])
+        ),
     )
     _write_tex(output / "coverage-mapping.tex", mappings)
     _write_tex(

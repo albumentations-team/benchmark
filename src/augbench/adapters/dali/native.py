@@ -174,6 +174,10 @@ def _decode_crop(encoded: Any, params: dict[str, Any], *, random_crop: bool, **d
         start = fn.cast(offsets, dtype=types.INT32)
     else:
         start = extra // 2
+    if params.get("full_decode"):
+        decoded = fn.decoders.image(encoded, **decoder_args)
+        padded_start = start - math.max(target - shape, 0) // 2
+        return fn.slice(decoded, padded_start, target, axes=(0, 1), out_of_bounds_policy="pad")
     cropped = fn.decoders.image_slice(encoded, start, math.min(shape, target), axes=(0, 1), **decoder_args)
     return _apply_center_crop(cropped, params, 0, 0)
 

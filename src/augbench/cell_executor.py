@@ -30,6 +30,7 @@ from augbench.run_records import CellKey, OutputObservation, ResultRecord, Train
 from augbench.training.step import TrainSession
 
 _OUTPUT_SHAPE_DIMENSIONS = 4
+_CROP_CONTROL_NORMALIZED_MAE_LIMIT = 0.02
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -294,31 +295,44 @@ class CellExecutor:
         seed: int,
     ) -> None:
         native = cast("_DaliAdapter", adapter)
-        source = native.native_source(
-            sources=sources,
-            recipe=recipe,
-            execution=_DaliExecution(
-                batch_size=self._config.execution.batch_size,
-                num_workers=self._config.execution.num_workers,
-                prefetch_factor=self._config.execution.prefetch_factor,
-                seed=seed,
-                height=self._config.output.height,
-                width=self._config.output.width,
-                jpeg_channels=self._config.jpeg_channels,
-            ),
+        execution = _DaliExecution(
+            batch_size=self._config.execution.batch_size,
+            num_workers=self._config.execution.num_workers,
+            prefetch_factor=self._config.execution.prefetch_factor,
+            seed=seed,
+            height=self._config.output.height,
+            width=self._config.output.width,
+            jpeg_channels=self._config.jpeg_channels,
         )
-        source.open()
-        try:
-            batch, _labels = source.next_batch()
-            ready = materialize(canonicalize_model_batch(batch, expected_channels=self._config.output.channels))
-            self._output_observation(output_validation(ready))
-            session = self._training_session()
-            if session is not None:
-                session.reset(seed)
-                session.step(ready)
-            _cuda_synchronize()
-        finally:
-            source.close()
+
+        def first_batch(spec: RecipeSpec) -> tuple[Any, Any]:
+            source = native.native_source(sources=sources, recipe=spec, execution=execution)
+            source.open()
+            try:
+                batch, labels = source.next_batch()
+                ready = materialize(canonicalize_model_batch(batch, expected_channels=self._config.output.channels))
+                self._output_observation(output_validation(ready))
+                session = self._training_session()
+                if session is not None:
+                    session.reset(seed)
+                    session.step(ready)
+                _cuda_synchronize()
+                return ready, labels
+            finally:
+                source.close()
+
+        ready, labels = first_batch(recipe)
+        if recipe.stages[0].parameters.get("full_decode"):
+            ready, labels = ready.cpu(), labels.cpu()
+            roi, roi_labels = first_batch(self._recipe("RandomCrop224"))
+            difference = (ready.float() - roi.cpu().float()).abs()
+            mae = difference.mean().item()
+            if not labels.equal(roi_labels.cpu()) or not mae <= _CROP_CONTROL_NORMALIZED_MAE_LIMIT:
+                raise RuntimeError(f"DALI crop paths disagree for seed {seed}: normalized MAE={mae}")
+            print(  # noqa: T201 - captured in the bootstrap log.
+                f"DALI crop parity: seed={seed} images={len(labels)} normalized_mae={mae:.8f} "
+                f"max_error={difference.max().item():.8f} exact_fraction={(difference == 0).float().mean().item():.8f}"
+            )
 
     def _training_session(self) -> TrainSession | None:
         training = self._config.training
@@ -424,7 +438,7 @@ def _runtime_metadata(adapter: AugmentationAdapter) -> dict[str, str]:
     if package == "pillow_allsimd":
         fast, kernels = pillow_allsimd_runtime()
         metadata.update(simd_kernels=kernels, pillow_mode="fast" if fast else "exact")
-    if adapter.implementation_id == "torchvision_gpu":
+    if package == "torchvision":
         metadata["jpeg_decoder_version"] = importlib.metadata.version("torchcodec")
     return metadata
 

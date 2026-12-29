@@ -1,12 +1,12 @@
 schema_version: 2
-catalog_id: albumentationsx-public-catalog-2026-11-12
+catalog_id: albumentationsx-public-catalog-2026-12-29
 selection_provenance: maintainer-gap-audit
 versions:
-  albumentationsx: 2.6.2
+  albumentationsx: 2.7.7
   torchvision: 0.29.2
-  kornia: 0.9.0
+  kornia: 0.10.0
   pillow: 13.0.0
-  dali: 2.4.0
+  dali: 2.5.0
 operations:
 - operation_id: AdditiveNoise
   domain: pixel
@@ -307,6 +307,20 @@ operations:
       api: null
       status: none
   benchmark_recipe_ids: []
+- operation_id: ClipPercentiles
+  domain: volume
+  module: albumentations.augmentations.transforms3d.transforms
+  support:
+    torchvision:
+      api: null
+      status: none
+    kornia:
+      api: null
+      status: none
+    pillow:
+      api: null
+      status: none
+  benchmark_recipe_ids: []
 - operation_id: CoarseDropout
   domain: dropout_or_multi_image
   module: albumentations.augmentations.dropout.coarse_dropout
@@ -337,6 +351,20 @@ operations:
       api: null
       status: none
   benchmark_recipe_ids: []
+- operation_id: CoarseShuffle3D
+  domain: volume
+  module: albumentations.augmentations.transforms3d.transforms
+  support:
+    torchvision:
+      api: null
+      status: none
+    kornia:
+      api: null
+      status: none
+    pillow:
+      api: null
+      status: none
+  benchmark_recipe_ids: []
 - operation_id: ColorJitter
   domain: pixel
   module: albumentations.augmentations.pixel.color
@@ -348,8 +376,8 @@ operations:
       api: ColorJitter / ColorJiggle
       status: direct
     pillow:
-      api: null
-      status: none
+      api: ImageEnhance + HSV hue lookup
+      status: composed
     dali: {api: "color_twist", status: approximate}
   benchmark_recipe_ids:
   - ColorJitter
@@ -605,8 +633,8 @@ operations:
       api: RandomErasing
       status: direct
     pillow:
-      api: null
-      status: none
+      api: random rectangle + Image.paste
+      status: composed
     dali: {api: "erase", status: direct}
   benchmark_recipe_ids:
   - Erasing
@@ -655,6 +683,20 @@ operations:
 - operation_id: FilmGrain
   domain: pixel
   module: albumentations.augmentations.pixel.noise
+  support:
+    torchvision:
+      api: null
+      status: none
+    kornia:
+      api: null
+      status: none
+    pillow:
+      api: null
+      status: none
+  benchmark_recipe_ids: []
+- operation_id: FixedMeanContrast
+  domain: volume
+  module: albumentations.augmentations.transforms3d.transforms
   support:
     torchvision:
       api: null
@@ -790,8 +832,8 @@ operations:
       api: null
       status: none
     kornia:
-      api: null
-      status: none
+      api: RandomGridDistortion
+      status: direct
     pillow:
       api: null
       status: none
@@ -990,7 +1032,7 @@ operations:
     dali: {api: "jpeg_compression_distortion", status: direct}
   benchmark_recipe_ids:
   - JpegCompression
-- operation_id: InvertImg
+- operation_id: Invert
   domain: pixel
   module: albumentations.augmentations.pixel.transforms
   support:
@@ -1110,20 +1152,6 @@ operations:
     dali: {api: "experimental.median_blur", status: direct}
   benchmark_recipe_ids:
   - MedianBlur
-- operation_id: ModeFilter
-  domain: pixel
-  module: albumentations.augmentations.blur.transforms
-  support:
-    torchvision:
-      api: null
-      status: none
-    kornia:
-      api: null
-      status: none
-    pillow:
-      api: ImageFilter.ModeFilter
-      status: direct
-  benchmark_recipe_ids: []
 - operation_id: Morphological
   domain: geometry
   module: albumentations.augmentations.geometric.transforms
@@ -1289,6 +1317,20 @@ operations:
   benchmark_recipe_ids:
   - PadIfNeeded
 - operation_id: PadIfNeeded3D
+  domain: volume
+  module: albumentations.augmentations.transforms3d.transforms
+  support:
+    torchvision:
+      api: null
+      status: none
+    kornia:
+      api: null
+      status: none
+    pillow:
+      api: null
+      status: none
+  benchmark_recipe_ids: []
+- operation_id: PatchSwap3D
   domain: volume
   module: albumentations.augmentations.transforms3d.transforms
   support:
@@ -1996,6 +2038,20 @@ operations:
       status: none
     dali: {api: "uniform + rotate + flip", status: composed}
   benchmark_recipe_ids: []
+- operation_id: StdShiftIntensity
+  domain: volume
+  module: albumentations.augmentations.transforms3d.transforms
+  support:
+    torchvision:
+      api: null
+      status: none
+    kornia:
+      api: null
+      status: none
+    pillow:
+      api: null
+      status: none
+  benchmark_recipe_ids: []
 - operation_id: StochasticConvolution
   domain: pixel
   module: albumentations.augmentations.pixel.noise
@@ -2142,6 +2198,20 @@ operations:
     dali: {api: "transpose", status: direct}
   benchmark_recipe_ids:
   - Transpose
+- operation_id: TransposeAxes3D
+  domain: volume
+  module: albumentations.augmentations.transforms3d.transforms
+  support:
+    torchvision:
+      api: null
+      status: none
+    kornia:
+      api: null
+      status: none
+    pillow:
+      api: null
+      status: none
+  benchmark_recipe_ids: []
 - operation_id: UniformTemporalSubsample
   domain: video
   module: albumentations.augmentations.other.temporal
