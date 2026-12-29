@@ -75,7 +75,204 @@
     },
     "access_order": "seeded-random-without-replacement"
   },
-  "supplemental_runs": [],
+  "supplemental_runs": [
+    {
+      "schema_version": 1,
+      "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+      "family_config": {
+        "cloud": "configs/cloud/gcp-l4.yaml",
+        "coverage_catalog": "catalog/operations.yaml",
+        "dataset": {
+          "access_order": "seeded-random-without-replacement",
+          "archive_member_prefix": "val/",
+          "archive_member_suffix": ".JPEG",
+          "archive_sha256": "1a97eafff044ac04b5f222fa83a6a20d5f9946f053fee86fa4f1ce030c64c8a2",
+          "archive_uri": "gs://imagenet_validation/imagenet/val.tar",
+          "item_count": 49999,
+          "selection": "first-sorted-non-cmyk"
+        },
+        "execution": {
+          "batch_size": 256,
+          "measured_batches": 165,
+          "num_workers": 15,
+          "persistent_workers": true,
+          "prefetch_factor": 2,
+          "prewarm_dataset": true,
+          "seeds": [
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "warmup_batches": 30
+        },
+        "family": "rgb",
+        "implementations": [
+          "torchvision_cpu"
+        ],
+        "measurements": {
+          "CenterCrop": [
+            "torchvision_cpu"
+          ],
+          "LongestMaxSize+RandomCrop224": [
+            "torchvision_cpu"
+          ],
+          "Pad+RandomCrop224": [
+            "torchvision_cpu"
+          ],
+          "PadIfNeeded+RandomCrop224": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Affine": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+AutoContrast": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Brightness": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+ChannelShuffle": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+ColorJiggle": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+ColorJitter": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Contrast": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Elastic": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Equalize": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Erasing": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+GaussianBlur": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+GaussianNoise": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Grayscale": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+HorizontalFlip": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Hue": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Invert": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+JpegCompression": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Perspective": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+PhotoMetricDistort": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Posterize": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+RandomGamma": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+RandomRotate90": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Rotate": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Sharpen": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Shear": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+Solarize": [
+            "torchvision_cpu"
+          ],
+          "RandomCrop224+VerticalFlip": [
+            "torchvision_cpu"
+          ],
+          "RandomResizedCrop": [
+            "torchvision_cpu"
+          ],
+          "RandomScale+RandomCrop224": [
+            "torchvision_cpu"
+          ],
+          "Resize224": [
+            "torchvision_cpu"
+          ],
+          "Resize224+CoarseDropout": [
+            "torchvision_cpu"
+          ],
+          "Resize224+CropAndPad": [
+            "torchvision_cpu"
+          ],
+          "Resize224+RGBToBGR": [
+            "torchvision_cpu"
+          ],
+          "Resize224+RandomSizedCrop": [
+            "torchvision_cpu"
+          ],
+          "Resize224+ShiftScaleRotate": [
+            "torchvision_cpu"
+          ],
+          "Resize256+Crop": [
+            "torchvision_cpu"
+          ],
+          "SmallestMaxSize+RandomCrop224": [
+            "torchvision_cpu"
+          ]
+        },
+        "normalization": "gpu",
+        "output": {
+          "channels": 3,
+          "device": "cuda",
+          "dtype": "float16",
+          "height": 224,
+          "layout": "BCHW",
+          "width": 224
+        },
+        "recipes": "catalog/recipes/rgb.yaml",
+        "schema_version": 1
+      },
+      "inputs": {
+        "git_commit": "5bf5a9cc9bef661c85ea1e94e2e6b709a8e7c017",
+        "code_archive_sha256": "d3f4a654275cebeab8c57ede9a2d3413515361c84687d6acb15d3014469f26c4",
+        "dataset_archive_sha256": "1a97eafff044ac04b5f222fa83a6a20d5f9946f053fee86fa4f1ce030c64c8a2",
+        "recipe_catalog_sha256": "ca5bf2ab51867fe646d63b01f969cbabd6013166abb795259872b4f4bc0e12be",
+        "environment_lock_sha256": {
+          "pillow_allsimd": "474ed3dc8f5d14ce6f7e000acaf7425f68295ce8b26ae079e0ef4429c5a9207c",
+          "rgb": "eec8a92f2d2dbcc56c0054f8c0f23bca3f9438316cee2f94a0e875d7bd391fc0"
+        }
+      },
+      "hardware": {
+        "accelerator": "nvidia-l4",
+        "boot_disk_size_gib": "350",
+        "boot_disk_type": "pd-balanced",
+        "image": "projects/deeplearning-platform-release/global/images/common-cu129-ubuntu-2404-nvidia-580-v20261215",
+        "machine_type": "g2-standard-16",
+        "provisioning_model": "STANDARD",
+        "python_version": "3.14.10"
+      },
+      "access_order": "seeded-random-without-replacement"
+    }
+  ],
   "is_published_run": false,
   "measurement_count": 2135,
   "gpu_memory_poll_ms": 50,
@@ -253,19 +450,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2812.7371397856746,
-            "min": 2777.74170863802,
-            "max": 2816.535044018484,
+            "median": 2799.749736071337,
+            "min": 2772.2017782236503,
+            "max": 2821.00303609597,
             "interval": {
-              "low": 2777.74170863802,
-              "high": 2816.535044018484,
+              "low": 2772.2017782236503,
+              "high": 2821.00303609597,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8624672624049328,
-            "low": 0.8501350572609013,
-            "high": 0.8662575079387316,
+            "ratio": 0.8584849455475153,
+            "low": 0.8494896840126404,
+            "high": 0.8660259643885267,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -277,41 +474,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "c71ef949681b2e97adae8d9d69f61c169446aa928bac255d8406c5e6c281d473",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2814.048119193149,
+              "cell_id": "132d941da04df56a88734805788b0f449fccd324745efffa5edf7ae78890abbf",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2796.3056713543597,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "be4bcf4862fc5d2cbda013c6bf5d7658132942ab13201e82504889a2db274d94",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2816.535044018484,
+              "cell_id": "ba535b63f47b518644a9706a3db329e92621e3f4fd3dde466c305c526b501ea1",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2799.749736071337,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "111b4b64e3728a4a35313848a3d773781b1c00c720474246860874fd03757c40",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2812.7371397856746,
+              "cell_id": "bf415eb89fe9d6dc2108a167fe279324b7c008535bd95933b31d6f16e98635ce",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2821.00303609597,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "8eac4bfda3dbe4190bed5f9834d7a7885a77434c4b5135d741fb3005466e34ae",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2777.74170863802,
+              "cell_id": "0896803f33b83a4ad563352660043433a19c1cb12ef3ea8864b9bf6407359b37",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2816.3009495439696,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "f09c6ed43c28af4bd0e9414191360406d10f39aafbe0898c842c657965628493",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2777.858973851719,
+              "cell_id": "8682fd883e42c9eafc74ac4d959c5516f9508e7034f63491ea58e7dccc73936a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2772.2017782236503,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -780,19 +977,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3084.418564311792,
-            "min": 3059.514609067667,
-            "max": 3102.627120824066,
+            "median": 3063.6469221047455,
+            "min": 3019.792909844316,
+            "max": 3082.4078404157376,
             "interval": {
-              "low": 3059.514609067667,
-              "high": 3102.627120824066,
+              "low": 3019.792909844316,
+              "high": 3082.4078404157376,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8930696392857893,
-            "low": 0.8828903503744061,
-            "high": 0.9005231483454729,
+            "ratio": 0.8870553702667077,
+            "low": 0.8743577787777279,
+            "high": 0.8954541718379785,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -804,41 +1001,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "a32861fdcbb74741c9f71ba04479db7df6a045778c60b1bb8fa0656971769f93",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3059.514609067667,
+              "cell_id": "a8a999070c421cf3f55a2fb6cb684bb0327193bb6ccadc5bf1a20b64fb63af53",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3063.6469221047455,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "d0f15e9ee2590496ab4e39b70e795de21bd686ab708034259b3102d84d95855d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3092.420740762244,
+              "cell_id": "1c3b298538a1a8d5a74d57c957feb1f30e7d55ecbc607f2f964c1bb1ac7e971b",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3058.460502314477,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "8f070160514f569b1b65c90b23a55e34ec52736b4d08fa2efaf6800b8f721ad7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3084.418564311792,
+              "cell_id": "0075d29bd76ff6e41a32b10cf452b5cd0f82599880e40fe9214a413c10d38dde",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3082.4078404157376,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "34d00e86d176dd480b7a65690171b6b7995d8072ad7c07579d6de31efa44e2e3",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3079.9837499736536,
+              "cell_id": "bad4a1e292017643ac3d81ad259e69dd22341477d3152bcb349a15aec8c03d84",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3077.046895783922,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "258ecf8698dd844eb084d716c41b309ac1b72b94203c70bc2c123bce9d2da255",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3102.627120824066,
+              "cell_id": "d50c2fa21e1d7a2449737b6b4ec4ca76b2edf01cea9f7aa4bc68d7e5f25f8aed",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3019.792909844316,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -1307,19 +1504,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2738.266339410184,
-            "min": 2688.4814513763695,
-            "max": 2757.0888939561396,
+            "median": 2725.6853666405573,
+            "min": 2707.3152288356832,
+            "max": 2743.76421277657,
             "interval": {
-              "low": 2688.4814513763695,
-              "high": 2757.0888939561396,
+              "low": 2707.3152288356832,
+              "high": 2743.76421277657,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8480227399680822,
-            "low": 0.8296175544262092,
-            "high": 0.8567402791967201,
+            "ratio": 0.8441264969890808,
+            "low": 0.8356620231884309,
+            "high": 0.8525997557993729,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -1331,41 +1528,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "a56bc6dc48a462f72434e1819d723a75e94cf0aa779c02b01554012f7c6da334",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2751.14893800766,
+              "cell_id": "3395f987f3c958d25bcbe6f29b6b4e184c1a9286ffcb24f51e2b41dd266d2428",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2725.6853666405573,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "708c564b3548229219c7143d53e3cc6bcc3488c5f9a0bb75c7b6f25035c177aa",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2688.4814513763695,
+              "cell_id": "3c9e2da90faf06ceb4c30d31112714e4ecc95f7eba86eaf17c56b323d41dbf7c",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2725.2901443263295,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "6d5c3feabca76f639124682db344f067ababfff653a1cfd608d687456e18394e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2738.266339410184,
+              "cell_id": "9a00af29f74199adf413724c3047903aba579bfdc73912369676cfd105c470ef",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2743.76421277657,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "71a0752f93ee271d94e600439fc0b995c89a86224f1edeaa312edc60671c19f6",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2705.5777119215168,
+              "cell_id": "aeba28733a38d0a0d7e717c8f16f85eb668e2aefe9b3f18d96233db41b12510f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2742.8200510247993,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "9518c07c36ad5a574eabbb06f46155d9f54cc805ce2630192a609b18aa619dcd",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2757.0888939561396,
+              "cell_id": "2f9a0bc05747b9d44919243dd3910fb807a61435106ff9f55c46738286090f2a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2707.3152288356832,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -1834,19 +2031,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3050.700463309395,
-            "min": 3022.189233169668,
-            "max": 3071.662690778913,
+            "median": 3040.2993367825147,
+            "min": 2984.7172559939627,
+            "max": 3064.4841713751084,
             "interval": {
-              "low": 3022.189233169668,
-              "high": 3071.662690778913,
+              "low": 2984.7172559939627,
+              "high": 3064.4841713751084,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.898593087392658,
-            "low": 0.8889271682910009,
-            "high": 0.9047712138379999,
+            "ratio": 0.8955294039827134,
+            "low": 0.8779054036061571,
+            "high": 0.9038385722803709,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -1858,41 +2055,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "21c526db88775bbad71098347b3bff1648188c414fde4d044166182bea041049",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3071.662690778913,
+              "cell_id": "48c03f32f567e4015ca16a725a400f1cc57907305b59f12f4771a2118b08e934",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3040.2993367825147,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "1bcdfc1183d8c2f8519bdb9f817c7395ea14463709de3589c3f83b2ad450d618",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3050.700463309395,
+              "cell_id": "896de8d1441418ebf4442815717dc4ccc284582acc0cff39c414b77cd30646ee",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3010.2987912509006,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "3262077c7b26dce4f38fea9fc357014feecfabc2908ec43c7da90d728628aa18",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3065.11001543397,
+              "cell_id": "f3ac01e1307246141842e35c6a1c05931a348f1da33f147126f7b5b77cc46070",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3064.4841713751084,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "e46f39526f102c2ba9717c0f02c32f1f82d430c1427b3e769cf32a64a734372b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3022.189233169668,
+              "cell_id": "4218d1e9a9ccd64165cb73660d0d9adace668304d63994023069a5afa883fcdd",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3061.950488544325,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "181b4b15c329a84b6f0b30f03329e779e4b4d43d741492402794846d12c2a87a",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3026.505442090753,
+              "cell_id": "6e3bba6f96329e6b0fdee9efa9ee9192b0d0b87f9e1eb87f62eb1d6b40df683f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2984.7172559939627,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -2361,19 +2558,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3059.364562475373,
-            "min": 3052.9990908569735,
-            "max": 3086.8803385510514,
+            "median": 3068.5201238875666,
+            "min": 3015.503910305266,
+            "max": 3079.5183971332326,
             "interval": {
-              "low": 3052.9990908569735,
-              "high": 3086.8803385510514,
+              "low": 3015.503910305266,
+              "high": 3079.5183971332326,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8910397418114993,
-            "low": 0.8845867104017805,
-            "high": 0.9023372009563525,
+            "ratio": 0.8937062985131495,
+            "low": 0.8757364953304877,
+            "high": 0.9050375668294469,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -2385,41 +2582,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "abcc4f836afe19afe8d2481bae03057543dfb697859861525efc7a3f6596413e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3057.0931909439473,
+              "cell_id": "4ed268655821f8c04678343d3e8a58bc04566bce3de500693beaa88e75e9f6a4",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3079.5183971332326,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "7476bd41b270dd8e98ccac517a76aa8e179b8a0e4756ab6e27a039e4cdb49c63",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3086.8803385510514,
+              "cell_id": "02a709a1062939c53392816a513b00b5dce13f5d7fd01f5556fc903066407447",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3015.503910305266,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "26f9f90c248e63774133cf332565d88f89c0f0be9f8b6c1d4bed880582c21bef",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3059.364562475373,
+              "cell_id": "cea1a22ed46b17c947f8a489dbcb905109ff08d070da73caeac8556acb4e0bf2",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3078.7599041494827,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "a5ff748a5c2e33096a1dadfad30496082c116d9ef2605eba380b3ca7f7401c53",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3052.9990908569735,
+              "cell_id": "69b77149d7648dbc615cee9a9a65f1f5f14858bf9be72511d31fb523c52dd2ff",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3068.5201238875666,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "024b718d45e54b91f1daa084f4991d0785666037e72c667b642ce1abbcf9756e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3064.9797505923348,
+              "cell_id": "d74bc673fbc13e4be88f2302e7eeb088b891a3f5d82c02c471ce0f9be2144b1e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3028.7558793004914,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -2888,19 +3085,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2673.034987402986,
-            "min": 2668.7081245988934,
-            "max": 2705.7221030152427,
+            "median": 2658.803309926456,
+            "min": 2634.3459140666596,
+            "max": 2689.639149721178,
             "interval": {
-              "low": 2668.7081245988934,
-              "high": 2705.7221030152427,
+              "low": 2634.3459140666596,
+              "high": 2689.639149721178,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8139478295105821,
-            "low": 0.8002627768304332,
-            "high": 0.8298186042884297,
+            "ratio": 0.8096142375273471,
+            "low": 0.7960020463162442,
+            "high": 0.8299786738059336,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -2912,41 +3109,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "48f52f86c86ff3659a8cee4ebcb3fae899c85fb03b9c053fd9a6a8cb982d2a2e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2678.0156605058223,
+              "cell_id": "817f19fdbc7264e685adfd08a64722432f13f0bf4a6a2129782c262eeb2c40a7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2658.803309926456,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "62f7f0286a1e8108878915b5c0f486f09f89b685ea97900b3b303ffdfc905356",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2668.7081245988934,
+              "cell_id": "c22b08a82f0a3478298e7b12cc67c50cd04ba825f0a8643db1d5573667f5d585",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2634.3459140666596,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "ebbbc1659d8a1673e3af7f7f13bc879a7ce8746acbed5a9863a11f187ed9161c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2671.471986346709,
+              "cell_id": "c00939179a5549c3a0cee69ada8435191b2893e791d13ddc07e94fc267f44dee",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2689.639149721178,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "580f720baf2318a68e7e729af36957cd2bbe306e6533a893518749b766288bca",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2673.034987402986,
+              "cell_id": "0b0c2447d04df9d2a50752f09e1af08c0352e4d3d112ec66060a3f997f90ba5d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2678.5322416868535,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "2246542e0dc60d8ebcf86bff1028c4825f6e0ed79958708427ae4966471aff26",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2705.7221030152427,
+              "cell_id": "aadb68602f319cead565accaab07d0691b1d3b372eda6540ecc8b4dc39ef455d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2639.743631398202,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -3283,19 +3480,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1762.2786437623204,
-            "min": 1707.6784636034579,
-            "max": 1786.5393866463455,
+            "median": 1760.7624530607584,
+            "min": 1725.592379484232,
+            "max": 1771.4891991366262,
             "interval": {
-              "low": 1707.6784636034579,
-              "high": 1786.5393866463455,
+              "low": 1725.592379484232,
+              "high": 1771.4891991366262,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.5838069788380587,
-            "low": 0.5657190525413939,
-            "high": 0.5952065929257327,
+            "ratio": 0.5833046957763225,
+            "low": 0.5716535675776689,
+            "high": 0.5909419338448985,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -3307,41 +3504,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "f5199b7ef0f057db359bd591f335573b2f628e29a48e74197f9bfee8f53e7881",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1786.5393866463455,
+              "cell_id": "86369a031fdf26bd013dd9c5aafe86bf7260325717fec3c7d15638deb03465b1",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1755.8051224349288,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "34cf6df1af7e8c719d12e3f949676e7279ed1b11ec0bed8d2cfa0123f7042e9c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1758.0026032235423,
+              "cell_id": "e2dcb26463ff8fdc42166b326005e6312af9fc213e7b0f4444d8e974ce2c84d1",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1764.2293638985634,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "837401cb6ca32f97293af9b898c95a595de0907d8a1044512fbb934ffe2d7fa3",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1762.2786437623204,
+              "cell_id": "21c2b464bf995cfc16f2b3059ae922427cf2bf81ac23c53e0cc9c53d1f04c9b3",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1771.4891991366262,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "be224bdc943cd654a1da24fd557c95c9fd9a16630956d3f2a03f40da9264057b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1707.6784636034579,
+              "cell_id": "ac62b216c683c0c7d452d3778d4b2c6051b818c24e803a957cdabb96a176f7a9",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1760.7624530607584,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "c45740abad2d35654efc55e6d8df64091c04e3454dfe4fe98fc4125c4caeea68",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1773.4693725643056,
+              "cell_id": "e6700ca46f7235d327d9d93c8f663125f25062b615808ac1a0c0ffaba385dd46",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1725.592379484232,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -3810,19 +4007,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2036.1504601468332,
-            "min": 1994.336249922903,
-            "max": 2067.5569392886596,
+            "median": 2045.196324595915,
+            "min": 2021.773981768931,
+            "max": 2064.0243969091034,
             "interval": {
-              "low": 1994.336249922903,
-              "high": 2067.5569392886596,
+              "low": 2021.773981768931,
+              "high": 2064.0243969091034,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.6693862650240815,
-            "low": 0.6556398064226332,
-            "high": 0.6798196423248536,
+            "ratio": 0.6723601009640091,
+            "low": 0.6644235986415151,
+            "high": 0.6785498463929495,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -3834,41 +4031,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "ae2dfe853c13407196061ada79492a5dca9dfd4819ddb65186c8fedf1d8dc040",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2067.2301175535736,
+              "cell_id": "3c33cd950b1957789a7b626ec051dda8a363c88d6f4b97e5d0d6c0eec2cac5d6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2050.7295276630803,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "e19e054663750d57b78addc620df58d51fdb7ab99364a64bd6178a8ba8d0dade",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2036.1504601468332,
+              "cell_id": "8762cdc229518a1bce222308035f45110cfdd7875fe1fcb791884b1fdb1d2586",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2021.773981768931,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "69e189218edaafc9d13ca2868cea89b07d026ba20bbb30ddb78ac86540721ea5",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2032.378797878972,
+              "cell_id": "6c63d106235e9b0c64260df3acbe6615691ef0475150eeaffac1b510f5f0d07b",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2045.196324595915,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "bb42e61ad9c33487ab0ff9c36a3db678fbddbc87ffa81e57fc51bab3cf5c14df",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1994.336249922903,
+              "cell_id": "93e9ed4b60cfd2e210aabeddf1dff116e07a057ddd1764d718927b72a64f687f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2064.0243969091034,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "5e74e8361262510d1ee94c4c1791bd80a71d29af9f5a245cd268ec55a8881028",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2067.5569392886596,
+              "cell_id": "0776c50fa9250636111c6faa4d8a3d2c0f42eea780f01f253e66d928fd51f176",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2029.0582215708419,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -4337,19 +4534,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1888.3798696275726,
-            "min": 1880.3667411272704,
-            "max": 1918.7657578510064,
+            "median": 1897.1272386229925,
+            "min": 1876.175363569158,
+            "max": 1910.1605639311886,
             "interval": {
-              "low": 1880.3667411272704,
-              "high": 1918.7657578510064,
+              "low": 1876.175363569158,
+              "high": 1910.1605639311886,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.6732097820300044,
-            "low": 0.6624048744567196,
-            "high": 0.6842540299711607,
+            "ratio": 0.676328230001971,
+            "low": 0.6654012678595816,
+            "high": 0.6825313257157025,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -4361,41 +4558,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "42b97f79967cd34d900e73a22c73508603bb5a596a30321a52f575b9f46a2a4d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1918.7657578510064,
+              "cell_id": "1463194cd154b3c5a80ff487d5a277fd1288871113588bdf4d416696121daf9d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1885.5849380388304,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "00eedcf1e0c3c4794ab47ab127ea092c32c961f4459e69cb43d642286a3f2d02",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1880.3667411272704,
+              "cell_id": "dc9f542b02d4d5c0c9120d2550583b210e1c8fa9d0d4bea0b227ac2bd2ab32d5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1910.035503053053,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "bbf915440cabfe2d6d9043c85bbee80f1da8efc9152858a1b145aaf42211f677",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1888.3798696275726,
+              "cell_id": "34c24100638f848323682961b286645948e6e3221bdc60a8088f16f841c9a3e3",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1897.1272386229925,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "dd089e91bca5c2a29074012b50af2e7c8aac7a2742ee89a0913c4bffd8d43539",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1881.0806044097124,
+              "cell_id": "c8c277b95304fb2e633b28750aaaefa5cea482b69bb697b00c0aa4890b987321",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1910.1605639311886,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "07178df762207e72c92217240a6a31a755c76ae4d8508e0db78cad2e0c458015",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1913.924953734583,
+              "cell_id": "c4c7365ca86314de72d6db3ff3e5fc43bbdcf80d00fd0830543abb59c9ec3058",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1876.175363569158,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -4798,19 +4995,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 167.76075662403758,
-            "min": 167.5066856232798,
-            "max": 169.65515419697115,
+            "median": 167.24229646985108,
+            "min": 166.02767006587848,
+            "max": 168.43864534491428,
             "interval": {
-              "low": 167.5066856232798,
-              "high": 169.65515419697115,
+              "low": 166.02767006587848,
+              "high": 168.43864534491428,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.07507389196203954,
-            "low": 0.07378397951627212,
-            "high": 0.07602963981195392,
+            "ratio": 0.07484187809666785,
+            "low": 0.07355595209098915,
+            "high": 0.0758804758973387,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -4822,41 +5019,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "64d649d29f073048a7edde5338c6d115f680d5f03499f820a05e53af1b1ac4f8",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 169.65515419697115,
+              "cell_id": "a6518ea878b815035532d49a8cd26727bacd65ab4c962ea8a1db5a3bc748b3f6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 167.74926495769057,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "ed9cb3c64fb5674fd95c6b6594e1857f645d448c3c3ffa402f71a4e0697958d6",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 167.51025586320168,
+              "cell_id": "235f0cccef108ed11927c49280e926302bccf39a7bd986ff06271554c5457839",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 167.24229646985108,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "96e58f6b2bf53f9875320af42e9e9bc66840c5686955dcb5d2a987d7e02d9a52",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 168.07619316394945,
+              "cell_id": "8dcdd5885704d7042799dc214b327246b7d4fde1d3a670c214bd3b9116d9cc3d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 167.03109760269274,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "d308a8de16f638573de00648a5c20b4dc690edbab74efb482c9860897a3b86bb",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 167.76075662403758,
+              "cell_id": "01a3c0b61bc6cf21d8cdb29608a8910b23424e0ae656f929ffa4eb6409c9ecda",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 168.43864534491428,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "ab774c2d06a4c9e28bc4f131ed46fe50e3652347195c358aa32519c936d4b94b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 167.5066856232798,
+              "cell_id": "9f9e06629960a4587b93fb8d32e524fe908b8b8c12b5b2be170cebae57c48144",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 166.02767006587848,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -5193,19 +5390,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 895.9431590799766,
-            "min": 881.171279520172,
-            "max": 906.3998248459764,
+            "median": 894.6212017062513,
+            "min": 881.4628691850937,
+            "max": 900.959610103472,
             "interval": {
-              "low": 881.171279520172,
-              "high": 906.3998248459764,
+              "low": 881.4628691850937,
+              "high": 900.959610103472,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.3645996080039193,
-            "low": 0.35858826516101344,
-            "high": 0.36885489607735744,
+            "ratio": 0.36406164403223934,
+            "low": 0.3587069261234317,
+            "high": 0.36697996414961004,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -5217,41 +5414,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "7f7168ee6b68395f23f7da3bd41204df70e68ad215cddffa711e8374430d31cb",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 906.3998248459764,
+              "cell_id": "ec35af66051e5cf9be2754af3bcf21aed9fe80f484ddd1b154344add20a82ec6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 900.3565255365806,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "ebaf1a03118aaedef14f71fb0e5ea60e578cc16a831c9a5b2eca1926fe4489cc",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 896.1249400147503,
+              "cell_id": "a708a3ceb3d7c0730433b323a0adcea2834678280d482eae84238bc63f668f2e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 894.0762305801243,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "97a05c3f462883d360cbb80bc76b336ff56ce8499fe9ea4313c993b72e9b8aa0",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 892.7457487800585,
+              "cell_id": "599f4800f5b5c02d80085f3d27d73b464d4098bd961af8fc7a54a25b3bf36afb",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 900.959610103472,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "d458500d1c8e1f3cf5e6a4ce62f0fd80b0ae1e5bc621e3bf00ffa43e0e75eaa5",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 881.171279520172,
+              "cell_id": "6331b01268f6cb6a222d91ec95439fd65f6b251dea312fca27a4b51704079001",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 894.6212017062513,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "b718d7012919d8b2098418d12f85aae5f1d6c8d97cce8099ad706d853ed601fa",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 895.9431590799766,
+              "cell_id": "56687383629b29a5c4c6517813fe26259fc1524c6262ec6b31a2c61e22f17881",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 881.4628691850937,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -5720,19 +5917,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2965.4525600259562,
-            "min": 2947.060517945144,
-            "max": 2986.1704345462604,
+            "median": 2995.534688345737,
+            "min": 2962.0435607235195,
+            "max": 3006.7088164229976,
             "interval": {
-              "low": 2947.060517945144,
-              "high": 2986.1704345462604,
+              "low": 2962.0435607235195,
+              "high": 3006.7088164229976,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8978031738514064,
-            "low": 0.8774563405983163,
-            "high": 0.9041125080170755,
+            "ratio": 0.9069106641029003,
+            "low": 0.8863574286105463,
+            "high": 0.9107112215732188,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -5744,41 +5941,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "d0fffea619f4ba6700956f2e6755a960c71c74f48602dd7a315ce91050e83217",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2986.1704345462604,
+              "cell_id": "cf25cd2844ab866d6b779f2cd400ccb162d230d33b9571571f9c11ef81089330",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2975.963084449492,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "1e45684d8f3d4b7b1ee0f551daa2ceecc82bc941dac3818c79a9e1f9ae2344c2",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2955.470876424892,
+              "cell_id": "90699dfbaf79912c69e9254242c51af434f4e4fa2bbb6c468827616fd084afa8",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3006.7088164229976,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "6b3aded7e01a83545afbace4d9fd8524fa8913fb9b7132bad515f24c1c4b5852",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2965.4525600259562,
+              "cell_id": "0e2f463f4c24c7f2028094a2fcfb4cec1ae082eccc7e7edfe962fb813910d10f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3005.328889101162,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "708db7124e978f7319a5247bfb248a17a22dbdf4eee9ba6f17c69bf738d22336",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2947.060517945144,
+              "cell_id": "455e13edbc48ea9f91f8a9347b288838281e5526dde061be2b16b8584f116af7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2995.534688345737,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "eb01274e6df78153e1a8cee427143749552057b079cd79680c037d48d696624c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2983.5532658175016,
+              "cell_id": "ca873e896db0a7ba4187289e04d7d13f0e94943da53c864f505e288babd992c9",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2962.0435607235195,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -6247,19 +6444,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2850.8582296506065,
-            "min": 2832.883093143245,
-            "max": 2860.4982998169344,
+            "median": 2830.5814222279646,
+            "min": 2825.98744941442,
+            "max": 2877.2335249910197,
             "interval": {
-              "low": 2832.883093143245,
-              "high": 2860.4982998169344,
+              "low": 2825.98744941442,
+              "high": 2877.2335249910197,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8524391996061677,
-            "low": 0.8451552020259795,
-            "high": 0.8589736068047272,
+            "ratio": 0.8463762023970628,
+            "low": 0.8391440124496303,
+            "high": 0.8603257144161706,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -6271,41 +6468,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "cc3e752d399611ded10a43f1c7e6ad3f9f6e1dd11fd6f26cc4f90c78f4f97c5a",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2853.3111757886977,
+              "cell_id": "d55493ba95404578b1dac687cd2008ac52784285347ec1a64975afd6fc75dfbb",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2851.516567107006,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "c510ee0840cf7e396c023c7bec08661e331d4923dea53d91a639483400103296",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2850.8582296506065,
+              "cell_id": "75e9f8939c995d2a710aba6553499efea503fe229741578579f6e77c7ad6ca09",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2877.2335249910197,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "bb2bf6058b2ccc132afec3f64b3fe635161a1b72ee9c8e3e7090cd2877b3e23e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2832.883093143245,
+              "cell_id": "7c559998f6611f42f62b394f19125297be02a95e74f954849f0d80d5ff046635",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2827.4360024103307,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "0f148ce5d17f93f5b16c09b9af1739b04e739b4cac85c832d27d543fd6ee486e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2844.4521022458284,
+              "cell_id": "9b07c49780cf10960856a3b189b1e0c035cf3804c28465c6728138fbc8aa53c8",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2830.5814222279646,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "832c476a59c8a5e8ee9c3a6d6425625f8698fcc6453cc118eefed32bd8263213",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2860.4982998169344,
+              "cell_id": "21d65bfdc88505fa7bb194d9a669a8d164512d3c7970e487d5e443c590cbd5ca",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2825.98744941442,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -7169,19 +7366,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1748.4696242482933,
-            "min": 1716.7769587331175,
-            "max": 1767.2306753369335,
+            "median": 1755.167041874508,
+            "min": 1728.3606201179598,
+            "max": 1757.8392417380903,
             "interval": {
-              "low": 1716.7769587331175,
-              "high": 1767.2306753369335,
+              "low": 1728.3606201179598,
+              "high": 1757.8392417380903,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.5544011152079635,
-            "low": 0.54435207068248,
-            "high": 0.561985577221012,
+            "ratio": 0.5565247184719225,
+            "low": 0.5480249939640092,
+            "high": 0.5610078423371119,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -7193,41 +7390,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "2ba5a4cf3e91026e61503dbf44cc6d6b168ffff13829a0e4198d3f24216a0165",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1767.2306753369335,
+              "cell_id": "3c8cfa427bfc03020cca0f9b54f77a25d892ac371641d557c7504b2ee5ac9443",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1755.167041874508,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "a4e854f8e96414a52126e667cabbfedb5d17c2bc50b178aec5b92df27faa5fb9",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1739.925465957682,
+              "cell_id": "5aa8824107bc9ac2fbcd168d302f8ac4281dfdee507970d1cb33063e818dcb14",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1751.8903199213428,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "a3db9656d4f89f0c720889fbb23ae51058d221965259b6af6069645ecf56bd47",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1748.4696242482933,
+              "cell_id": "ee919de2605e40b6f11a350e6384f249ce8a203f28671df3a55d34d58c5aee47",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1757.8392417380903,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "5ecc8593d8b39cfadda104d6b3f3f5d3c14aa49b9eca8a9796122f3edf8cd49d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1716.7769587331175,
+              "cell_id": "861c0a4116a7a61b8b2debae81539e92ecd4988e6d4983460cc1544f74551c87",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1756.6346693827609,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "3113a5c9439597351f62e8765e145b992393eb37aa829010358d0d0f1b8f02ba",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1758.2259795834061,
+              "cell_id": "d9abcf5a83911a6e355534ea8715ed908c7bf5dc710af55a74ec55e777f906e4",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1728.3606201179598,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -7630,19 +7827,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 982.0083114096119,
-            "min": 957.4502451950701,
-            "max": 986.2371059224183,
+            "median": 982.376048748794,
+            "min": 980.2533394908197,
+            "max": 986.2114634316845,
             "interval": {
-              "low": 957.4502451950701,
-              "high": 986.2371059224183,
+              "low": 980.2533394908197,
+              "high": 986.2114634316845,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.41931140284133434,
-            "low": 0.4088252622701731,
-            "high": 0.42280652691410947,
+            "ratio": 0.4194684243835943,
+            "low": 0.4171736111461972,
+            "high": 0.42363835847339637,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -7654,41 +7851,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "59418cda8cc6db9410a515a74cf3bc15d3ca4e160adb67707ff7f9ba22519c9f",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 957.4502451950701,
+              "cell_id": "061c61b41f055a0f34c7df5d88021a04be7154658586d75d4aa1aab383b3c819",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 982.376048748794,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "7fce55102eeedce7539c7d1887fe809148462cf9f9ec29c59b8fc2909d92cfff",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 986.2371059224183,
+              "cell_id": "ec3e326f6818a33389f19a6fde9367255b1cd41bb5e5f8e572e35d7667a7b320",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 984.0377722429225,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "28d502dc10c334cbfd5d7d6c0df21964ee8d1a713bbf3df079e0c9eb9836beaa",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 982.0083114096119,
+              "cell_id": "5e7d2f5a9fc9acd7e64723c2c6067380e850cfc2146ec4681a3a9b1d5f24c130",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 980.3729836499037,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "4135091f2e2c2cd57739518b820302d2c931307ece02b8ea98902e698f3b668b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 972.5351108511605,
+              "cell_id": "ae7c137ce890fb8bfdeb822a2ff5d26e6376e1e1ccb84640b5b16277eb9a9ba5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 986.2114634316845,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "c4a2bd4835139c73c8458cc1688b200ed94b36fd97c6528b3718156951a7f9a8",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 982.105573096859,
+              "cell_id": "1318f813c2f1964e038ec69a3efdf85007f8db07fd94389793609c36bdfd1165",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 980.2533394908197,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -8091,19 +8288,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3062.01113289182,
-            "min": 3027.7244383063116,
-            "max": 3079.068313250649,
+            "median": 3057.2978999862585,
+            "min": 3022.4295934063402,
+            "max": 3076.4727281978157,
             "interval": {
-              "low": 3027.7244383063116,
-              "high": 3079.068313250649,
+              "low": 3022.4295934063402,
+              "high": 3076.4727281978157,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8923291542053555,
-            "low": 0.8800832921831955,
-            "high": 0.8982145440832298,
+            "ratio": 0.8909556271508602,
+            "low": 0.8785442140318915,
+            "high": 0.8971681569772053,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -8115,41 +8312,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "53e9ef2d8c7e85149b46e4831aa13b884d5f78ea24787768482b1f8d89d07503",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3062.01113289182,
+              "cell_id": "dd36365abbeb1a43376d6ae36358b04fbaf2571fe7ce27c319eeac8552aca49c",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3065.9062533394167,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "92630cfeb3f3d6b608983fa0485ddfd74071f13a2cb396a8180528020fbef978",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3079.068313250649,
+              "cell_id": "98d118608a16a8addede0e1ae7fc8e0a511f2a69f6d0d56d7c08d5396e996316",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3022.4295934063402,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "1889f9b191d9f3d042a40d8c4fa6d0c299aa025f204df1a02bc4bb070215016b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3043.454672341564,
+              "cell_id": "403e1e8a6d859782bbb82704cf929691a21159e5e0f978d97f0e32faa48305de",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3057.2978999862585,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "824ad39e3cd6cdbc002c6bb959c5ce69d6a5dfcac898d917fc48eee5aa3a97e0",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3027.7244383063116,
+              "cell_id": "591999984261722b9a866750c4bbbfeb00321efe41d9935a0c8804f1c0c9b0bf",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3076.4727281978157,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "c6f2033e0a2ff31cc899ae8be599976521915888cacafb9ddca797033fc37651",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3078.800369392976,
+              "cell_id": "8f29700635c0b87149c8d4336507fc5c6cb0afd1321f8a6f62e4e4a0fd924b69",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3044.791123391046,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -8618,19 +8815,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3054.2114945976878,
-            "min": 3050.6938522978276,
-            "max": 3101.8061827683055,
+            "median": 3071.0643003117225,
+            "min": 3054.184063420295,
+            "max": 3077.175567830713,
             "interval": {
-              "low": 3050.6938522978276,
-              "high": 3101.8061827683055,
+              "low": 3054.184063420295,
+              "high": 3077.175567830713,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8948417421417021,
-            "low": 0.8907181916225833,
-            "high": 0.9087863277588473,
+            "ratio": 0.8997793812186936,
+            "low": 0.8944804251729702,
+            "high": 0.9059222479889683,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -8642,41 +8839,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "e5440e59e9914819ce8153e6a5ec7155ed58cfa46a5616006ae1f4c7e98e5bcf",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3101.8061827683055,
+              "cell_id": "d95841799762ccd28e5c125edd93c769929b2dba2ec7c0e4fe41798183490798",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3071.1440813021577,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "719c42841512d8df536dc16438f001eb3833c29c84c58a6a8ee1a5bcffbbb67a",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3052.8881221638026,
+              "cell_id": "ab828d1b535be862c5123c3a5109228c0e9028ba20e78f099f29a64825480347",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3054.184063420295,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "eab4d7cd90b16938d9f51918753ed64118a9ff206c6e3c82349823889d0cb72c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3050.6938522978276,
+              "cell_id": "55ebf3b6d0aaa7a12a6c8c10b0f5dc95a2bc811823c4009ab723ec68ce16fd10",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3071.0643003117225,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "6479987ccad4827b962cb8b436cd8bb1286a27e1a9e4a290351fd5b8c2a5c686",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3054.2114945976878,
+              "cell_id": "563acbe6f8b457e9176710aa2a3cd0f4bc98e02afbdd212c8db82fe2cd0f32b3",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3067.111935009734,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "486f8fea45bd65cc62daddb7d08060db2bafe6ece39c02cee222a4513a10cfef",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3067.457299418727,
+              "cell_id": "3afd894b254985663f23fc98e34f9d1032693992e30c8f72293c4e3b0af43fa8",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3077.175567830713,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -9145,19 +9342,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2584.500976528753,
-            "min": 2540.4126394896393,
-            "max": 2601.0229379489347,
+            "median": 2583.6908597371016,
+            "min": 2537.3064085240235,
+            "max": 2595.871127136935,
             "interval": {
-              "low": 2540.4126394896393,
-              "high": 2601.0229379489347,
+              "low": 2537.3064085240235,
+              "high": 2595.871127136935,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.782359125775595,
-            "low": 0.7690130627885543,
-            "high": 0.7907340468786913,
+            "ratio": 0.7821138938060006,
+            "low": 0.7680727698017122,
+            "high": 0.7904861897740029,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -9169,41 +9366,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "4ab70186adcb687fa650b03d52c1fcc1f878a4dfceb6316af66b65cc65e30a66",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2585.736191021356,
+              "cell_id": "a6973da79edac3c195d607d2141141bdd7ce2ca5bfbb9bb2bd35f668da43a4e6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2582.495199760162,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "54f29963b75158c931d0efb25eb4c3c3c83d9b994e0164b58437a25937bd9558",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2601.0229379489347,
+              "cell_id": "b418d621e8ce7afc53e0f6769cca50e01785f35e99e8a25609e81dc7d1342bbf",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2583.6908597371016,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "7b21d06dac7da515f2bdc532b60d9ca8bee07855bcb486fc2bd0a5c933be815f",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2549.6652368406108,
+              "cell_id": "0b0a1fe39be53a977e7caee7f8a9f16db9dd7e6f55348dffd9f1e1e0fd1da727",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2595.871127136935,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "bae138f2f84bab0426e9358fa0e8cb8daa724c2c91046db81be35f4a1238a675",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2540.4126394896393,
+              "cell_id": "ddf89fb81a07ec7e0c534860c3b5d60fe1633f1cdff17bb4e0abcb27b958b72e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2593.7629163053166,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "b4327d5c52aee92ea45d74462b1fcce26664ede86db171a1b98a5bcba32dfee3",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2584.500976528753,
+              "cell_id": "f4ee3dd1e6c841eff6d8bb6ade42e465326eb878a50a3049e96869ecd75d2d46",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2537.3064085240235,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -9606,19 +9803,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1527.6712117704012,
-            "min": 1457.1928278805942,
-            "max": 1540.8111908997737,
+            "median": 1520.323106794964,
+            "min": 1489.30906999404,
+            "max": 1536.1060104741568,
             "interval": {
-              "low": 1457.1928278805942,
-              "high": 1540.8111908997737,
+              "low": 1489.30906999404,
+              "high": 1536.1060104741568,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.4873942023336651,
-            "low": 0.4649085029023525,
-            "high": 0.4915864327017556,
+            "ratio": 0.48504983416362096,
+            "low": 0.47515499448132087,
+            "high": 0.4900852735238447,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -9630,41 +9827,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "ec1676b83441fac0a73879f0023ecb53bbb1e8374edd4cb9d5e0749e04a6bf65",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1540.8111908997737,
+              "cell_id": "42f47af6d26855d8135b69a01babd3092e65189a1b533dd1f12dcf6aa90a4ba8",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1520.323106794964,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "a0c6671e47bc9281cd843f96943f16170aaaccd7e553cadadddc3df1ad7f5e8b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1530.3662958336542,
+              "cell_id": "899e159b911c254fe8d039ea2b6927f6d0967b33ebb47c8e941b7d1eccf0c965",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1514.0593510368035,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "7678465ab70a5d917e0987317c14a891f52aa97fd9ef95eb6258d8b0eaafbc4d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1501.1448246984783,
+              "cell_id": "549aefc6b4f66fdfeb7c8b696b9aedfd0b3126b560b5d84c7b1bff87d8e94198",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1529.5168728719348,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "bc130ef2aa4ebe0339aab4095a0bdae80eb328dad0cd10ff97570147ca887e53",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1457.1928278805942,
+              "cell_id": "7eb3a2a27d03b5c91d7cd1fa935ac89084e3f12278d96996fe832bb96129d20f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1536.1060104741568,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "09f4b4ad4b63480c269d5f3f0f7827042af61efbdaa1762572c4964eac907745",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1527.6712117704012,
+              "cell_id": "e7018daa7dda133210be1d7363d3b39ee440f61418895364d3dc92f595066827",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1489.30906999404,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -10001,19 +10198,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1992.9869100687777,
-            "min": 1971.9272260031328,
-            "max": 2005.5229711571164,
+            "median": 1992.3959166474785,
+            "min": 1975.0225570393566,
+            "max": 2000.9851610739133,
             "interval": {
-              "low": 1971.9272260031328,
-              "high": 2005.5229711571164,
+              "low": 1975.0225570393566,
+              "high": 2000.9851610739133,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.6841050671139656,
-            "low": 0.6717835851145466,
-            "high": 0.6894093356810728,
+            "ratio": 0.683902204971671,
+            "low": 0.6722042516281188,
+            "high": 0.6878494389958192,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -10025,41 +10222,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "51ab7ff86edf21847de180e49c0fd685dc2b2ef736488f5ea8e578a073fdf2f8",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2004.623844763579,
+              "cell_id": "20515ef1601a9a128c96e468dac41840e811e06708baea3d65cfb85546240bfe",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1992.3959166474785,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "53f5e394a76d348a3524c11d3bec6fe04436ec214d400772c471dad40f14d246",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1992.9869100687777,
+              "cell_id": "36f60686392136ae1fa310a02a04bd2ade87063d05d1318f6b10fda1a4eee7a9",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2000.9851610739133,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "34bea44656608306f6442a403a0e570bfc9ab305321bbf7392329c5896ceddfa",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1982.207187114381,
+              "cell_id": "f02a2a0d5966ecaf229ff901d7bc0f9277ee208d9613f03eb172a4bde131605f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1987.7099109404714,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "b80de97183d74aa9c71877283638b906ede46c3dd9d828e11b0e2532e7cffef9",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1971.9272260031328,
+              "cell_id": "7bec9c2df428df5f0b8ee98d1cc19240adfc6a9a459c2141c18cc81d82cc1007",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2000.0786858607592,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "29c6b6469fe09ca952b4286f735489d5bde122816acd104734e3b63c2dafb158",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2005.5229711571164,
+              "cell_id": "f03fdbcf90dbdf94859cfc0f4ef94aae3e8c5c3cec7f7a0fd1bd9d28c0cc79d3",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1975.0225570393566,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -10462,19 +10659,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2225.826351024694,
-            "min": 2197.924488114923,
-            "max": 2261.048270446202,
+            "median": 2220.340941289881,
+            "min": 2203.324281345893,
+            "max": 2259.1479918706536,
             "interval": {
-              "low": 2197.924488114923,
-              "high": 2261.048270446202,
+              "low": 2203.324281345893,
+              "high": 2259.1479918706536,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.7767752891379707,
-            "low": 0.7670380166776786,
-            "high": 0.7890671359974711,
+            "ratio": 0.7748609750537484,
+            "low": 0.7689224520678611,
+            "high": 0.7884039713084178,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -10486,41 +10683,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "3d4641351d72f3da86568a1a9152e102681cf93b5241525de84eed812e539746",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2261.048270446202,
+              "cell_id": "028d42e58bbd31952a60388d8554a8bdd23b37cb14db0ae71e8a39c56a6452fd",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2220.340941289881,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "6b91530ea3164951d7d5f4c4d803a6822b1e266c2da79b0665c02bae0371fd87",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2221.5331804207285,
+              "cell_id": "8160284b47cef69e4fb0dae8d3f22c8339b05d85331c9a3cc41f81e647e6f2f2",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2219.1804507238685,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "255c66c9e9bc6ecbea07c7fd12d1e9d50939882d11af6c61f4daea13baedb571",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2225.826351024694,
+              "cell_id": "ade00cd9d3afb3f7bc3f9d519e4199cf2ec9f4cec0544c8d4cb879aa93ef94df",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2259.1479918706536,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "43f0b81e206c3217b648f74a550c77407c2f7d00f5e8d4dd0883006af35961bb",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2197.924488114923,
+              "cell_id": "753430e541f9d003794222512bf9b5fdd8080cf605bcc95841571e7984fc5a0d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2240.550535839496,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "0a7157425769da2081ee0d9f414dccf94879bee714381020b4c13fa4d461e6b8",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2233.041800691527,
+              "cell_id": "79694521c07e8397b3209a9977fa99eb9bd5e97e6f8ee08d191cb3e9a0943b02",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2203.324281345893,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -10989,19 +11186,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2876.170910524225,
-            "min": 2844.0308369440454,
-            "max": 2919.552711018968,
+            "median": 2896.8663120140222,
+            "min": 2867.42397516097,
+            "max": 2899.4515904226173,
             "interval": {
-              "low": 2844.0308369440454,
-              "high": 2919.552711018968,
+              "low": 2867.42397516097,
+              "high": 2899.4515904226173,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8670011219013812,
-            "low": 0.8544334303571763,
-            "high": 0.8828165922888501,
+            "ratio": 0.8732396024604463,
+            "low": 0.8632555582546642,
+            "high": 0.8775366765111404,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -11013,41 +11210,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "ed0696e83367a09748670ab36676719774dbb9068fc472dfc023fa62a32a51d5",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2919.552711018968,
+              "cell_id": "890ee9680640aecd5737c833f35f59dfdfd1873dd6e946191f3f6734f3cc43f8",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2892.308956264411,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "dfd4de1f97f81f3acf555c7682cbad54ac8a6f280edca1d25cc838405e1df3c3",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2862.2168088173366,
+              "cell_id": "d90ea8cb14c9ef939fb3fac43bace4d50b416f2be01e70550913cbc215a4b21b",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2898.2050694129766,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "c38d92d5aebe97906acac729989821b00cc2524a866820c62feebcda3d021b3e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2876.170910524225,
+              "cell_id": "870e66f0e3a8ad6aa32ac16d2c781581781b7f6ee17612fbe16009b50047b2db",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2896.8663120140222,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "5d5342bedcd2b3d7add3e24083798c17701c57aaec37435e24244314093e3223",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2844.0308369440454,
+              "cell_id": "67fcb96293b16e93a97979411c7526078b5a740f87e140ee06056cbeee016fc9",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2899.4515904226173,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "64b3c0690d5fb617c717a2421c2af52711b002104b0fb73c01de55824cfbaa96",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2914.2960224251337,
+              "cell_id": "47d2a92ef11fcdb28c733547496812892cf635a943f68e94a198a9653f3dc8bc",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2867.42397516097,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -11516,19 +11713,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2538.166442139952,
-            "min": 2510.095828860238,
-            "max": 2548.483571557855,
+            "median": 2537.9119150490947,
+            "min": 2514.097786823002,
+            "max": 2561.5184748273355,
             "interval": {
-              "low": 2510.095828860238,
-              "high": 2548.483571557855,
+              "low": 2514.097786823002,
+              "high": 2561.5184748273355,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8707185366754955,
-            "low": 0.8610889068321944,
-            "high": 0.8813086791054933,
+            "ratio": 0.8706312211029562,
+            "low": 0.8624617793606945,
+            "high": 0.8822101555922992,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -11540,41 +11737,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "73180e70ebc9c4ed237d0cd4737cb99796e6263d1a1ee3cbd31f9a294c63ac14",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2538.273986250924,
+              "cell_id": "6b581755d0045a5f619e1a792ac8f1570af5a002132d1ed39be51bea0e3221f5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2540.762691809831,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "2b5e61525da799616a414294828a850b814dfdf7ac4f0df0a71cd9b5065bebf9",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2538.166442139952,
+              "cell_id": "470f5de0d9b23952a43a45cff049a38ed19c71be4da236c188e28341e555e596",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2514.097786823002,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "3ae240ef73b6308729f9e4495b147aacfd8d1dea5220755d6cf99b8637e41835",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2536.275943059026,
+              "cell_id": "cf9c700864d870a5a654c6ab7ba47b3f456cc54596fd9b43e316916cc56c598c",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2561.5184748273355,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "0631b76079815957b45adab166566b8da85a4d46c8f0929b126328e5cc230c06",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2510.095828860238,
+              "cell_id": "b3cc78e6e975bc16c97b17995731082df75deaa8d779f1aff07a42669d073e4b",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2537.9119150490947,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "8f97f0182ce0f3a54ba8fc1217707bc710e2464473ecdf51cdf0f5656c1c8f4d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2548.483571557855,
+              "cell_id": "1be7c355b2c467d46c43783908a99bcf56c2102879cc169b96575c4cb267024f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2530.9968649966195,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -12043,19 +12240,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1891.3379441939246,
-            "min": 1863.0235454471733,
-            "max": 1911.6260445173555,
+            "median": 1888.6091869364132,
+            "min": 1867.3176813242092,
+            "max": 1906.2767841365533,
             "interval": {
-              "low": 1863.0235454471733,
-              "high": 1911.6260445173555,
+              "low": 1867.3176813242092,
+              "high": 1906.2767841365533,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.5747317432356703,
-            "low": 0.5661276839768022,
-            "high": 0.5860541293146146,
+            "ratio": 0.5739025400674629,
+            "low": 0.5674325677527957,
+            "high": 0.584223293916871,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -12067,41 +12264,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "555a2a4295323fab24d4a59f0821a129b0811da115a8aa3d5b329c4b8ea63e1b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1891.3379441939246,
+              "cell_id": "214b2e31055819afee2b4ef604229784e6d2798b95c785563b5e6b164db32c8f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1885.3588822664733,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "daffd2ebb8e55407f880d3a866f590c3f80b81a80a0409924a68f478192a414c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1880.6865588510059,
+              "cell_id": "46140e818fe2f10bb0fec6ecf75a3b4f992c9bc313e46a2136dddbcbcd192a01",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1888.6091869364132,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "a718f236b475ccda2b031205c560e119ff41654d362b229788a933e6c7665499",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1895.9574462703583,
+              "cell_id": "dc86e3296f0321ee389165e3d08b7055addd373e6154e8c249700b3d0c28a606",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1890.0344677746568,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "97463a8170db03f74149973951989da8dc2b1d524f88609a5ecab4ffabd80083",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1863.0235454471733,
+              "cell_id": "f5f8b9b9c25fd59e08d9b111ef24b7dcd7a3a27c23a20f61b770047895a4f485",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1906.2767841365533,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "743853a20f1ab4b3832801dab1283fe5e8d03eae80e609df23a51f007f9685ab",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1911.6260445173555,
+              "cell_id": "f04c4706511036ef4a521f8737ea4c90ac3afef8bb4d027963923cb1746274e7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1867.3176813242092,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -13622,19 +13819,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2764.7333645371828,
-            "min": 2706.6852892475595,
-            "max": 2784.3547641579335,
+            "median": 2767.8178887453923,
+            "min": 2728.5927573076965,
+            "max": 2786.755386198179,
             "interval": {
-              "low": 2706.6852892475595,
-              "high": 2784.3547641579335,
+              "low": 2728.5927573076965,
+              "high": 2786.755386198179,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8442882658217393,
-            "low": 0.8265616707550321,
-            "high": 0.8579791820476004,
+            "ratio": 0.8452302111203487,
+            "low": 0.8328085436973681,
+            "high": 0.8589364018616741,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -13646,41 +13843,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "cb1f677fc493a56dbc758be0d2b43541e2caa937cc0844ebc13c0e67576120a7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2784.3547641579335,
+              "cell_id": "3c056edcaa9a7363f4bcb3224cfb8a5f826180d7231bec8797faeaa6e6047fe6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2771.752310808582,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "a0d16a459b50b101b829819700855c891508d3e279e9c1fa0be0e4d814157883",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2757.3732040997024,
+              "cell_id": "762b73fed5445008a30d4ebdd3ba2810986598cae0edd19710cef7df8b94f087",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2756.6670011163756,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "1fc4a2d79fd0ecbbe9ea61ff2f6ab30e4f849f12e9a1be23e4bd6888530a49e9",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2764.7333645371828,
+              "cell_id": "df8c2e7c4bbecf0711f990493505917ace2d03f560ac43b7fa8e4e72a1a1426d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2786.755386198179,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "b17cdc753b28bd0684777630ccfb62ecbd9de6661afddb5ce2d5920104eec754",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2706.6852892475595,
+              "cell_id": "df015596814c101a7644b08d619a2f807ca54b8fe08b594079ce3ab6f432c83d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2767.8178887453923,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "8b08ebef8291e0092a7c177fed9cddf13d8c156b92b6d035040c059743a767b2",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2771.870558764215,
+              "cell_id": "83579d2eb60715324d8c8ee68c3cdd23dc83bc50f496664b808cf7be818f8fa7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2728.5927573076965,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -14149,19 +14346,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2543.322557852077,
-            "min": 2510.582145646389,
-            "max": 2567.3994557582346,
+            "median": 2547.2331484347915,
+            "min": 2518.115611347897,
+            "max": 2554.4627874659327,
             "interval": {
-              "low": 2510.582145646389,
-              "high": 2567.3994557582346,
+              "low": 2518.115611347897,
+              "high": 2554.4627874659327,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.7959948809935052,
-            "low": 0.7857479697486515,
-            "high": 0.8045663659988287,
+            "ratio": 0.7972187957800477,
+            "low": 0.7881057517437141,
+            "high": 0.8039831113205446,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -14173,41 +14370,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "1508f69614b5dbbcd0a10e706bf712147b576b479161e9b773b4f60ab905c6d6",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2567.3994557582346,
+              "cell_id": "63738ccedef6e4e41ec2e9cabc0761c9ffcfac6b38b7215c0f166aaa7da7b6e1",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2540.3023840030014,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "ed290c9424bd6ff08c8e5756e083bdece7b558f4e48333576dee3c81ab2e135a",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2543.322557852077,
+              "cell_id": "4df9829059c6182e067e88f88861a4cdfbd887f6af61f54a38bd64d3654d4f70",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2547.2331484347915,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "b493e8c7e23461009b4e4ba9d1ac16d5ad91f77a4c4d8f3fa46acfa94b5abc68",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2540.9535880077497,
+              "cell_id": "0fbb70d8d5243d2c54e37c3926044d1a362d669f036af5fcdb31e26e8bf29370",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2552.433943043555,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "5460eaf3567c45892949bde54d9b356df9639b1ecdd359b5aeba26212936e2d1",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2510.582145646389,
+              "cell_id": "50ef287fbd1c8df26bce7d048bf030eee6859604238c5b814797a418984b749a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2554.4627874659327,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "acbba8a25c77a93ec2d348eac8ea9308d6029f5c5d29957a4f79ae5048c1078e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2552.9376698914984,
+              "cell_id": "d7d265d0628bef366a51b828c5cb44bffd0d38c915f0e03a4f5f837b4a37bfa5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2518.115611347897,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -15991,19 +16188,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1047.3483850540838,
-            "min": 1026.4665118592166,
-            "max": 1053.3773342681866,
+            "median": 1044.4671133343718,
+            "min": 1035.7426686031044,
+            "max": 1050.632961289416,
             "interval": {
-              "low": 1026.4665118592166,
-              "high": 1053.3773342681866,
+              "low": 1035.7426686031044,
+              "high": 1050.632961289416,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.388599143173271,
-            "low": 0.38085131241592535,
-            "high": 0.3930781538979193,
+            "ratio": 0.3875301008779781,
+            "low": 0.3842930578886409,
+            "high": 0.3907023850560949,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -16015,41 +16212,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "190989e6995ec20b5368bc6f09df5d25ab067a382eff360dad58b460d8ea96f7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1053.3773342681866,
+              "cell_id": "764504b555190bc91187e84225d82c04df31e736a4ae4be78ee3fa77241952f0",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1044.4671133343718,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "9e5b5a6fb4daacdd52091e46d31f7b7c9028b75b1183971e211b4c6ee6f87e49",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1047.3483850540838,
+              "cell_id": "ddca0db58f31addbbb7af588bd32b833bd222d9ceac783fdeeed73491db91bb3",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1050.632961289416,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "9b5a370095fcaf5621e0fd125ff3a0f81e216268710b3bb8ec92cc83ceaa8f32",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1040.9434030671762,
+              "cell_id": "d05f1f248ade7c79d1f69bc49bdc34c1afc8f20d74d544414c85ec5e275cbbda",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1042.2289885095634,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "4137ffcd22de098ff5d459ce2f9ee7515d99ce191adbed66aa7feb50f2419b35",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1026.4665118592166,
+              "cell_id": "3417fa5cdd043aea9a7e2ed461233810b8d461de9f401e9c6b0c15f30c416546",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1045.895138195107,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "5976e7255216aa1169ea9ca61f0420d97953b3c65d00eaf34176a282cd929439",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1052.2549792817765,
+              "cell_id": "fd051c72466a757be8297e06297cf81454ed1060d35bd78294e347283397463f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1035.7426686031044,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -18292,19 +18489,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2070.7835724100064,
-            "min": 2035.5452978353921,
-            "max": 2088.483408967032,
+            "median": 2065.245400594545,
+            "min": 2057.47318332682,
+            "max": 2084.3662963228835,
             "interval": {
-              "low": 2035.5452978353921,
-              "high": 2088.483408967032,
+              "low": 2057.47318332682,
+              "high": 2084.3662963228835,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.678621002881876,
-            "low": 0.6670729910325156,
-            "high": 0.6849298147437314,
+            "ratio": 0.6768060765121605,
+            "low": 0.6704568062916251,
+            "high": 0.6830722269723283,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -18316,41 +18513,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "0d69388ea31b2e7ec38bfe5604b2965c45dbcf30202ba1ac6ba48536e1a2e762",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2084.975618338067,
+              "cell_id": "30c6eda1bc153a107220a6a84e85f3f5bec4c3a264129405dea0f160074c718e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2058.965044951226,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "1c843947e66850c08c6960262e1a413009667c511552d1e878a0e1be9441f00f",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2070.7835724100064,
+              "cell_id": "06f22f948509de57e2ca1e76afd76e13acd6924ed705209cebfb89388d4ae498",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2065.245400594545,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "37dad05d05215de809f91f54d489beaa131f2c9f9ddc981330c8139b2de5bf9c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2066.494674764282,
+              "cell_id": "5fe4bbcf1fee57eb854200bce9931bd840f994dc2a0ebda9bf05c224f20675b4",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2069.880505607291,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "d11f746b1f5ee469426ecdb82456d30e94a220d3ccadee3eeabfaebfa49b69c9",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2035.5452978353921,
+              "cell_id": "7eca27d36e6f20872e8af19959e764a81502323d111e1d0f1a88bbce32221b96",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2084.3662963228835,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "963341590469e3ca9aba715606298b05feead9084ceff16d7178194a3d3aae8a",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2088.483408967032,
+              "cell_id": "bdfdfcabab5686171f048c9bf6a1b75e35fd6c18191c832ab05a1dbe9df9a82b",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2057.47318332682,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -18950,19 +19147,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 862.8023282674739,
-            "min": 853.0921120943046,
-            "max": 871.0435107073499,
+            "median": 866.3472925065702,
+            "min": 850.3964203191648,
+            "max": 866.7250072360209,
             "interval": {
-              "low": 853.0921120943046,
-              "high": 871.0435107073499,
+              "low": 850.3964203191648,
+              "high": 866.7250072360209,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.36113435472123206,
-            "low": 0.35707004875332554,
-            "high": 0.36669117609337104,
+            "ratio": 0.3626181341815478,
+            "low": 0.3559417405906699,
+            "high": 0.3673122549792237,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -18974,41 +19171,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "bcae62de9f4a546330cddcf19ffe67c48f08328a4b029fce35f2e058002e0784",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 871.0435107073499,
+              "cell_id": "767000f9a808042dfa221931bda72c5f3d4dd64639b631c8ac42d8c1240ab16a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 866.7250072360209,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "23b67acb6aaedffd71874105a04d1be583ff891e6c81a1e8986914891fd08052",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 862.1628343791406,
+              "cell_id": "c687d773b4159fef247a6d3fd42998408e386ba5c3fedd0940902e5722d37054",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 866.4735501488587,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "289d7b9b17e8ceb39534fb08c3029ff014564ec472dfd1404660897d7190f182",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 862.8023282674739,
+              "cell_id": "0499c7f9eccc1bc62cb56f1bb0dc0159d8b75c34a4e5247732e05940f80835a5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 860.9465898449938,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "0dad9ae51826bd7d8bfca5e655019d2e73ccbece3b9a6ecfad80d6a11edeca8f",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 853.0921120943046,
+              "cell_id": "d56e31b23bbb11baef9dcb6a690f1f8180da8a90ca3e230f1dea8059523e5096",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 866.3472925065702,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "b6896509268dc730022127ae27a1f62882d9098f6d33f0ed1b97ca62fcc573ee",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 865.6273175236142,
+              "cell_id": "7ccbd9e134f3ebff160dd378f26aac4cf0d46c80e0bb261f5af4e5a86369eac2",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 850.3964203191648,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -19213,19 +19410,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 895.4949321638159,
-            "min": 879.6715927357488,
-            "max": 901.4920915290827,
+            "median": 900.8845214897583,
+            "min": 883.9843983854017,
+            "max": 901.9578732997885,
             "interval": {
-              "low": 879.6715927357488,
-              "high": 901.4920915290827,
+              "low": 883.9843983854017,
+              "high": 901.9578732997885,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.36545863288581026,
-            "low": 0.3590010017062609,
-            "high": 0.3700932937678345,
+            "ratio": 0.3676581673288646,
+            "low": 0.36076109213225116,
+            "high": 0.3723207221921074,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -19237,41 +19434,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "4b68aa58dad65dd46c5ffb8fbd1fd3c0d0e146434f57b4eff5532cfe69e885b8",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 901.4920915290827,
+              "cell_id": "0008f665e36fefff9ac41530290acafe46e846977ae47552735bcb62a699dff5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 901.9578732997885,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "a8d69d97e39afc1597b96a0407445c8368f16fe4cbe079faf151243328945b19",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 895.4949321638159,
+              "cell_id": "9c32336b1a34e301362fba2d0b166835833a6fad11981c997db7f94dd49ddb6c",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 900.8869198070208,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "78f5c552d7b1c5597e9aae77375a595c7a4db503464a7ce15d3992966ebccdd4",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 894.0704822142567,
+              "cell_id": "071906e54464837659b205651458215d7e662e8de20513fe0914dbcf70311060",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 899.1717698876446,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "a9ee2462c19d2e854e09ba8830a91d09a8e561de3d71e5ab321b56648a598ac5",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 879.6715927357488,
+              "cell_id": "80f86dbb4fe155f156f49ef5d31d3a3cb2a6e2abfc39454878880250ba63782d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 900.8845214897583,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "acbc64364b595f193f4a602dfd7466d4709dd9a146f6ca1f6f0030e27fc459df",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 900.9778164361129,
+              "cell_id": "6dea9c7ee3a78e20bd0e1c1f5f05c7c4841ea7682258459804426aa0faa5eb1d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 883.9843983854017,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -19740,19 +19937,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2447.4105610126535,
-            "min": 2425.0169787572363,
-            "max": 2463.5062750349734,
+            "median": 2444.74994467018,
+            "min": 2413.7882662556945,
+            "max": 2451.8825092785028,
             "interval": {
-              "low": 2425.0169787572363,
-              "high": 2463.5062750349734,
+              "low": 2413.7882662556945,
+              "high": 2451.8825092785028,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8775302426615698,
-            "low": 0.866457853185251,
-            "high": 0.8837027121349115,
+            "ratio": 0.8765762665114979,
+            "low": 0.8654748152041083,
+            "high": 0.8821603945222244,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -19764,41 +19961,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "9d1e4328a544ca654f35156a821596183877072bc210985498d7c5dc70a836e1",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2463.5062750349734,
+              "cell_id": "2198faee426edbcaa45a486618678214ddf29089ed7f1ded7ce0faaffbfed116",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2444.74994467018,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "d8833c1427fd294c0b3841f33a21c6adbf3a456cdc734edde356acf4fbd3f413",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2456.4130069260077,
+              "cell_id": "df70f9438aa24318dec945c8a0115bdb9a3412eb2344e201c51508abd25badc7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2439.654842900286,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "b64ba1cafda9d10c5eb6780863291cf3dcd79c35c18531e37cefbe0e04c3fde6",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2425.0169787572363,
+              "cell_id": "8f14ff28e0cd819d55ee9eb3a20df278ffbdc59d520f2f4484f353f8f5e27e4e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2451.8825092785028,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "9f6a77dfe2a2ba041dc873c0d5605217a9a6d84a0d0f833d71cf3ca5d96c307c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2427.383458995617,
+              "cell_id": "cdd5ef1fc9f98635d044bbd2aca0bae1d43e255d2954a5a7f1db37e52a075e3a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2447.3495750063116,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "89c449ef62af066150999bd77b61cad7efe8acd41d6790b431bbc6f9a72010ca",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2447.4105610126535,
+              "cell_id": "d9e71a8181295a8e434891ccf626ebb84c3df6bda4dc7183c25d325db2f03a87",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2413.7882662556945,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -20267,19 +20464,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2272.400871128615,
-            "min": 2251.8416092453895,
-            "max": 2283.1145714722397,
+            "median": 2256.4372248127765,
+            "min": 2241.613980406357,
+            "max": 2285.682202552989,
             "interval": {
-              "low": 2251.8416092453895,
-              "high": 2283.1145714722397,
+              "low": 2241.613980406357,
+              "high": 2285.682202552989,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8801989297230102,
-            "low": 0.8722354402984869,
-            "high": 0.8865215867456782,
+            "ratio": 0.8740155205454301,
+            "low": 0.8654072770928296,
+            "high": 0.8876293162442159,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -20291,41 +20488,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "f162749739e77013a5efeb3af9ef0b36650cbe502dd788c9e2c2344df53a4eae",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2272.400871128615,
+              "cell_id": "ec7df603db19f2501fb45f54b0e99a190597d063b90e342764963fdf10a0ffd5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2280.2387450841984,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "b66cc47b7b44d0e7c3214894c7dfa5a21d2b4d3c09a2c6970e0141c1cadfda8f",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2283.1145714722397,
+              "cell_id": "101ea4b96a6de59cf2215e0bd89dbb3af46de545caa38e5919227699818a44bd",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2242.51230032489,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "1ea97eba5926bae3328196048de922862f479b3844bd04293c6fd5b0318c61f7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2251.8416092453895,
+              "cell_id": "5e968bce391cab2ba404736f23e024ea196bfd80406be832b542b56424371086",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2256.4372248127765,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "747e6cce9f6cd370ba933bba40fde2ca6af7c5b054d6691a1c94e19425963ae7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2268.549037637027,
+              "cell_id": "1827e777729473a1e6cfdf63bd03763dbe0ae5203bddd047f27a1e1e90f9a1aa",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2285.682202552989,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "28149d8406f3192a8f1ea2805bddc5965d52cee0cda92725f5256af9ec651fc7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2277.3930890480433,
+              "cell_id": "c3de569af1b5c5eb7ce3d1b4ebddfc9a26737d8eb20465424eb7bf4d1e9186d5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2241.613980406357,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -21057,19 +21254,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3054.792528752906,
-            "min": 3033.8800003321226,
-            "max": 3072.869258172311,
+            "median": 3054.2685401717163,
+            "min": 3050.7312969346103,
+            "max": 3084.772995703666,
             "interval": {
-              "low": 3033.8800003321226,
-              "high": 3072.869258172311,
+              "low": 3050.7312969346103,
+              "high": 3084.772995703666,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.9140908352200112,
-            "low": 0.9071506384043514,
-            "high": 0.9223536517430461,
+            "ratio": 0.9139340412134406,
+            "low": 0.907540628442668,
+            "high": 0.9245360024983351,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -21081,41 +21278,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "8e59c470a6896600daaedf603f92f34ca051e7421b7c15da9f22f55b1014782b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3072.869258172311,
+              "cell_id": "2560b5dae918699b3c2eb9fd2534a1edd4f5cff0507e7935645e80420ac5cd46",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3050.7312969346103,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "63ba2f34ff889b95873fd6607fd1994f6912feeff3dbba2498430f63a5903df7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3054.792528752906,
+              "cell_id": "6fb3ad523316d60423bd83dc71d2fa539d83f13a876746681bbeb22a5e0b5c38",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3063.372752979983,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "fd07a9d798f22157b868e30795419119f2372b621ec999b1a3db074f1008ee2b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3033.8800003321226,
+              "cell_id": "a8d0941e90b4556a923b3d082ac9df4e8bb7de1b5a6dc440b152ce5b3e919c16",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3054.2685401717163,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "4d071b0a89dd3532a1c0ab6101622fa69a68208ff13f19358383b2acdc352d9f",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3052.9560542425133,
+              "cell_id": "b338a2b1dd877520dac030c8437b7909ca71bb6d5e1055e837afe0908130f4e7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3084.772995703666,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "e883c42e05f54f1b0150d7c59d46fc3d910a204a2abe95f4dfdd9298e30c8f56",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3056.1417161970644,
+              "cell_id": "81f21bb3255489c3aad7de250390ddaf39a63c9a4c061c8b336a4eb7e09fb88d",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3054.0232864148115,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -22372,19 +22569,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3049.1780265645,
-            "min": 2961.5782331847677,
-            "max": 3161.590988888924,
+            "median": 3120.653341632567,
+            "min": 3105.929253158069,
+            "max": 3127.920480537588,
             "interval": {
-              "low": 2961.5782331847677,
-              "high": 3161.590988888924,
+              "low": 3105.929253158069,
+              "high": 3127.920480537588,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8780663364475664,
-            "low": 0.8528403808043108,
-            "high": 0.9104376959213315,
+            "ratio": 0.8986489549439237,
+            "low": 0.8871915598105121,
+            "high": 0.9111749252967893,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -22396,41 +22593,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "7e749c24ecbc2d9c696374579ec6fb66e7ef28725d6f25907d72d296c7696aa1",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3161.590988888924,
+              "cell_id": "db879c6f982f603cda2876d0eb5c6b13fb57e726b7cc9b6bb16ad20c63dd6e22",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3108.549414281996,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "f51615b67027a2719135aa907a2b2f8f3ba0a41e40fb1b001780d0d59bc0865a",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3071.047675932901,
+              "cell_id": "9f04fd55f1a1db0cddbe2963a45c0118e9bbddaa13fe10f2c0fa5491cd1fe43e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3120.653341632567,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "c5189d53c4752d572a113a97105a4b41acd6da9a926babac08c60eaab7a8aa2e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3049.1780265645,
+              "cell_id": "30782293ec7ea30fd5e956da0df179bc24ad37b4cebf88916bb2e3aa06e22d31",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3127.920480537588,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "a6c2cb1fb9b4a44392ed8a2348db1e88936784c593f89cda6bb11aff27ee7e57",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2961.5782331847677,
+              "cell_id": "7868de1a92636e6befac7ee09e4ab957e5da6fdddc9b37354ac076474cabc3aa",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3125.044016677801,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "cf58174f2e95f92fd0c562ca65f81a0878836b3a5a6f3630aa564f6ddf2b5da0",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3032.5509866067273,
+              "cell_id": "a81b368844fba65bd09e26817641b846b04ca202080070008f5422b9ebba73ff",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3105.929253158069,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -22899,19 +23096,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2723.354131380599,
-            "min": 2708.9745063080895,
-            "max": 2748.174230947659,
+            "median": 2740.759811116109,
+            "min": 2726.7988686794924,
+            "max": 2765.542810619251,
             "interval": {
-              "low": 2708.9745063080895,
-              "high": 2748.174230947659,
+              "low": 2726.7988686794924,
+              "high": 2765.542810619251,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8677919954067165,
-            "low": 0.8577046140565564,
-            "high": 0.8804008130543782,
+            "ratio": 0.8733382845855797,
+            "low": 0.8633480919899842,
+            "high": 0.8887270896486293,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -22923,41 +23120,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "9105a0363550470d2b554a4e7ad82925e2753e4396a9103f5852c11937a27566",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2723.354131380599,
+              "cell_id": "835d534c3b632e39ba1bc38a43c00e1350d17f4f11ba113527ba202456259e17",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2740.759811116109,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "fba79c52619e3fafb85f9133addc091591e6f2878910632600455a2460ffb8ee",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2708.9745063080895,
+              "cell_id": "4d4e52baaccedef66f4dfdd1001c2d6489a3ccfbd0c276ae3c5e3bb2bdc4b330",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2735.684620820154,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "343f6cf8088649fbc3d548b98cd6acecc6dcc391c2cf3f5c956440d512a0a800",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2748.174230947659,
+              "cell_id": "4ee6c46089d0e9db93f352514e2d8d7905af190535cb6e7e0d1ef9688385fb29",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2761.0148025193444,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "14e862b443f50e160de16696bad18315926bc186328cd7945cae333ff90a2dec",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2711.3915617462335,
+              "cell_id": "8bdfce954549547b48620cd9abbac9ca2bb1cca1040efc6e6f012145c62ec53e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2765.542810619251,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "f797b2b8eb8f8068d23da29ba78de882193f97dc23d364d0251f0c4218197e73",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2733.1162025946346,
+              "cell_id": "7cf110f21fda6ca2208409dcba2b36aca3f3aed57cc0c13061f7f0e3bd10eab6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2726.7988686794924,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -23426,19 +23623,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2747.4585178748143,
-            "min": 2715.850585840996,
-            "max": 2767.458827695907,
+            "median": 2760.6398727169453,
+            "min": 2744.666934350726,
+            "max": 2771.808830804944,
             "interval": {
-              "low": 2715.850585840996,
-              "high": 2767.458827695907,
+              "low": 2744.666934350726,
+              "high": 2771.808830804944,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8630246350613062,
-            "low": 0.8528738928885181,
-            "high": 0.8697531414847369,
+            "ratio": 0.8671651284948679,
+            "low": 0.8585423857940719,
+            "high": 0.8733741482697343,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -23450,41 +23647,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "7682e4ae9b55c28aeec8d949cc4c8b8ed84235b3202aa61725b0af8d39b2dc0c",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2767.458827695907,
+              "cell_id": "406ccd208a2ea906e34ec3ada4adb9779b26221b55d7f7a30173a1e84f81840e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2761.460834088414,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "9406b6638d7468538e07114d73d7d54563db972bc39e02132b8d140f5ab99bf5",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2742.4128547010423,
+              "cell_id": "3bcf1b0b72dca9666da2ef8dae4e731752e5c330c4be79b51fc410471985b4c4",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2760.6398727169453,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "ba1f46317c2b1575f52f2984335161c70b6339cc4034f33338f3bfa492909d93",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2747.4585178748143,
+              "cell_id": "2ac2305da80810b9483a3f5c4becea3b4cfcedfa72f70856a8075681d1c617e7",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2744.9491682563394,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "ff6616a342e35ddb55fff669748b7cb576b30fde2622b46a2c01aa3d233b017d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2715.850585840996,
+              "cell_id": "d7177167b720276ef3a085c4d0d8fc186ebf6a18d64d331746fac3fd9cef36ac",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2771.808830804944,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "84c99e6c9c5cf7deef72f7edd6a40c2b031aa50dc86f6785e4a82df039e9abc5",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2766.6494226224613,
+              "cell_id": "f366c05d58e1bac711336106839e051ff6d1d064d118101a6029c8f2d912be5a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2744.666934350726,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -24084,19 +24281,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 3086.483633096639,
-            "min": 3005.8760322785174,
-            "max": 3102.0468968516125,
+            "median": 3059.958901935435,
+            "min": 3038.6309041238997,
+            "max": 3069.968684331657,
             "interval": {
-              "low": 3005.8760322785174,
-              "high": 3102.0468968516125,
+              "low": 3038.6309041238997,
+              "high": 3069.968684331657,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.9034811482909942,
-            "low": 0.8798855435817375,
-            "high": 0.9111167053789215,
+            "ratio": 0.8957167803511613,
+            "low": 0.8872845720765056,
+            "high": 0.9032867187211238,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -24108,41 +24305,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "50c01be2cf70930c61795fc103b509ee2c400600bced55ca05816d7e7bf8d0d4",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3005.8760322785174,
+              "cell_id": "dd22ac4b6e8a9519d09a8702798b4a9501b9fe68fc7087043c6bb58cc3e2a852",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3069.968684331657,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "3fd703a4736a0e4c903a194ef5526c0a8e725f5aadbb468e2a88a48173e983b7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3086.483633096639,
+              "cell_id": "d462c7e8bd42e1b330159258fe3814ca643340989ffdde10261c6aa833ed51b0",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3067.740179270096,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "486b909b91f6c4fd980309a357cc314515f1fd3badd8adcd81c9ea1056761fe2",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3102.0468968516125,
+              "cell_id": "e6d0bf10e6b96ae3dea837091a7299ef740c56d4f5402cac06d141613a4b0766",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3059.958901935435,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "58b391df3ebc9bdc0d36eee9e657784b90cd52fd9009687426a4a89c54257d03",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3041.1542400488875,
+              "cell_id": "7d9f123c8f02e254c97a8ce6d9dd59d2e15443800c3a844f600087e9cbfa4582",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3047.1990985128627,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "dd7f2ff666b7c364b450485988aad868d3f8d33b6148985c27edf19d1826fee2",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 3093.795630464291,
+              "cell_id": "bab8c548a2eb4975ff11ada4ec0fe220fd163e48bc8545f39dbddb2e89c75dfc",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 3038.6309041238997,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -24611,19 +24808,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2723.1042675485496,
-            "min": 2679.0579875728945,
-            "max": 2729.916769758523,
+            "median": 2710.1246261293236,
+            "min": 2676.5538745906892,
+            "max": 2725.270102094066,
             "interval": {
-              "low": 2679.0579875728945,
-              "high": 2729.916769758523,
+              "low": 2676.5538745906892,
+              "high": 2725.270102094066,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8655866918261588,
-            "low": 0.8515858053284492,
-            "high": 0.8705529177729663,
+            "ratio": 0.8614608840078368,
+            "low": 0.8487324889914871,
+            "high": 0.8677788535694553,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -24635,41 +24832,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "a94c8695ddae9eee444ebc4ee5ce1f0a937b4aa6cb6af18736e129cbf6b4c20d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2728.3643198006484,
+              "cell_id": "e89908e81c61bb50e08806ad4a118f1cddd2a1d644afca8334c109d686237cba",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2710.1246261293236,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "a70c367061f811ff418739f235a660e62602615294ae3eae4f7c2c94be93cc95",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2720.7008991951775,
+              "cell_id": "5dec0f4076200b2dad5b95c4ca015e85672bea8044d8959d50eac4ece8815987",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2717.07377893176,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "51e3ad2a21642ed24331e2a018f684e149632e8a0e7457cb7019dcc4505fcb83",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2729.916769758523,
+              "cell_id": "beaf9a1dfe1931d513388d7624ce18c80fe09ad4392250a115e9fa902e3707c5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2684.104918445929,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "6fc6e0d8f15c605c2e1d1167357b6f2f91bf72b7c2fa7cdc682a077087469ee0",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2679.0579875728945,
+              "cell_id": "cf4bfdc0fe8d52ea5b6e0902d2ab38a5701d5207a2953f024e22c227187abb9e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2725.270102094066,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "d6c41b91ecfde39ebb69a338fa31df5bca5eb54979e1f67e152cb4ec4408bbfc",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2723.1042675485496,
+              "cell_id": "303b6a28860c30a4e1af5cb86408fc9392267b5e077ab0770781fcfc81050517",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2676.5538745906892,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -25861,19 +26058,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2384.137314684848,
-            "min": 2362.48192324852,
-            "max": 2437.0753713565323,
+            "median": 2376.384792112152,
+            "min": 2329.55190823624,
+            "max": 2387.7327208812185,
             "interval": {
-              "low": 2362.48192324852,
-              "high": 2437.0753713565323,
+              "low": 2329.55190823624,
+              "high": 2387.7327208812185,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8849820406683784,
-            "low": 0.8690339800112269,
-            "high": 0.9046324312451971,
+            "ratio": 0.8821043359302939,
+            "low": 0.8647201605778065,
+            "high": 0.8871269378274347,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -25885,41 +26082,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "330e9c0c7e2cadbe5bac150bae61eecf4b472d39d22ff11088421fef1827f54b",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2388.2623705606775,
+              "cell_id": "b1373ff9aa76f73ba775040cdcad0a22f9dbba4af73702ae09fc1819c0a45cd5",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2387.7327208812185,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "66623a329bcbc6dbb4ca5c9784ac3fefb829773a5f03f6a5381f3fadb7677051",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2375.9103752554583,
+              "cell_id": "acb5e58ecd01c7b68ad24f9d7b8cc2f00806628c867295bfceacdf214bea39c8",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2367.0045646618987,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "0bf7c9903564a3fcdf529542fbce735997e2d7a17d26979acdebb53d9c3b4370",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2384.137314684848,
+              "cell_id": "5b43a92b7114396278a88a752a4fc8610b4b5c23a26c025ef5206a6f815e5ee6",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2376.384792112152,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "d22561a65450513e0015c3cc498b5c599a60fb47db38fe8337d4f3ea995e7841",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2362.48192324852,
+              "cell_id": "721bd17561b34d9ec5a41f489469a6b918689188a398234765fcb24f7f3f4175",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2385.4516715898635,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "6672f6d3f7e3a81f06cfbf9b6f1aba0b6344fe68ff48c4e850a7f7e3d9dec2db",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2437.0753713565323,
+              "cell_id": "f35872a30de28a080e442d24189743aa9e28e2f71c3e79e9c7732ec5ebb6b2ff",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2329.55190823624,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -26388,19 +26585,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2521.2138469587067,
-            "min": 2484.817344535388,
-            "max": 2537.9240124089793,
+            "median": 2514.8410065983503,
+            "min": 2499.257262632509,
+            "max": 2546.0961021844937,
             "interval": {
-              "low": 2484.817344535388,
-              "high": 2537.9240124089793,
+              "low": 2499.257262632509,
+              "high": 2546.0961021844937,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8176544663203164,
-            "low": 0.8058507223416914,
-            "high": 0.8248997306001074,
+            "ratio": 0.8155876914649912,
+            "low": 0.8105337299095154,
+            "high": 0.8257240266005872,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -26412,41 +26609,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "6d6b2a18f00d95e4072efe642e53dbd69ce60d44621eedb50fbc5ea97e5a0811",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2521.2138469587067,
+              "cell_id": "4cd1cab418a3145d88709de285ce7762d33576897d439e95f5ba6b03aed1bace",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2520.268014916368,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "9275e9a9c81f238cab9563d87de26017086a1329ea56fa2957150ca7b85ec8a9",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2537.9240124089793,
+              "cell_id": "53b41afaeb58341bdb730ba11be2b10182915f814c2c533d1b7172d60624e22a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2499.257262632509,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "f1634b962cdd34e4c1d3625371269d13da3d8cc6f86bfbb4b87c7159b4f7123d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2519.5263075594644,
+              "cell_id": "471f45615dbf453a59c23124da4006e91c0c3b5a1354ca3695eb0881c7f7599f",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2514.8410065983503,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "a4b3ef0b115218c12114dcbbbace19c1ae0aa8963c714755659e5ff36f77b35d",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2484.817344535388,
+              "cell_id": "b8fa2650c6be9a09e662853895332a2b9a86c7f4d7e5b3e8ecda44afed1a2dbd",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2546.0961021844937,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "44cb1760958297953e50fbdcec1668652fddcfefedc2b78d05165ed52ead6f93",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2531.654135772307,
+              "cell_id": "f9359482dd8243b4e12adf161cfa2cad7a671afe5021856db8780cc7ca58483c",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2511.0806997229392,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -26915,19 +27112,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 2644.1678346794415,
-            "min": 2612.1443536636784,
-            "max": 2657.644614357417,
+            "median": 2635.860727178918,
+            "min": 2586.679559312819,
+            "max": 2646.533695562628,
             "interval": {
-              "low": 2612.1443536636784,
-              "high": 2657.644614357417,
+              "low": 2586.679559312819,
+              "high": 2646.533695562628,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.8687553742018755,
-            "low": 0.8517469920924817,
-            "high": 0.8772929320848395,
+            "ratio": 0.8660260299482694,
+            "low": 0.8493372853379736,
+            "high": 0.8733325704187038,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -26939,41 +27136,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "1275f1d7fb87f01a7c11dda26e302b3e8cc8bcc49b16f7486b15427e287221e3",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2657.644614357417,
+              "cell_id": "101fd8ccc1b8a170f0c92fc2704ce65614f523d6e9ab102fa620d15d959ad629",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2646.533695562628,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "7b1c6075ae0e9891e83b2b02b5c7fb87ed3b03c85bfe975f9e03e286b32d4987",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2653.8806853662463,
+              "cell_id": "3eb577a3914d379fc2934250dc646b1e586df18d6e2c9f64d4f52c83f664b751",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2586.679559312819,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "15c15526b2810fe1a377d1666c64d9d272e3591e6741c57a651fc97c67fb87e3",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2612.1443536636784,
+              "cell_id": "eba49d3506c2c94aba1c19ef144f943d11b56deb02605a22cade6809687fa842",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2640.6607301188988,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "d21a86d4e81b376f2f321d60a953917cfebe789e63990dda674948861eff6851",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2618.4404225532517,
+              "cell_id": "568c645d58a1760f94155e3ce80d890f0212e582299fa1e2cab26425bb6d4a98",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2635.860727178918,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "1f307f47f3169508b013ffc2e6b435aa6eff0a76184a03b7b511f7d05a291ca7",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 2644.1678346794415,
+              "cell_id": "e08d1d2ff541badb3ff8725dc0d26ec20280b48e228a99cefb54f425b6e950ab",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 2611.0325025593074,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -27836,19 +28033,19 @@
         },
         "torchvision_cpu": {
           "throughput": {
-            "median": 1903.0737574231828,
-            "min": 1868.9296519473703,
-            "max": 1918.457164714168,
+            "median": 1906.864337659782,
+            "min": 1895.0741697277988,
+            "max": 1917.2636422872697,
             "interval": {
-              "low": 1868.9296519473703,
-              "high": 1918.457164714168,
+              "low": 1895.0741697277988,
+              "high": 1917.2636422872697,
               "confidence": 0.9375
             }
           },
           "ratio_to_ax": {
-            "ratio": 0.6588108305786051,
-            "low": 0.6469907387928082,
-            "high": 0.6657126564462151,
+            "ratio": 0.6601230631204642,
+            "low": 0.6549559145937024,
+            "high": 0.6663813131011433,
             "confidence": 0.9682539682539683,
             "verdict": "slower"
           },
@@ -27860,41 +28057,41 @@
           "observations": [
             {
               "seed": 137,
-              "cell_id": "7c3c7ce3080e40b4e81dcdd964abbd0bb51ec75cebf0eb92e73b607596bef352",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1918.457164714168,
+              "cell_id": "28944209e0d595ebe5788a0f4b58cebd2b48703514e74215e3dc0aed10c79f2e",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1917.2636422872697,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 138,
-              "cell_id": "ef7e3a88ba548f2a0b98393ce1b5043c301d3e6273922a5e83b12cde48bdf574",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1889.592130980244,
+              "cell_id": "bec042c225bb2f1f6ad96abc9b45431a310b470d04c1ce5cd033480572d73c26",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1905.5456373970262,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 139,
-              "cell_id": "777792c574318d89318cff3c72756e32057619e512a2af305b5de154e6a921bd",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1904.9509623829636,
+              "cell_id": "b302e8e06eced4b3e4c55a0123103af9fe7866e0631731eae4a18e0d2e8a453c",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1906.864337659782,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 140,
-              "cell_id": "5efc41cf2c73be75ed73a3560b2139200d452a65246934300a0237b51868ad4e",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1868.9296519473703,
+              "cell_id": "41946693007304ab813420eff0c8257a4d9e7f93b06a2a70f47e1f3a93833f44",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1913.118388716138,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             },
             {
               "seed": 141,
-              "cell_id": "6f49e598a6795b6fea88db0dbfbe7d07c12cdc41cd008b6906748c530bcda8cf",
-              "run_id": "2caced998e81b0494a023b98fcc65ee8a8d0c55000129196f5467ce9f5c37f2f",
-              "throughput_images_s": 1903.0737574231828,
+              "cell_id": "44e4952fc37e6a6aec6f33a755c6a1cc70d691d817ef3692c65abb2c3ceed91a",
+              "run_id": "e3b9ea97f9d91e39923e88a2a861ba56c02f8f0b126ac5bf30d0fad87bcf6fa3",
+              "throughput_images_s": 1895.0741697277988,
               "gpu_memory_peak_mib": 330.0,
               "gpu_memory_baseline_mib": 216.0
             }
@@ -28285,7 +28482,7 @@
         },
         {
           "id": "torchvision_cpu",
-          "mean_relative_throughput": 0.7867325582478195,
+          "mean_relative_throughput": 0.7869028563314727,
           "median_gpu_memory_mib": 330.0
         },
         {
@@ -28452,7 +28649,7 @@
         },
         {
           "id": "torchvision_cpu",
-          "mean_relative_throughput": 0.7343213692176968,
+          "mean_relative_throughput": 0.7344020728087469,
           "median_gpu_memory_mib": 330.0
         },
         {
@@ -28723,19 +28920,19 @@
     },
     "common-summary": {
       "caption": "Images per second on the 34 recipes all paths share: one dot per recipe, the bar marks the median. Right: peak process GPU memory.",
-      "sha256": "34b35d8b7a6f89560527f209dddc6c797107cc76fa2103d5fda44f8d282b0aea",
+      "sha256": "3140e48031e4fc569c44b49a0349f4df801dc96dd3357c2cfec2907155de4d0b",
       "width": 1175,
       "height": 534
     },
     "ax-pairs": {
       "caption": "Each path's throughput divided by AX's on every recipe both support. Marks show whether the exact 95% interval over seeds excludes equal throughput.",
-      "sha256": "4d84cbb9195527a05f5d20727c915578830a6d97940a760b6cf911f209805bc0",
+      "sha256": "8e4ef48e0b87d36871e766f87c2f06b89c8096fde0ab8160390816e40cfbdbc4",
       "width": 1099,
       "height": 552
     },
     "training": {
       "caption": "Training-step throughput as a share of the model-only ceiling, with the seed interval.",
-      "sha256": "465fcdb17006e6adad5c673dda1b603fa5d6a8fea2dc2c601e243cf33c84c07f",
+      "sha256": "263b2d49d7f9dee31f60d9b4b692c6002af69ff152bcd8c0c7589983eda69887",
       "width": 1132,
       "height": 604
     },
@@ -28747,7 +28944,7 @@
     },
     "pairwise-torchvision": {
       "caption": "TorchVision against AX on 42 shared recipes, per recipe",
-      "sha256": "1440364809b065c40fe6e24c1f109f7dae37800df4046975175bd8220243e9b2",
+      "sha256": "1ac9740ff88ff2d06eee8aa1bcc9c901a3e84096e0dd5332109f0f339571322c",
       "width": 1099,
       "height": 245
     },

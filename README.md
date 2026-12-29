@@ -13,7 +13,7 @@ The data loader prepares the next batch while the GPU trains on the current one.
 ## Results
 
 - **Input pipeline alone.** DALI delivers the most images per second: 6,335, the median over the 34 recipes all paths share, while holding 944 MiB of GPU memory. The CPU paths deliver 1,286 to 3,174 images/s and hold 300 to 440 MiB. DALI decodes only the crop window when a recipe starts with a crop: 6,413 images/s on 24 recipes, against 5,357 on the 10 that need the whole image.
-- **ResNet-18 training step (1,712 images/s without input).** AlbumentationsX keeps the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 22% (TorchVision GPU), 36% (Kornia CPU), 49% (TorchVision CPU), 62% (Pillow), 91% (DALI) and 92% (Pillow-AllSIMD).
+- **ResNet-18 training step (1,714 images/s without input).** AlbumentationsX keeps the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 15% (Kornia GPU), 22% (TorchVision GPU), 36% (Kornia CPU), 48% (TorchVision CPU), 62% (Pillow), 91% (DALI) and 92% (Pillow-AllSIMD).
 - **ResNet-50 training step (531 images/s without input).** AlbumentationsX, Pillow, TorchVision CPU, Kornia CPU, DALI and Pillow-AllSIMD keep the step at 95% or more of that rate on every recipe. On their heaviest recipe the others reach 36% (Kornia GPU) and 48% (TorchVision GPU).
 
 2,135 input-pipeline measurements cover 427 path–recipe pairs with 5 seeds each. Every measurement records throughput and peak process GPU memory in the same pass. [Per-seed results](docs/generated/results.json) · [training-step results](docs/generated/training-summary.md)
@@ -31,7 +31,7 @@ Medians over the 34 recipes that all eight paths support:
 | DALI | 2.5.0 | 6,335 | 4,338–6,639 | 944 |
 | AlbumentationsX | 2.7.7 | 3,174 | 2,450–3,473 | 300 |
 | Pillow-AllSIMD | 13.0.0.post4 | 2,782 | 1,690–3,135 | 330 |
-| TorchVision CPU | 0.29.2 | 2,614 | 895–3,086 | 330 |
+| TorchVision CPU | 0.29.2 | 2,610 | 895–3,121 | 330 |
 | Pillow | 13.0.0 | 2,239 | 592–3,075 | 330 |
 | TorchVision GPU | 0.29.2 | 2,204 | 613–4,468 | 1,276 |
 | Kornia GPU | 0.10.0 | 1,556 | 334–1,772 | 568 |
@@ -47,7 +47,7 @@ The author maintains AlbumentationsX (AX), and AX transforms define the referenc
 | --- | ---: | ---: | ---: | ---: | ---: |
 | DALI | 51 | 51 | 0 | 0 | 1.91 |
 | Pillow-AllSIMD | 49 | 1 | 1 | 47 | 0.89 |
-| TorchVision CPU | 42 | 0 | 0 | 42 | 0.85 |
+| TorchVision CPU | 42 | 0 | 0 | 42 | 0.84 |
 | TorchVision GPU | 42 | 1 | 2 | 39 | 0.71 |
 | Pillow | 49 | 1 | 0 | 48 | 0.70 |
 | Kornia GPU | 61 | 0 | 0 | 61 | 0.49 |
@@ -59,7 +59,7 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 
 ![Training-step throughput as a share of the model-only ceiling, per path and recipe](docs/generated/training.png)
 
-**ResNet-18, batch 256.** Ceiling 1,712 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
+**ResNet-18, batch 256.** Ceiling 1,714 images/s. Each cell is the share of the ceiling, with images/s in parentheses.
 
 | Path | Crop + flip | + ColorJitter | + ColorJitter + Erasing | + RandAugment |
 | --- | ---: | ---: | ---: | ---: |
@@ -67,7 +67,7 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 | Pillow-AllSIMD | 98% (1,674) | 92% (1,561) | 92% (1,563) | 99% (1,674) |
 | DALI | 97% (1,680) | 92% (1,571) | 91% (1,568) | 95% (1,633) |
 | Pillow | 98% (1,719) | 62% (1,086) | 63% (1,092) | 81% (1,383) |
-| TorchVision CPU | 98% (1,725) | 50% (864) | 49% (844) | 86% (1,478) |
+| TorchVision CPU | 98% (1,717) | 49% (854) | 48% (837) | 84% (1,468) |
 | Kornia CPU | 82% (1,409) | 39% (668) | 36% (611) | 46% (787) |
 | TorchVision GPU | 61% (1,039) | 26% (438) | 22% (378) | 34% (575) |
 | Kornia GPU | 82% (1,406) | 16% (279) | 16% (279) | 15% (248) |
@@ -80,7 +80,7 @@ Here every delivered batch feeds one training step of an untrained torchvision R
 | AlbumentationsX | 99% (535) | 99% (530) | 100% (529) | 100% (529) |
 | Pillow | 99% (533) | 99% (531) | 100% (529) | 99% (527) |
 | Kornia CPU | 99% (523) | 99% (526) | 99% (524) | 99% (523) |
-| TorchVision CPU | 99% (533) | 99% (529) | 99% (527) | 99% (526) |
+| TorchVision CPU | 99% (532) | 99% (526) | 99% (523) | 99% (523) |
 | DALI | 99% (525) | 97% (517) | 97% (516) | 99% (522) |
 | TorchVision GPU | 82% (443) | 53% (278) | 48% (253) | 62% (327) |
 | Kornia GPU | 98% (524) | 39% (206) | 38% (205) | 36% (190) |
@@ -91,7 +91,7 @@ A dash means the path has no implementation of that recipe. Kornia GPU and Torch
 
 One Standard `g2-standard-16` VM with one `nvidia-l4` per job. Input pipeline: 49,999 sorted ImageNet validation JPEGs (all but one CMYK file), 30 warm-up batches and 165 measured batches (42,240 images). Training step: the same files, 10 warm-up and 150 measured batches. Seeds: 137, 138, 139, 140, 141; every path reads the same file order for a given seed. DataLoader paths use 15 workers with prefetch factor 2; DALI uses the same number of threads.
 
-NVML samples the process's GPU memory every 50 ms from before pipeline construction to the end of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: `3606c60e789e` (ResNet-18), `a6a4b6aacbe4` (ResNet-50). Input-pipeline run: `2caced998e81`.
+NVML samples the process's GPU memory every 50 ms from before pipeline construction to the end of the cell. Short peaks between samples can be missed. CPU memory is not measured. Training runs: `3606c60e789e` (ResNet-18), `a6a4b6aacbe4` (ResNet-50). Input-pipeline run: `2caced998e81`; `e3b9ea97f9d9` replaces its TorchVision CPU cells.
 
 <!-- END GENERATED RESULTS -->
 
