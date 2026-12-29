@@ -109,7 +109,7 @@ NVML samples the process's GPU memory every 50 ms from before pipeline construct
 | --- | --- | --- | --- |
 | AlbumentationsX | SimpleJPEG | Augment `uint8`, `ToTensorV2`, copy `uint8` | Normalize |
 | Pillow, Pillow-AllSIMD | Pillow (the AllSIMD build for the second) | Augment, copy `uint8` | Normalize |
-| TorchVision CPU | TorchVision I/O (`decode_image`, deprecated in 0.29; TorchCodec CPU not measured) | Augment `uint8`, copy | Normalize |
+| TorchVision CPU | TorchCodec (CPU) | Augment `uint8`, copy | Normalize |
 | TorchVision GPU | TorchCodec, hardware nvJPEG | Read JPEG bytes | Decode, augment each image, normalize |
 | Kornia CPU | Kornia Rust reader | Augment `float32`, copy `float16` | Normalize |
 | Kornia GPU | Kornia Rust reader | Decode, crop | Augment, normalize |

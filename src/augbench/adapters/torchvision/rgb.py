@@ -9,7 +9,7 @@ def create_adapter(implementation_id: str) -> PythonModuleAdapter:
             implementation_id=implementation_id,
             recipe_module="augbench.implementations.torchvision_pipeline_impl",
             placement=placement,
-            source_id="torchcodec-cuda-jpeg" if placement == "cuda" else "torchvision-io",
+            source_id="torchcodec-cuda-jpeg" if placement == "cuda" else "torchcodec-cpu-jpeg",
             batch_input_on_host=placement == "cuda",
         ),
         load_source=load_jpeg_bytes if placement == "cuda" else load_torchvision_rgb,

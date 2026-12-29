@@ -4,7 +4,7 @@ import pytest
 
 from augbench.matrix import build_matrix
 from augbench.recipes.load import load_recipe_catalog
-from augbench.run_config import load_family_config, load_gcp_config, source_order
+from augbench.run_config import FamilyRunConfig, load_family_config, load_gcp_config, source_order
 
 ROOT = Path(__file__).parents[1]
 
@@ -114,3 +114,31 @@ def test_dali_crop_control_differs_only_in_full_decode_and_uses_rgb_settings() -
     assert roi.stages == published.stages
     assert full.stages[0].parameters == {**roi.stages[0].parameters, "full_decode": True}
     assert full.stages[1:] == roi.stages[1:]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "rgb",
+        "train-resnet18",
+        "train-resnet50",
+        "train-resnet18-l4-12vcpu",
+        "train-resnet18-a100",
+        "train-resnet34-a100",
+        "train-resnet50-a100",
+        "train-resnet101-a100",
+    ],
+)
+def test_torchvision_cpu_config_replaces_every_torchvision_cpu_cell(name: str) -> None:
+    published = load_family_config(ROOT / "configs" / "families" / f"{name}.yaml")
+    replacement = load_family_config(ROOT / "configs" / "families" / f"{name}-torchvision-cpu.yaml")
+    recipes = load_recipe_catalog(ROOT / published.recipes)
+
+    def cells(config: FamilyRunConfig) -> set[tuple[str, int]]:
+        matrix = build_matrix(run_id="0" * 64, config=config, recipes=recipes)
+        return {(cell.recipe_id, cell.seed) for cell in matrix if cell.implementation == "torchvision_cpu"}
+
+    paths = {"implementations", "measurements"}
+    assert replacement.model_dump(exclude=paths) == published.model_dump(exclude=paths)
+    assert replacement.implementations == ("torchvision_cpu",)
+    assert cells(replacement) == cells(published)

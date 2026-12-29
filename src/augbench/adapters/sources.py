@@ -31,9 +31,9 @@ def load_pillow_rgb(source: SourceRef) -> Any:
 
 
 def load_torchvision_rgb(source: SourceRef) -> Any:
-    from torchvision.io import ImageReadMode, decode_image
+    from torchcodec.decoders import decode_jpeg
 
-    return decode_image(str(source.path), mode=ImageReadMode.RGB, apply_exif_orientation=False)
+    return decode_jpeg(source.path, mode="RGB")
 
 
 def load_jpeg_bytes(source: SourceRef) -> bytes:

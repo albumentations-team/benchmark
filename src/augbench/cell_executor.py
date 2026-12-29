@@ -438,7 +438,7 @@ def _runtime_metadata(adapter: AugmentationAdapter) -> dict[str, str]:
     if package == "pillow_allsimd":
         fast, kernels = pillow_allsimd_runtime()
         metadata.update(simd_kernels=kernels, pillow_mode="fast" if fast else "exact")
-    if adapter.implementation_id == "torchvision_gpu":
+    if package == "torchvision":
         metadata["jpeg_decoder_version"] = importlib.metadata.version("torchcodec")
     return metadata
 
