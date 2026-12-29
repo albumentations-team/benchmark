@@ -245,7 +245,7 @@ ax.grid(axis="x", color=GRID, lw=0.6)
 ax.grid(axis="y", color=GRID, lw=1)
 ax.tick_params(axis="x", colors=DARK)
 fig.suptitle(
-    t("DALI быстрее всех на каждом из 34 рецептов", "DALI is the fastest on each of the 34 recipes"),
+    t("DALI быстрее всех на каждом из 34 рецептов", "DALI is the fastest on every one of the 34 recipes"),
     x=0.03,
     y=0.98,
     ha="left",
@@ -257,7 +257,7 @@ fig.text(
     0.915,
     t(
         "Изображений в секунду · NVIDIA L4 · батч 256 · медиана пяти запусков · рецепты по убыванию скорости DALI",
-        "Images per second · NVIDIA L4 · batch 256 · median of five runs · recipes by descending DALI speed",
+        "Images per second · NVIDIA L4 · batch 256 · median of five runs · recipes sorted by DALI speed",
     ),
     color=MUTED,
     fontsize=13.5,
@@ -282,14 +282,14 @@ a.set_yticks(list(ys), [NAMES[i] for i in ranking], fontsize=14, fontweight="bol
 b.set_yticks([])
 a.set_xlim(0, 8700)
 b.set_xlim(0, 4150)
-a.set_xticks(range(0, 7001, 2000))
-b.set_xticks(range(0, 3001, 1000))
+a.set_xticks(range(0, 7001, 2000), [fmt(v) for v in range(0, 7001, 2000)])
+b.set_xticks(range(0, 3001, 1000), [fmt(v) for v in range(0, 3001, 1000)])
 a.set_title(t("Изображений/с", "Images/s"), loc="left", fontsize=15, fontweight="bold")
 b.set_title(t("Пик видеопамяти, МиБ", "Peak GPU memory, MiB"), loc="left", fontsize=15, fontweight="bold")
 for ax in (a, b):
     style(ax)
 fig.suptitle(
-    t("DALI выдаёт больше всех готовых батчей", "DALI delivers the most ready batches"),
+    t("DALI выдаёт больше всех готовых батчей", "DALI prepares batches the fastest"),
     x=0.04,
     ha="left",
     fontsize=22,
@@ -369,7 +369,7 @@ for ax, (model, title) in zip(axes, MODELS, strict=True):
     for side in ax.spines.values():
         side.set_visible(False)
     ax.set_title(
-        f"{title}\n" + t("предел модели", "model-only rate") + f" {fmt(ceiling)} " + t("изобр./с", "img/s"),
+        f"{title}\n" + t("предел модели", "model limit") + f" {fmt(ceiling)} " + t("изобр./с", "img/s"),
         loc="left",
         fontsize=13,
         fontweight="bold",
@@ -394,8 +394,8 @@ fig.text(
         "с готовым батчем в памяти GPU (медиана пяти запусков). "
         "100% — данные не тормозят обучение.",
         "Each cell is training speed as a percentage of the same model's speed "
-        "with a ready batch in GPU memory (median of five runs). "
-        "100% means data does not slow training down.",
+        "with a ready batch in GPU memory.\n"
+        "Median of five runs. 100% means data does not slow training down.",
     ),
     color=MUTED,
     fontsize=10,
@@ -433,7 +433,7 @@ for ax, (model, title) in zip(axes, MODELS, strict=True):
             )
     ax.axvline(100, color=DARK, lw=1.8, ls=(0, (4, 3)))
     ax.set_title(
-        f"{title}\n" + t("предел модели", "model-only rate") + f" {fmt(ceiling)} " + t("изобр./с", "img/s"),
+        f"{title}\n" + t("предел модели", "model limit") + f" {fmt(ceiling)} " + t("изобр./с", "img/s"),
         loc="left",
         fontsize=14,
         fontweight="bold",
@@ -470,8 +470,7 @@ fig.text(
     t(
         "Скорость обучения на NVIDIA L4 в процентах от предела модели, измеренного в том же запуске. "
         "Медиана пяти запусков.",
-        "Training speed on NVIDIA L4 as a percentage of the model-only rate measured in the same run. "
-        "Median of five runs.",
+        "Training speed on NVIDIA L4 as a percentage of the model limit measured in the same run. Median of five runs.",
     ),
     color=MUTED,
     fontsize=11.5,
@@ -615,7 +614,7 @@ if len(sys.argv) > 4:
             "NVIDIA A100: сколько времени сэкономит смена пайплайна?",
             "NVIDIA A100: how much time would switching pipelines save?",
         ),
-        subtitle=t("Часы на 100 млн изображений · батч 256 · 12 vCPU", "Hours for 100M images · batch 256 · 12 vCPU"),
+        subtitle=t("Часы на 100 млн изображений · батч 256 · 12 vCPU", "Hours for 100M images · batch 256 · 12 vCPUs"),
         xmax=52,
         size=(14, 8.6),
         footer=footer,
