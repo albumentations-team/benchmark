@@ -1,0 +1,7 @@
+albumentationsx[headless]==2.7.6
+batchgeneratorsv2==0.3.10
+kornia==0.9.2
+monai==1.6.2
+nvidia-dali-cuda130==2.5.0 ; sys_platform == "linux" and platform_machine == "x86_64"
+torch==2.15.0
+torchio==1.2.1
