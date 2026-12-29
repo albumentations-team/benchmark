@@ -88,6 +88,15 @@ On `RandomCrop224`, the native Kornia path delivered **2,255 images/s** at **464
 
 We use DALI's region-of-interest decoder when the recipe starts with a compatible crop. For `RandomCrop224`, the adapter supplies a separate window for each image and adds centered zero padding on short axes. For `RandomResizedCrop`, DALI samples the crop in the decoder and resizes the result. [DALI execution path](benchmark_execution_contract.md#timing-boundary) · [DALI region-of-interest decoding](https://docs.nvidia.com/deeplearning/dali/user-guide/docs/operations/nvidia.dali.fn.decoders.image_slice.html)
 
+To see what decode-time cropping is worth, a control run measured `RandomCrop224` in DALI 2.5.0 both ways on one L4 with the RGB settings and five seeds. The first batch of 256 normalized outputs matched bit for bit on every seed.
+
+| DALI path | Median images/s | Median peak process VRAM, MiB |
+| --- | ---: | ---: |
+| Decode the full image, then crop | 5,317 | 2,320 |
+| Decode only the crop window | 6,432 | 784 |
+
+Decode-time cropping delivered 21% more images per second and used 1,536 MiB less memory. [Control config](../configs/families/rgb-dali-crop-control.yaml) · [Run cells](https://console.cloud.google.com/storage/browser/imagenet_validation/augmentation-benchmark/runs/7d5997b016420a8ed397627ef4c7d696eaf50bac8fe14b378707a3615a5fdd91)
+
 ## Why apply TorchVision GPU transforms per image?
 
 The recipes require an independent random draw for each image. A single call to a transform such as TorchVision v2 `RandomResizedCrop` on a batch tensor samples one set of crop parameters for that call. Images in the same batch would therefore share the crop. The adapter calls the transform separately for each image. This also lets it crop or resize variable-sized decoded images before stacking them. Two independent draws can still happen to select the same parameters.
