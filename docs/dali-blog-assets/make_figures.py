@@ -1,7 +1,6 @@
 """Build the figures of the blog post from the generated benchmark results.
 
 usage: python make_figures.py <benchmark checkout with generated results> <output dir> [ru|en]
-       [<A100 cell dirs: ResNet-18, 34, 50, 101>]
 """
 
 import csv
@@ -10,7 +9,7 @@ import statistics
 import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 import matplotlib as mpl
 
@@ -59,7 +58,7 @@ MARKERS = {
     "kornia_gpu": "^",
     "kornia_cpu": "s",
 }
-DARK, MUTED, GRID = "#1B3147", "#4A5C6E", "#DCE4EA"
+DARK, MUTED, GRID, CARD = "#1B3147", "#4A5C6E", "#DCE4EA", "#EAF0F4"
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": DARK, "axes.labelcolor": DARK})
 
 
@@ -284,8 +283,15 @@ a.set_xlim(0, 8700)
 b.set_xlim(0, 4150)
 a.set_xticks(range(0, 7001, 2000), [fmt(v) for v in range(0, 7001, 2000)])
 b.set_xticks(range(0, 3001, 1000), [fmt(v) for v in range(0, 3001, 1000)])
-a.set_title(t("Изображений/с", "Images/s"), loc="left", fontsize=15, fontweight="bold")
-b.set_title(t("Пик видеопамяти, МиБ", "Peak GPU memory, MiB"), loc="left", fontsize=15, fontweight="bold")
+a.set_title(
+    t("Изображений/с\n(больше — лучше)", "Images/s\n(more is better)"), loc="left", fontsize=15, fontweight="bold"
+)
+b.set_title(
+    t("Пик видеопамяти, МиБ\n(меньше — лучше)", "Peak GPU memory, MiB\n(less is better)"),
+    loc="left",
+    fontsize=15,
+    fontweight="bold",
+)
 for ax in (a, b):
     style(ax)
 fig.suptitle(
@@ -337,10 +343,7 @@ MODELS = [
     ("resnet18", "ResNet-18 · " + t("батч 256", "batch 256")),
     ("resnet50", "ResNet-50 · " + t("батч 128", "batch 128")),
 ]
-impls = sorted(
-    (i for (m, i) in cells if m == "resnet18"),
-    key=lambda i: -statistics.mean(100 * c["of_ceiling_median"] for c in cells[("resnet18", i)].values()),
-)
+impls = list(NAMES)
 cmap = plt.get_cmap("YlOrBr_r")
 fig, axes = plt.subplots(1, 2, figsize=(12, 6.2), sharey=True, gridspec_kw={"wspace": 0.06})
 for ax, (model, title) in zip(axes, MODELS, strict=True):
@@ -405,221 +408,185 @@ fig.subplots_adjust(left=0.17, right=0.99, top=0.73, bottom=0.09)
 fig.savefig(out / "model-training-rates.png", dpi=150)
 plt.close(fig)
 
-# 3b. what one added ColorJitter costs, against the limit measured in the same process
-JITTER_ROWS = [
-    ("RandomResizedCrop+HorizontalFlip", t("Кроп\nи отражение", "Crop\nand flip")),
-    (
-        "RandomResizedCrop+HorizontalFlip+ColorJitter",
-        t("Кроп, отражение\nи ColorJitter", "Crop, flip\nand ColorJitter"),
-    ),
-]
-fig, axes = plt.subplots(1, 2, figsize=(12, 6.2), sharex=True, sharey=True, gridspec_kw={"wspace": 0.08})
-for ax, (model, title) in zip(axes, MODELS, strict=True):
-    ceiling = next(r["ceiling_median"] for r in train["runs"] if r["model"] == model)
-    for row, (recipe_id, _) in enumerate(JITTER_ROWS):
-        for offset, impl in ((-0.27, "torchvision_cpu"), (0, "dali_gpu"), (0.27, "albumentationsx_cpu")):
-            value = 100 * cells[(model, impl)][recipe_id]["of_ceiling_median"]
-            assert value <= 100, (model, impl, recipe_id, value)
-            ax.barh(row + offset, value, height=0.25, color=COLORS[impl], label=NAMES[impl] if row == 0 else None)
-            ax.text(
-                value - 3,
-                row + offset,
-                f"{value:.0f}%",
-                va="center",
-                ha="right",
-                fontsize=13.5,
-                fontweight="bold",
-                color="white",
-            )
-    ax.axvline(100, color=DARK, lw=1.8, ls=(0, (4, 3)))
-    ax.set_title(
-        f"{title}\n" + t("предел модели", "model limit") + f" {fmt(ceiling)} " + t("изобр./с", "img/s"),
-        loc="left",
-        fontsize=14,
-        fontweight="bold",
-        pad=10,
-    )
-    ax.set_yticks(range(len(JITTER_ROWS)), [name for _, name in JITTER_ROWS], fontsize=13.5, fontweight="bold")
-    ax.set_xlim(0, 104)
-    ax.set_xticks(range(0, 101, 25), [f"{v}%" for v in range(0, 101, 25)], fontsize=12)
-    style(ax)
-    ax.tick_params(axis="y", colors=DARK)
-axes[0].set_ylim(1.5, -0.5)
-fig.suptitle(
-    t(
-        "ColorJitter вдвое замедляет обучение ResNet-18 с TorchVision CPU",
-        "ColorJitter halves ResNet-18 training speed with TorchVision CPU",
-    ),
-    x=0.03,
-    y=0.975,
-    ha="left",
-    fontsize=19,
-    fontweight="bold",
-)
-fig.legend(
-    *axes[0].get_legend_handles_labels(),
-    loc="upper left",
-    bbox_to_anchor=(0.025, 0.91),
-    ncol=3,
-    frameon=False,
-    fontsize=13.5,
-)
-fig.text(
-    0.03,
-    0.025,
-    t(
-        "Скорость обучения на NVIDIA L4 в процентах от предела модели, измеренного в том же запуске. "
-        "Медиана пяти запусков.",
-        "Training speed on NVIDIA L4 as a percentage of the model limit measured in the same run. Median of five runs.",
-    ),
-    color=MUTED,
-    fontsize=11.5,
-)
-fig.subplots_adjust(left=0.18, right=0.98, top=0.735, bottom=0.13)
-fig.savefig(out / "colorjitter-training.png", dpi=150)
-plt.close(fig)
-
-HOURS_RECIPE = "RandomResizedCrop+HorizontalFlip+ColorJitter+Erasing"
-L4_PATHS = ["torchvision_cpu", "pillow_allsimd_cpu", "dali_gpu", "albumentationsx_cpu"]
-A100_PATHS = ["torchvision_cpu", "dali_gpu", "albumentationsx_cpu"]
+# 3b. how close training gets to the model limit; every bar grows towards the same dashed line
+HEAVY = "RandomResizedCrop+HorizontalFlip+ColorJitter+Erasing"
+scaling = json.loads((repo / "docs/generated/scaling-results.json").read_text())["results"]
+a100_cells = {
+    (r["model"], r["implementation"], r["recipe_id"]): r for r in scaling if r["machine_type"] == "a2-highgpu-1g"
+}
 IMAGES = 1e8
-CEILING = {r["model"]: r["ceiling_median"] for r in train["runs"]}
 
 
-def hours_figure(
-    rows: list[tuple[str | None, list[tuple[str, float, dict[str, float]]]]],
+class Panel(NamedTuple):
+    title: str
+    limit: str
+    results: dict[str, dict[str, float]]
+
+
+def hours_text(images_per_second: float) -> str:
+    text = f"{IMAGES / images_per_second / 3600:.1f}"
+    return text if LANG == "en" else text.replace(".", ",")
+
+
+def limit_hours(ceiling: float) -> str:
+    return t(f"предел модели {hours_text(ceiling)} ч", f"model limit {hours_text(ceiling)} h")
+
+
+def share_figure(
+    rows: list[tuple[str, list[Panel]]],
     *,
     filename: str,
     title: str,
     subtitle: str,
-    xmax: float,
-    size: tuple[float, float],
-    footer: str,
-    margins: dict[str, float],
+    width: float,
+    show_hours: bool,
 ) -> None:
-    """rows: (row title or None, [(panel title, model-only images per second, {implementation: images per second})])."""
-    fig, axes = plt.subplots(len(rows), len(rows[0][1]), figsize=size, sharex=True, squeeze=False)
-    for row_axes, (row_title, panels) in zip(axes, rows, strict=True):
-        for ax, (panel_title, ceiling, rates) in zip(row_axes, panels, strict=True):
-            ys = list(range(len(rates)))[::-1]
-            hours = [IMAGES / rate / 3600 for rate in rates.values()]
-            limit = IMAGES / ceiling / 3600
-            assert min(hours) >= limit, (panel_title, hours, limit)
-            ax.barh(ys, hours, color=[COLORS[i] for i in rates], height=0.6)
-            for y, h in zip(ys, hours, strict=True):
-                ax.text(h + xmax * 0.015, y, hours_text(h), va="center", fontweight="bold", fontsize=13)
-            ax.axvline(limit, color=DARK, lw=1.8, ls=(0, (4, 3)))
-            ax.text(
-                0,
-                1.03,
-                t(f"предел модели {hours_text(limit)} ч", f"model limit {hours_text(limit)} h"),
-                transform=ax.transAxes,
-                color=MUTED,
-                fontsize=11.5,
-            )
-            ax.set_yticks(ys, [NAMES[i] for i in rates] if ax is row_axes[0] else [], fontsize=12, fontweight="bold")
-            ax.set_xlim(0, xmax)
-            ax.set_title(panel_title, loc="left", fontsize=13, fontweight="bold", pad=24)
-            style(ax)
-        if row_title:
-            row_axes[0].text(0, 1.3, row_title, transform=row_axes[0].transAxes, fontsize=15, fontweight="bold")
-    fig.suptitle(title, x=0.03, y=1 - 0.15 / size[1], ha="left", fontsize=19, fontweight="bold")
-    fig.text(0.03, 1 - 0.675 / size[1], subtitle, color=MUTED, fontsize=12)
-    fig.text(0.03, 0.02, footer, color=MUTED, fontsize=10.5)
-    fig.subplots_adjust(right=0.98, wspace=0.12, **margins)
+    """Draw a grid of training speed as a share of the model limit: models in columns, augmentation sets in rows."""
+    n_bars = len(rows[0][1][0].results)
+    card, band, top, bottom = 0.46 * n_bars + 0.2, 0.55, 1.72, 0.5
+    height = top + len(rows) * (card + band) + bottom
+    left, right, gap = 2.15 / width, 1 - 0.3 / width, 0.16 / width
+    n_columns = len(rows[0][1])
+    column = (right - left - gap * (n_columns - 1)) / n_columns
+    fig = plt.figure(figsize=(width, height))
+    for c, panel in enumerate(rows[0][1]):
+        x = left + c * (column + gap)
+        fig.text(x, 1 - 1.4 / height, panel.title, fontsize=15, fontweight="bold")
+        fig.text(x, 1 - 1.66 / height, panel.limit, fontsize=11.5, color=MUTED)
+    for r, (row_title, panels) in enumerate(rows):
+        card_top = top + band + r * (card + band)
+        fig.text(0.3 / width, 1 - (card_top - 0.14) / height, row_title, fontsize=13.5, fontweight="bold")
+        for c, panel in enumerate(panels):
+            ax = fig.add_axes((left + c * (column + gap), 1 - (card_top + card) / height, column, card / height))
+            ax.set_facecolor(CARD)
+            for y, (impl, result) in enumerate(panel.results.items()):
+                share = 100 * result["of_ceiling_median"]
+                assert round(share) <= 100, (panel.title, impl, share)
+                ax.barh(y, 100, color="white", height=0.7)
+                ax.barh(y, min(share, 100), color=COLORS[impl], height=0.7)
+                inside = share > 40
+                ax.text(
+                    share - 3 if inside else share + 3,
+                    y,
+                    f"{share:.0f}%",
+                    va="center_baseline",
+                    ha="right" if inside else "left",
+                    fontsize=13,
+                    fontweight="bold",
+                    color="white" if inside else DARK,
+                )
+                if show_hours:
+                    hours = hours_text(result["images_per_second_median"]) + t(" ч", " h")
+                    ax.text(139, y, hours, va="center_baseline", ha="right", fontsize=13)
+            ax.axvline(100, color=DARK, lw=1.8, ls=(0, (4, 3)))
+            names = [NAMES[i] for i in panel.results] if c == 0 else []
+            ax.set_yticks(range(len(names)), names, fontsize=12.5, fontweight="bold")
+            ax.set_xticks([])
+            ax.set_xlim(-4, 143 if show_hours else 104)
+            ax.set_ylim(n_bars - 0.4, -0.6)
+            ax.tick_params(length=0, colors=DARK, pad=8)
+            for side in ax.spines.values():
+                side.set_visible(False)
+    fig.text(0.3 / width, 1 - 0.5 / height, title, fontsize=18, fontweight="bold")
+    fig.text(0.3 / width, 1 - 0.85 / height, subtitle, color=MUTED, fontsize=12)
+    fig.text(
+        0.3 / width,
+        0.18 / height,
+        t(
+            "Чем длиннее столбец, тем лучше. Пунктир — предел модели: скорость, когда батч всегда готов.",
+            "Longer bars are better. Dashed line: the model limit, the speed when a batch is always ready.",
+        ),
+        color=MUTED,
+        fontsize=11.5,
+    )
     fig.savefig(out / filename, dpi=150)
     plt.close(fig)
 
 
-def hours_text(hours: float) -> str:
-    return f"{hours:.1f}" if LANG == "en" else f"{hours:.1f}".replace(".", ",")
+def l4_panels(recipe_id: str, paths: list[str], *, in_hours: bool) -> list[Panel]:
+    panels = []
+    for model, title in MODELS:
+        ceiling = next(r["ceiling_median"] for r in train["runs"] if r["model"] == model)
+        rate_text = t(f"предел модели {fmt(ceiling)} изобр./с", f"model limit {fmt(ceiling)} img/s")
+        limit = limit_hours(ceiling) if in_hours else rate_text
+        panels.append(Panel(title, limit, {i: cells[(model, i)][recipe_id] for i in paths}))
+    return panels
 
 
-footer = t(
-    "Рассчитано по измеренной скорости. Пунктир — время той же модели, если батч всегда готов.",
-    "Projected from the measured speed. Dashed line: the same model when a batch is always ready.",
+def a100_panels(recipe_id: str, paths: list[str]) -> list[Panel]:
+    panels = []
+    for depth in (18, 34, 50, 101):
+        model = f"resnet{depth}"
+        ceiling = statistics.median(r["ceiling_median"] for (m, _, _), r in a100_cells.items() if m == model)
+        results = {i: a100_cells[(model, i, recipe_id)] for i in paths}
+        panels.append(Panel(f"ResNet-{depth}", limit_hours(ceiling), results))
+    return panels
+
+
+HEAVY_TITLE = t("Кроп, отражение, ColorJitter и стирание", "Crop, flip, ColorJitter, and erasing")
+THREE = ["dali_gpu", "albumentationsx_cpu", "torchvision_cpu"]
+WITH_HOURS = t(
+    "Скорость обучения в процентах от предела модели · справа часы на 100 млн изображений",
+    "Training speed, % of the model limit · hours for 100M images on the right",
 )
-subtitle = t(
-    "Случайный кроп, отражение, ColorJitter и стирание · часы на 100 млн изображений",
-    "Random crop, flip, ColorJitter and erasing · hours for 100M images",
-)
-hours_figure(
+share_figure(
     [
         (
-            None,
-            [
-                (
-                    t("ResNet-18 · батч 256", "ResNet-18 · batch 256"),
-                    CEILING["resnet18"],
-                    {i: cells[("resnet18", i)][HOURS_RECIPE]["images_per_second_median"] for i in L4_PATHS},
-                ),
-                (
-                    t("ResNet-50 · батч 128", "ResNet-50 · batch 128"),
-                    CEILING["resnet50"],
-                    {i: cells[("resnet50", i)][HOURS_RECIPE]["images_per_second_median"] for i in L4_PATHS},
-                ),
-            ],
+            t("Кроп и отражение", "Crop and flip"),
+            l4_panels("RandomResizedCrop+HorizontalFlip", THREE, in_hours=False),
+        ),
+        (
+            t("Кроп, отражение и ColorJitter", "Crop, flip, and ColorJitter"),
+            l4_panels("RandomResizedCrop+HorizontalFlip+ColorJitter", THREE, in_hours=False),
+        ),
+    ],
+    filename="colorjitter-training.png",
+    title=t(
+        "ColorJitter вдвое замедляет обучение ResNet-18 с TorchVision CPU",
+        "ColorJitter halves ResNet-18 training speed with TorchVision CPU",
+    ),
+    subtitle=t(
+        "Скорость обучения в процентах от предела модели · NVIDIA L4",
+        "Training speed, % of the model limit · NVIDIA L4",
+    ),
+    width=11,
+    show_hours=False,
+)
+share_figure(
+    [
+        (
+            HEAVY_TITLE,
+            l4_panels(
+                HEAVY, ["dali_gpu", "albumentationsx_cpu", "pillow_allsimd_cpu", "torchvision_cpu"], in_hours=True
+            ),
         )
     ],
     filename="training-hours.png",
     title=t(
-        "NVIDIA L4: сколько времени сэкономит смена пайплайна?",
-        "NVIDIA L4: how much time would switching pipelines save?",
+        "NVIDIA L4: на ResNet-50 выбор пайплайна почти не важен",
+        "NVIDIA L4: with ResNet-50 the pipeline hardly matters",
     ),
-    subtitle=subtitle,
-    xmax=62,
-    size=(11, 5),
-    footer=footer,
-    margins={"left": 0.16, "top": 0.70, "bottom": 0.14},
+    subtitle=WITH_HOURS,
+    width=11,
+    show_hours=True,
 )
-
-if len(sys.argv) > 4:
-    A100_RECIPES = [
-        (HOURS_RECIPE, t("Кроп, отражение, ColorJitter и стирание", "Crop, flip, ColorJitter and erasing")),
+share_figure(
+    [
+        (HEAVY_TITLE, a100_panels(HEAVY, THREE)),
         (
-            "RandomResizedCrop+HorizontalFlip+RandAugment",
-            t("Кроп, отражение и RandAugment", "Crop, flip and RandAugment"),
+            t("Кроп, отражение и RandAugment", "Crop, flip, and RandAugment"),
+            a100_panels("RandomResizedCrop+HorizontalFlip+RandAugment", THREE),
         ),
-    ]
-    runs = {}
-    for model, directory in zip(("ResNet-18", "ResNet-34", "ResNet-50", "ResNet-101"), sys.argv[4:8], strict=True):
-        runs[model] = [json.loads(p.read_text()) for p in Path(directory).glob("*.json")]
-        assert len(runs[model]) == 30
-        assert all(c["status"] == "ok" for c in runs[model])
-    a100 = [
-        (
-            row_title,
-            [
-                (
-                    model,
-                    statistics.median(c["training"]["ceiling_images_per_second"] for c in run),
-                    {
-                        i: statistics.median(
-                            c["throughput"]["value"]
-                            for c in run
-                            if (c["cell"]["implementation"], c["cell"]["recipe_id"]) == (i, recipe_id)
-                        )
-                        for i in A100_PATHS
-                    },
-                )
-                for model, run in runs.items()
-            ],
-        )
-        for recipe_id, row_title in A100_RECIPES
-    ]
-    hours_figure(
-        a100,
-        filename="a100-hours.png",
-        title=t(
-            "NVIDIA A100: сколько времени сэкономит смена пайплайна?",
-            "NVIDIA A100: how much time would switching pipelines save?",
-        ),
-        subtitle=t("Часы на 100 млн изображений · батч 256 · 12 vCPU", "Hours for 100M images · batch 256 · 12 vCPUs"),
-        xmax=52,
-        size=(14, 8.6),
-        footer=footer,
-        margins={"left": 0.14, "top": 0.79, "bottom": 0.085, "hspace": 0.62},
-    )
+    ],
+    filename="a100-hours.png",
+    title=t(
+        "NVIDIA A100: чем тяжелее модель, тем ближе все к её пределу",
+        "NVIDIA A100: the heavier the model, the closer everyone gets to its limit",
+    ),
+    subtitle=WITH_HOURS + t(" · батч 256 · 12 vCPU", " · batch 256 · 12 vCPUs"),
+    width=14,
+    show_hours=True,
+)
 
 # 5. timeline with made-up durations
 fig, ax = plt.subplots(figsize=(11, 6))
